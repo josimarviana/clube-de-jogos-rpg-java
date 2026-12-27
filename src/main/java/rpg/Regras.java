@@ -4,21 +4,9 @@ package rpg;
 class Regras {
     private Regras() {}
 
-    static boolean heroi(String tipo) { return tipo.equals("guerreiro") || tipo.equals("maga"); }
+    static boolean heroi(String tipo) { return Tipos.de(tipo).heroi(); }
 
-    static int vidaCheia(String tipo) {
-        return switch (tipo) {
-            case "guerreiro" -> 30;
-            case "maga" -> 18;
-            case "goblin" -> 12;
-            case "esqueleto" -> 15;
-            case "morcego" -> 6;
-            case "barro" -> 14;
-            case "barrinho" -> 5;
-            case "pedra" -> 20;
-            default -> 10;
-        };
-    }
+    static int vidaCheia(String tipo) { return Tipos.de(tipo).vidaCheia(); }
 
     /** Menos de um terço da vida: luta com raiva e bebe a poção. */
     static boolean malFerido(int vida, int cheia) { return vida * 3 < cheia; }
