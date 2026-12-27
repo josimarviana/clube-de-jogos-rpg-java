@@ -6,6 +6,9 @@ class Tipo {
 
     int vidaCheia() { return 10; }
 
+    /** O golpe da vez. Nunca null: quem não alcança devolve Golpe.NENHUM, sem gastar o dado. */
+    Golpe golpe(Sorteio sorteio, String item, boolean perto) { return Golpe.NENHUM; }
+
     /** Quanto tira deste tipo um golpe que chegaria com esse dano. Nunca menos de zero. */
     int sofre(Golpe golpe, int dano) { return dano; }
 }

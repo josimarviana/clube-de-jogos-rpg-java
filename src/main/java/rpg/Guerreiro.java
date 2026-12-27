@@ -3,4 +3,10 @@ package rpg;
 /** Luta de perto, com a espada; no braseiro, ela pega fogo. */
 class Guerreiro extends Heroi {
     @Override int vidaCheia() { return 30; }
+
+    @Override Golpe golpe(Sorteio sorteio, String item, boolean perto) {
+        if (!perto) return Golpe.NENHUM;
+        int dano = sorteio.entre(4, 9);
+        return item.equals("fogo") ? new Golpe("espada de fogo", dano + 2) : new Golpe("espada", dano);
+    }
 }
