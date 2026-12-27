@@ -9,11 +9,11 @@ class Tipos {
     static final Map<String, Tipo> TODOS = Map.of(
             "guerreiro", new Guerreiro(),
             "maga", new Maga(),
-            "goblin", new Goblin(),
+            "goblin", new Guardiao(new Ficha("goblin", 12, 1, "adaga", 2, 5, 5)),
             "esqueleto", new Esqueleto(),
             "morcego", new Morcego(),
             "barro", new Barro(),
-            "barrinho", new Barrinho(),
+            "barrinho", new Guardiao(new Ficha("barrinho", 5, 1, "lama", 1, 1, 0)),
             "pedra", new Pedra(),
             "ferro", new Ferro());
 
