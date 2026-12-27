@@ -1,0 +1,83 @@
+package rpg;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+import java.util.Random;
+import org.junit.jupiter.api.Test;
+
+/** Testes de caracterização: registram o que o protótipo faz HOJE, certo ou errado. */
+class JogoTest {
+
+    /** Roda o código e devolve tudo o que ele imprimiu. */
+    static String capturar(Runnable codigo) {
+        PrintStream original = System.out;
+        ByteArrayOutputStream saida = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(saida, true));
+        try {
+            codigo.run();
+        } finally {
+            System.setOut(original);
+        }
+        return saida.toString().replace("\r\n", "\n");
+    }
+
+    static Jogo mesaDoCapitulo() {
+        Jogo jogo = new Jogo(new Random(7));
+        jogo.adicionar("guerreiro", "Ana", 1, 1);
+        jogo.adicionar("maga", "Carla", 1, 2);
+        jogo.adicionar("goblin", "G1", 4, 1);
+        jogo.adicionar("esqueleto", "E1", 4, 2);
+        return jogo;
+    }
+
+    // ---- caso normal: a batalha inteira, com o dado fixo
+    @Test
+    void batalhaDoCapituloTerminaSempreIgual() {
+        Jogo jogo = mesaDoCapitulo();
+        capturar(() -> { for (int r = 0; r < 3 && !jogo.acabou(); r++) jogo.turno(); });
+        assertEquals("== fim: Ana=26 Carla=18 G1=0 E1=0", jogo.resumo());
+    }
+
+    @Test
+    void primeiroGolpeDaAnaTiraOito() {
+        Jogo jogo = mesaDoCapitulo();
+        String log = capturar(jogo::turno);
+        assertTrue(log.startsWith("Ana (guerreiro) acerta G1 com espada: 8 de dano, vida 4\n"), log);
+    }
+
+    // ---- casos de limite
+    @Test
+    void semMonstrosOJogoJaComecaAcabado() {
+        Jogo jogo = new Jogo(new Random(1));
+        jogo.adicionar("guerreiro", "Ana", 1, 1);
+        assertTrue(jogo.acabou());
+    }
+
+    @Test
+    void vidaZeroContaComoCaido() {
+        Jogo jogo = mesaDoCapitulo();
+        jogo.vida.set(2, 0);   // G1
+        jogo.vida.set(3, 0);   // E1
+        assertTrue(jogo.acabou());
+    }
+
+    // ---- casos estranhos: o comportamento de hoje, mesmo que pareça errado
+    @Test
+    void esqueletoNuncaAtaca() {   // BUG conhecido: falta o ramo do esqueleto no turno()
+        Jogo jogo = mesaDoCapitulo();
+        String log = capturar(jogo::turno);
+        assertTrue(log.contains("E1 (esqueleto) ataca Carla e nada acontece"), log);
+    }
+
+    @Test
+    void tipoDesconhecidoNasceComDezDeVidaENaoAtaca() {
+        Jogo jogo = new Jogo(new Random(1));
+        jogo.adicionar("guerreiro", "Ana", 1, 1);
+        jogo.adicionar("dragao", "D1", 2, 1);
+        assertEquals(10, jogo.vida.get(1));
+        String log = capturar(jogo::turno);
+        assertTrue(log.contains("D1 (dragao) ataca Ana e nada acontece"), log);
+    }
+}

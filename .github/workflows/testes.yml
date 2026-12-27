@@ -1,0 +1,16 @@
+name: testes
+on: [push, pull_request]
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: O jogo compila e todos os testes passam
+        run: ./mvnw -B test
+      - name: O jogo roda até o fim e grava a batalha
+        run: java -cp target/classes rpg.Main > /dev/null && tail -2 batalha.txt

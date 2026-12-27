@@ -1,0 +1,13 @@
+# Crônicas do Córrego Rico, página 1. Copiado do caderno da Carla. -- B.
+# tipo;nome;coluna;linha  (sem casa = ainda não entrou no mapa)
+guerreiro;Ana;1;1
+maga;Carla;1;2
+goblin;G1;8;1
+esqueleto;E1;8;2
+morcego;M1;11;4
+barro;B1;9;5
+pedra;P1;12;3
+fidalga;Mariana;-;-
+> Desçam a mina.
+# o meio está colado na página 12, copiar depois
+> Ainda dá tempo.
