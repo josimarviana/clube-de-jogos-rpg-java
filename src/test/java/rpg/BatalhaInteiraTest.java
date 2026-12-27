@@ -13,7 +13,7 @@ import org.junit.jupiter.api.io.TempDir;
 class BatalhaInteiraTest {
 
     @BeforeEach
-    void enchaOCofre() { Jogo.ouro = 100; }   // o cofre é static: sobra de um teste para o outro
+    void enchaOCofre() { Jogo.ouro = 100; }   // static: sobra de um teste para o outro
 
     static Jogo campanha(long semente) throws Exception {
         Jogo jogo = new Jogo(new Random(semente));
@@ -28,7 +28,8 @@ class BatalhaInteiraTest {
         JogoTest.capturar(() -> jogo.batalha(30));
         Path arquivo = pasta.resolve("batalha.txt");
         jogo.gravar(arquivo);
-        Aprovacao.confere("batalha-semente-7", Aprovacao.semRelogio(Files.readString(arquivo)));
+        String texto = Aprovacao.semRelogio(Files.readString(arquivo));
+        Aprovacao.confere("batalha-semente-7", texto);
     }
 
     @Test

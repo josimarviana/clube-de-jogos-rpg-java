@@ -20,7 +20,8 @@ final class Aprovacao {
     static void confere(Path pasta, String nome, String recebido) throws IOException {
         Path aprovado = pasta.resolve(nome + ".txt");
         Path novo = pasta.resolve(nome + ".recebido.txt");
-        String esperado = Files.exists(aprovado) ? semWindows(Files.readString(aprovado)) : null;
+        String esperado = null;
+        if (Files.exists(aprovado)) esperado = semWindows(Files.readString(aprovado));
         if (recebido.equals(esperado)) {
             Files.deleteIfExists(novo);
             return;
