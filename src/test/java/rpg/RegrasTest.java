@@ -108,6 +108,20 @@ class RegrasTest {
         assertTrue(log.contains("B1a (barrinho) acerta Ana") && log.contains("B1b (barrinho) acerta Ana"), log);
     }
 
+    /** Entrou na aula 3: uma refatoração apressada mudava isto, e nenhum teste via. */
+    @Test
+    void semAdversarioARodadaParaNaHora() {
+        Jogo jogo = mesa();
+        jogo.adicionar("guerreiro", "Ana", 1, 1);
+        jogo.adicionar("maga", "Carla", 1, 2);
+        jogo.adicionar("guerreiro", "Bruno", 1, 3);
+        jogo.adicionar("goblin", "G1", 2, 1);
+        jogo.vida.set(3, 1);        // a Ana derruba o último goblin
+        jogo.veneno.set(2, 3);      // o Bruno, que viria depois da Carla, está com veneno
+        turno(jogo);
+        assertEquals(30, jogo.vida.get(2));
+    }
+
     @Test
     void oCofrePassaDeUmJogoParaOOutro() {
         Jogo primeiro = mesa();
