@@ -178,8 +178,7 @@ public class Jogo {
     // não mexa aqui. sério. -- B.
     void turno() {
         rodada++;
-        // as lamparinas gastam ouro
-        if (ouro > 0) ouro = ouro - 1;
+        gastarLamparinas();
         for (int i = 0; i < tipo.size(); i++) {
             if (vida.get(i) <= 0) continue;
             if (x.get(i) < 0) continue;
@@ -354,5 +353,9 @@ public class Jogo {
                 dizer(nome.get(i) + " (" + tipo.get(i) + ") ataca " + nome.get(alvo) + " e nada acontece");
             }
         }
+    }
+
+    void gastarLamparinas() {
+        if (ouro > 0) ouro = ouro - 1;
     }
 }
