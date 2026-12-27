@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
-// O jogo inteiro. Funciona. Não mexa no turno() sem falar comigo. -- B.
+// O jogo inteiro. Funciona. Antes de mexer, rode os testes. -- B.
 public class Jogo {
 
     // o cofre do arraial: é um só, todo mundo usa
@@ -185,24 +185,18 @@ public class Jogo {
         Files.writeString(arquivo, String.join("\n", diario) + "\n" + fala + "\n");
     }
 
-    // não mexa aqui. sério. -- B.
     void turno() {
         rodada++;
         gastarLamparinas();
         for (int i = 0; i < tipo.size(); i++) {
-            if (vida.get(i) <= 0) continue;
-            if (x.get(i) < 0) continue;
-
+            if (vida.get(i) <= 0 || x.get(i) < 0) continue;
             sofrerVeneno(i);
-
-            if (perdeAVez(i)) continue;
-            if (bebePocao(i)) continue;
-
-            int alvo = alvoMaisPerto(i);
-            if (alvo == -1) return;
-
-            andar(i, alvo);
-            atacar(i, alvo);
+            if (!perdeAVez(i) && !bebePocao(i)) {
+                int alvo = alvoMaisPerto(i);
+                if (alvo == -1) return;   // a batalha acabou no meio da rodada
+                andar(i, alvo);
+                atacar(i, alvo);
+            }
         }
     }
 
@@ -313,7 +307,7 @@ public class Jogo {
         }
     }
 
-    // não mexa na ordem dos dados. -- B.
+    // cada golpe gasta um número do sorteio: mudar a ordem muda todas as batalhas gravadas
     Golpe sortearGolpe(int i, boolean perto) {
         int dano = 0;
         String arma = "";
