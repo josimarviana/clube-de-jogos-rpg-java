@@ -28,6 +28,7 @@ public class Jogo {
 
     // o mapa: # parede, . chão, ~ água, p poção, f fogo, ^ armadilha
     List<StringBuilder> mapa = new ArrayList<>();
+    Chao chao = new Chao(mapa);
 
     // tudo o que aconteceu, para gravar no fim
     List<String> diario = new ArrayList<>();
@@ -85,12 +86,6 @@ public class Jogo {
     // ------------------------------------------------------------ perguntas
 
     boolean heroi(int i) { return tipo.get(i).equals("guerreiro") || tipo.get(i).equals("maga"); }
-
-    char casa(int cx, int cy) {
-        if (mapa.isEmpty()) return '.';   // sem mapa, o mundo é um campo aberto
-        if (cy < 0 || cy >= mapa.size() || cx < 0 || cx >= mapa.get(cy).length()) return '#';
-        return mapa.get(cy).charAt(cx);
-    }
 
     String cor(int i) {
         if (vida.get(i) * 3 < vidaCheia.get(i)) return "vermelha";
@@ -216,37 +211,37 @@ public class Jogo {
                 else if (x.get(i) > x.get(alvo)) nx = nx - 1;
                 else if (y.get(i) < y.get(alvo)) ny = ny + 1;
                 else ny = ny - 1;
-                if (casa(nx, ny) == '#') {
+                if (chao.em(nx, ny) == '#') {
                     // bateu na parede: tenta pelo outro lado
                     nx = x.get(i);
                     ny = y.get(i);
                     if (y.get(i) < y.get(alvo)) ny = ny + 1;
                     else if (y.get(i) > y.get(alvo)) ny = ny - 1;
-                    else if (casa(x.get(i), y.get(i) + 1) != '#') ny = ny + 1;
+                    else if (chao.em(x.get(i), y.get(i) + 1) != '#') ny = ny + 1;
                     else ny = ny - 1;
-                    if (casa(nx, ny) == '#') break;   // encurralado
+                    if (chao.em(nx, ny) == '#') break;   // encurralado
                 }
                 x.set(i, nx);
                 y.set(i, ny);
                 distancia = distancia(i, alvo);
                 passo--;
                 // a água cansa, menos quem voa
-                if (casa(nx, ny) == '~' && !tipo.get(i).equals("morcego")) passo--;
+                if (chao.em(nx, ny) == '~' && !tipo.get(i).equals("morcego")) passo--;
                 // o que tem no chão
-                if (casa(nx, ny) == '^' && !tipo.get(i).equals("morcego")) {
+                if (chao.em(nx, ny) == '^' && !tipo.get(i).equals("morcego")) {
                     ferir(i, 3, nome.get(i) + " pisa na armadilha");
-                    mapa.get(ny).setCharAt(nx, '.');
+                    chao.limpar(nx, ny);
                     if (vida.get(i) <= 0) break;
                 }
-                if (casa(nx, ny) == 'p' && heroi(i) && item.get(i).equals("")) {
+                if (chao.em(nx, ny) == 'p' && heroi(i) && item.get(i).equals("")) {
                     item.set(i, "poção");
                     dizer(nome.get(i) + " pega uma poção");
-                    mapa.get(ny).setCharAt(nx, '.');
+                    chao.limpar(nx, ny);
                 }
-                if (casa(nx, ny) == 'f' && heroi(i) && item.get(i).equals("")) {
+                if (chao.em(nx, ny) == 'f' && heroi(i) && item.get(i).equals("")) {
                     item.set(i, "fogo");
                     dizer(nome.get(i) + " acende a espada no braseiro");
-                    mapa.get(ny).setCharAt(nx, '.');
+                    chao.limpar(nx, ny);
                 }
             }
 
@@ -300,7 +295,7 @@ public class Jogo {
             // pedra: arma comum tira metade
             if (tipo.get(alvo).equals("pedra") && !arma.equals("magia")) dano = dano / 2;
             // água apaga o fogo
-            if (arma.equals("espada de fogo") && casa(x.get(i), y.get(i)) == '~') {
+            if (arma.equals("espada de fogo") && chao.em(x.get(i), y.get(i)) == '~') {
                 item.set(i, "");
                 dizer("a água apaga a espada de " + nome.get(i));
             }
