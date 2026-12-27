@@ -23,7 +23,7 @@ public class Jogo {
     List<Integer> tonto = new ArrayList<>();
     List<String> item = new ArrayList<>();
 
-    // o mapa: # parede, . chão, ~ água, p poção, f fogo, ^ armadilha, ! teto solto
+    // o mapa: # parede, . chão, ~ água, p poção, f fogo, ^ armadilha, ! teto solto, | porta
     List<StringBuilder> mapa = new ArrayList<>();
     Chao chao = new Chao(mapa);
     Tela tela = new Tela(this);
@@ -104,7 +104,7 @@ public class Jogo {
 
     /** Uma casa onde cabe alguém: sem parede e sem ninguém de pé. */
     boolean livre(int cx, int cy) {
-        if (chao.em(cx, cy) == '#') return false;
+        if (chao.fechado(cx, cy)) return false;
         for (int i = 0; i < tipo.size(); i++) {
             if (vida.get(i) > 0 && x.get(i) == cx && y.get(i) == cy) return false;
         }
@@ -199,15 +199,15 @@ public class Jogo {
             else if (x.get(i) > x.get(alvo)) nx = nx - 1;
             else if (y.get(i) < y.get(alvo)) ny = ny + 1;
             else ny = ny - 1;
-            if (chao.em(nx, ny) == '#') {
+            if (chao.fechado(nx, ny)) {
                 // bateu na parede: tenta pelo outro lado
                 nx = x.get(i);
                 ny = y.get(i);
                 if (y.get(i) < y.get(alvo)) ny = ny + 1;
                 else if (y.get(i) > y.get(alvo)) ny = ny - 1;
-                else if (chao.em(x.get(i), y.get(i) + 1) != '#') ny = ny + 1;
+                else if (!chao.fechado(x.get(i), y.get(i) + 1)) ny = ny + 1;
                 else ny = ny - 1;
-                if (chao.em(nx, ny) == '#') break;   // encurralado
+                if (chao.fechado(nx, ny)) break;   // encurralado
             }
             x.set(i, nx);
             y.set(i, ny);

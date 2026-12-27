@@ -1,0 +1,139 @@
+RPG do clube, batalha de <quando>
+A porta range. Ninguém passou por ela.
+##############  Ana [##########] verde
+#........#...#  Carla [##########] verde
+#.f.....G#..F#  G1 [##########] verde
+#A....#......|  G2 [##########] verde
+#C......G#..F#  F1 [##########] verde
+#..p.....#...#  F2 [##########] verde
+##############
+-- rodada 1
+Carla (maga) acerta G2 com magia: 8 de dano, vida 4
+##############  Ana [##########] verde
+#........#...#  Carla [##########] verde
+#.f....G.#..F#  G1 [##########] verde
+#..A..#......|  G2 [###.......] vermelha
+#..C...G.#..F#  F1 [##########] verde
+#..p.....#...#  F2 [##########] verde
+##############
+vivos: 6, ouro: 99
+-- rodada 2
+Carla (maga) acerta G2 com magia: 8 de dano, vida 0
+G2 caiu!
+##############  Ana [##########] verde
+#........#...#  Carla [##########] verde
+#.f...G..#..F#  G1 [##########] verde
+#....A#......|  F1 [##########] verde
+#....C...#..F#  F2 [##########] verde
+#..p.....#...#
+##############
+vivos: 5, ouro: 103
+-- rodada 3
+Ana (guerreiro) acerta G1 com espada: 7 de dano, vida 5
+Carla (maga) acerta G1 com magia: 3 de dano, vida 2
+G1 (goblin) acerta Ana com adaga: 5 de dano, vida 25
+##############  Ana [########..] verde
+#........#...#  Carla [##########] verde
+#.f..AG..#..F#  G1 [#.........] vermelha
+#.....#......|  F1 [##########] verde
+#.....C..#..F#  F2 [##########] verde
+#..p.....#...#
+##############
+vivos: 5, ouro: 102
+-- rodada 4
+Ana (guerreiro) acerta G1 com espada: 8 de dano, vida 0
+G1 caiu!
+Carla (maga) acerta F2 com magia: 5 de dano, vida 19
+##############  Ana [########..] verde
+#........#...#  Carla [##########] verde
+#.f..A...#..F#  F1 [##########] verde
+#.....#......|  F2 [#######...] verde
+#.......C#..F#
+#..p.....#...#
+##############
+vivos: 4, ouro: 106
+-- rodada 5
+Carla (maga) acerta F2 com magia: 4 de dano, vida 15
+##############  Ana [########..] verde
+#........#...#  Carla [##########] verde
+#.f....A.#..F#  F1 [##########] verde
+#.....#......|  F2 [######....] amarela
+#.......C#..F#
+#..p.....#...#
+##############
+vivos: 4, ouro: 105
+-- rodada 6
+Carla (maga) acerta F2 com magia: 4 de dano, vida 11
+##############  Ana [########..] verde
+#........#...#  Carla [##########] verde
+#.f......#..F#  F1 [##########] verde
+#.....#.A....|  F2 [####......] vermelha
+#.......C#..F#
+#..p.....#...#
+##############
+vivos: 4, ouro: 104
+-- rodada 7
+Carla (maga) acerta F2 com magia: 3 de dano, vida 8
+##############  Ana [########..] verde
+#........#...#  Carla [##########] verde
+#.f......#..F#  F1 [##########] verde
+#.....#...A..|  F2 [###.......] vermelha
+#.......C#..F#
+#..p.....#...#
+##############
+vivos: 4, ouro: 103
+-- rodada 8
+Ana (guerreiro) acerta F1 com espada: 4 de dano, vida 20
+Carla (maga) acerta F2 com magia: 5 de dano, vida 3
+F1 (ferro) acerta Ana com marreta: 7 de dano, vida 18
+F2 (ferro) acerta Ana com marreta: 7 de dano, vida 11
+##############  Ana [###.......] vermelha
+#........#...#  Carla [##########] verde
+#.f......#..F#  F1 [########..] verde
+#.....#.....A|  F2 [#.........] vermelha
+#.......C#..F#
+#..p.....#...#
+##############
+vivos: 4, ouro: 102
+-- rodada 9
+Ana (guerreiro) acerta F1 com espada: 5 de dano, vida 15
+Carla (maga) acerta F2 com magia: 4 de dano, vida 0
+F2 caiu!
+o morro treme
+F1 (ferro) acerta Ana com marreta: 5 de dano, vida 6
+##############  Ana [##........] vermelha
+#........#...#  Carla [##########] verde
+#.f......#..F#  F1 [######....] amarela
+#.....#....!A|
+#.......C#.!!#
+#..p.....#.!!#
+##############
+vivos: 3, ouro: 101
+-- rodada 10
+Ana (guerreiro) acerta F1 com espada: 6 de dano, vida 9
+Ana leva uma pedra do teto: 2 de dano, vida 4
+Carla (maga) acerta F1 com magia: 5 de dano, vida 4
+F1 (ferro) acerta Ana com marreta: 10 de dano, vida 0
+Ana caiu!
+##############  Carla [##########] verde
+#........#...#  F1 [#.........] vermelha
+#.f......#..F#
+#.....#..C.!!|
+#........#.!!#
+#..p.....#.!!#
+##############
+vivos: 2, ouro: 100
+-- rodada 11
+Carla (maga) acerta F1 com magia: 4 de dano, vida 0
+F1 caiu!
+o morro treme
+Carla leva uma pedra do teto: 2 de dano, vida 16
+##############  Carla [########..] verde
+#........#.!!#
+#.f......#.!!#
+#.....#....C!|
+#........#.!!#
+#..p.....#.!!#
+##############
+vivos: 1, ouro: 99
+== fim: Ana=0 Carla=16 G1=0 G2=0 F1=0 F2=0

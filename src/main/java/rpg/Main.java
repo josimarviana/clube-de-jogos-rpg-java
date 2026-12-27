@@ -6,9 +6,10 @@ import java.util.Random;
 // RPG do clube, protótipo. Escrito numa madrugada. -- B.
 public class Main {
     public static void main(String[] args) throws Exception {
-        // sem nada, a entrada da mina; com um nome, a sala: java rpg.Main sala-1
+        // sem nada, a entrada da mina; com um nome, a sala; com um número, a semente: java rpg.Main sala-3 7
         Path pasta = args.length == 0 ? Path.of("campanha") : Path.of("campanha", args[0]);
-        Jogo jogo = new Jogo(new Sorteio(new Random()));
+        Random acaso = args.length < 2 ? new Random() : new Random(Long.parseLong(args[1]));
+        Jogo jogo = new Jogo(new Sorteio(acaso));
         jogo.carregarMapa(pasta.resolve("mapa.txt"));
         jogo.carregarCampanha(pasta.resolve("campanha.txt"));
         jogo.batalha(30);

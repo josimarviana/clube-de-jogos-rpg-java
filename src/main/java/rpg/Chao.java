@@ -14,6 +14,9 @@ class Chao {
         return mapa.get(y).charAt(x);
     }
 
+    /** Parede ou porta fechada: ninguém passa. */
+    boolean fechado(int x, int y) { return em(x, y) == '#' || em(x, y) == '|'; }
+
     /** A poção foi pega, a armadilha disparou: a casa volta a ser chão. */
     void limpar(int x, int y) { mapa.get(y).setCharAt(x, '.'); }
 
