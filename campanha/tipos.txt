@@ -1,0 +1,10 @@
+# Os guardiões da mina. Uma linha para cada tipo.
+# molde: o que ele decide (comum, esqueleto, morcego, barro, pedra, ferro); arma "-": não ataca
+# tipo;molde;vida;passo;arma;menor dano;maior dano;ouro que deixa
+goblin;comum;12;1;adaga;2;5;5
+esqueleto;esqueleto;15;1;-;0;0;3
+morcego;morcego;6;3;mordida;1;3;0
+barro;barro;14;1;lama;2;4;0
+barrinho;comum;5;1;lama;1;1;0
+pedra;pedra;20;1;punho;3;7;10
+ferro;ferro;24;0;marreta;4;8;0

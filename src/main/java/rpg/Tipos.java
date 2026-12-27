@@ -1,23 +1,48 @@
 package rpg;
 
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Collections;
+import java.util.List;
 import java.util.Map;
+import java.util.TreeMap;
 
-/** Do nome escrito na campanha para o tipo. É o único lugar que conhece a lista toda. */
+/** Do nome escrito na campanha para o tipo. Os heróis moram no código; os guardiões, no arquivo. */
 class Tipos {
     private static final Tipo DESCONHECIDO = new Tipo();
 
-    static final Map<String, Tipo> TODOS = Map.of(
-            "guerreiro", new Guerreiro(),
-            "maga", new Maga(),
-            "goblin", Fabrica.criar(new Ficha("goblin", "comum", 12, 1, "adaga", 2, 5, 5)),
-            "esqueleto", Fabrica.criar(new Ficha("esqueleto", "esqueleto", 15, 1, "-", 0, 0, 3)),
-            "morcego", Fabrica.criar(new Ficha("morcego", "morcego", 6, 3, "mordida", 1, 3, 0)),
-            "barro", Fabrica.criar(new Ficha("barro", "barro", 14, 1, "lama", 2, 4, 0)),
-            "barrinho", Fabrica.criar(new Ficha("barrinho", "comum", 5, 1, "lama", 1, 1, 0)),
-            "pedra", Fabrica.criar(new Ficha("pedra", "pedra", 20, 1, "punho", 3, 7, 10)),
-            "ferro", Fabrica.criar(new Ficha("ferro", "ferro", 24, 0, "marreta", 4, 8, 0)));
+    static final Map<String, Tipo> TODOS = abrir(Path.of("campanha", "tipos.txt"));
 
     private Tipos() {}
 
     static Tipo de(String nome) { return TODOS.getOrDefault(nome, DESCONHECIDO); }
+
+    private static Map<String, Tipo> abrir(Path arquivo) {
+        try {
+            return ler(Files.readAllLines(arquivo));
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+    }
+
+    /** Lê todas as linhas antes de o jogo começar: o defeito aparece agora, e com o número da linha. */
+    static Map<String, Tipo> ler(List<String> linhas) {
+        Map<String, Tipo> tipos = new TreeMap<>();
+        tipos.put("guerreiro", new Guerreiro());
+        tipos.put("maga", new Maga());
+        for (int n = 0; n < linhas.size(); n++) {
+            String linha = linhas.get(n);
+            if (linha.isBlank() || linha.startsWith("#")) continue;
+            try {
+                Ficha ficha = Ficha.de(linha);
+                if (tipos.containsKey(ficha.tipo())) throw new IllegalArgumentException("tipo repetido: " + ficha.tipo());
+                tipos.put(ficha.tipo(), Fabrica.criar(ficha));
+            } catch (IllegalArgumentException e) {
+                throw new IllegalArgumentException("tipos.txt, linha " + (n + 1) + ": " + e.getMessage(), e);
+            }
+        }
+        return Collections.unmodifiableMap(tipos);
+    }
 }
