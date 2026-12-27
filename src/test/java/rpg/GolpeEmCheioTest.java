@@ -50,6 +50,20 @@ class GolpeEmCheioTest {
         assertTrue(log.contains("G1 pisa na armadilha: 3 de dano, vida 2"), log);
     }
 
+    @Test
+    void empurraParaLongeDeQuemBateu() {
+        int[][] lados = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+        for (int[] lado : lados) {
+            Jogo jogo = new Jogo(SEMPRE_O_MAIOR);        // sem mapa: campo aberto
+            jogo.adicionar("guerreiro", "Ana", 5, 5);
+            jogo.adicionar("goblin", "G1", 5 + lado[0], 5 + lado[1]);
+            jogo.tonto.set(1, 1);
+            RegrasTest.turno(jogo);
+            assertEquals(5 + 2 * lado[0], jogo.x.get(1));
+            assertEquals(5 + 2 * lado[1], jogo.y.get(1));
+        }
+    }
+
     // ---- casos de limite
     @Test
     void contraAParedeFicaOndeEsta() {
