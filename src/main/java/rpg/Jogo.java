@@ -200,50 +200,9 @@ public class Jogo {
 
             int alvo = alvoMaisPerto(i);
             if (alvo == -1) return;
-            int distancia = distancia(i, alvo);
 
-            // anda até ficar do lado (heróis andam 2, monstros 1, morcego 3)
-            int passo = heroi(i) ? 2 : 1;
-            if (tipo.get(i).equals("morcego")) passo = 3;
-            while (distancia > 1 && passo > 0) {
-                int nx = x.get(i), ny = y.get(i);
-                if (x.get(i) < x.get(alvo)) nx = nx + 1;
-                else if (x.get(i) > x.get(alvo)) nx = nx - 1;
-                else if (y.get(i) < y.get(alvo)) ny = ny + 1;
-                else ny = ny - 1;
-                if (chao.em(nx, ny) == '#') {
-                    // bateu na parede: tenta pelo outro lado
-                    nx = x.get(i);
-                    ny = y.get(i);
-                    if (y.get(i) < y.get(alvo)) ny = ny + 1;
-                    else if (y.get(i) > y.get(alvo)) ny = ny - 1;
-                    else if (chao.em(x.get(i), y.get(i) + 1) != '#') ny = ny + 1;
-                    else ny = ny - 1;
-                    if (chao.em(nx, ny) == '#') break;   // encurralado
-                }
-                x.set(i, nx);
-                y.set(i, ny);
-                distancia = distancia(i, alvo);
-                passo--;
-                // a água cansa, menos quem voa
-                if (chao.em(nx, ny) == '~' && !tipo.get(i).equals("morcego")) passo--;
-                // o que tem no chão
-                if (chao.em(nx, ny) == '^' && !tipo.get(i).equals("morcego")) {
-                    ferir(i, 3, nome.get(i) + " pisa na armadilha");
-                    chao.limpar(nx, ny);
-                    if (vida.get(i) <= 0) break;
-                }
-                if (chao.em(nx, ny) == 'p' && heroi(i) && item.get(i).equals("")) {
-                    item.set(i, "poção");
-                    dizer(nome.get(i) + " pega uma poção");
-                    chao.limpar(nx, ny);
-                }
-                if (chao.em(nx, ny) == 'f' && heroi(i) && item.get(i).equals("")) {
-                    item.set(i, "fogo");
-                    dizer(nome.get(i) + " acende a espada no braseiro");
-                    chao.limpar(nx, ny);
-                }
-            }
+            andar(i, alvo);
+            int distancia = distancia(i, alvo);
 
             // ataca. não mexa na ordem dos dados. -- B.
             int dano = 0;
@@ -364,6 +323,56 @@ public class Jogo {
         veneno.set(i, 0);
         item.set(i, "");
         dizer(nome.get(i) + " bebe a poção: vida " + vida.get(i));
+        return true;
+    }
+
+    /** Anda até ficar do lado do alvo: herói, 2 casas; monstro, 1; morcego, 3. */
+    void andar(int i, int alvo) {
+        int passo = heroi(i) ? 2 : 1;
+        if (tipo.get(i).equals("morcego")) passo = 3;
+        while (distancia(i, alvo) > 1 && passo > 0) {
+            int nx = x.get(i), ny = y.get(i);
+            if (x.get(i) < x.get(alvo)) nx = nx + 1;
+            else if (x.get(i) > x.get(alvo)) nx = nx - 1;
+            else if (y.get(i) < y.get(alvo)) ny = ny + 1;
+            else ny = ny - 1;
+            if (chao.em(nx, ny) == '#') {
+                // bateu na parede: tenta pelo outro lado
+                nx = x.get(i);
+                ny = y.get(i);
+                if (y.get(i) < y.get(alvo)) ny = ny + 1;
+                else if (y.get(i) > y.get(alvo)) ny = ny - 1;
+                else if (chao.em(x.get(i), y.get(i) + 1) != '#') ny = ny + 1;
+                else ny = ny - 1;
+                if (chao.em(nx, ny) == '#') break;   // encurralado
+            }
+            x.set(i, nx);
+            y.set(i, ny);
+            passo--;
+            // a água cansa, menos quem voa
+            if (chao.em(nx, ny) == '~' && !tipo.get(i).equals("morcego")) passo--;
+            if (!pisar(i)) break;
+        }
+    }
+
+    /** O que há no chão age sobre quem chegou. Devolve false se a armadilha derrubou. */
+    boolean pisar(int i) {
+        int cx = x.get(i), cy = y.get(i);
+        if (chao.em(cx, cy) == '^' && !tipo.get(i).equals("morcego")) {
+            ferir(i, 3, nome.get(i) + " pisa na armadilha");
+            chao.limpar(cx, cy);
+            return vida.get(i) > 0;
+        }
+        if (chao.em(cx, cy) == 'p' && heroi(i) && item.get(i).equals("")) {
+            item.set(i, "poção");
+            dizer(nome.get(i) + " pega uma poção");
+            chao.limpar(cx, cy);
+        }
+        if (chao.em(cx, cy) == 'f' && heroi(i) && item.get(i).equals("")) {
+            item.set(i, "fogo");
+            dizer(nome.get(i) + " acende a espada no braseiro");
+            chao.limpar(cx, cy);
+        }
         return true;
     }
 }
