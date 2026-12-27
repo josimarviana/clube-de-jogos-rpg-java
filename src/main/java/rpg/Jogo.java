@@ -87,6 +87,9 @@ public class Jogo {
 
     boolean heroi(int i) { return tipo.get(i).equals("guerreiro") || tipo.get(i).equals("maga"); }
 
+    /** Menos de um terço da vida: luta com raiva e bebe a poção. */
+    boolean malFerido(int i) { return vida.get(i) * 3 < vidaCheia.get(i); }
+
     String cor(int i) {
         if (vida.get(i) * 3 < vidaCheia.get(i)) return "vermelha";
         if (vida.get(i) * 3 < vidaCheia.get(i) * 2) return "amarela";
@@ -227,7 +230,7 @@ public class Jogo {
 
     /** Quem está mal e tem uma poção gasta a vez para beber. */
     boolean bebePocao(int i) {
-        if (!item.get(i).equals("poção") || !cor(i).equals("vermelha")) return false;
+        if (!item.get(i).equals("poção") || !malFerido(i)) return false;
         int cura = Math.min(8, vidaCheia.get(i) - vida.get(i));
         vida.set(i, vida.get(i) + cura);
         veneno.set(i, 0);
@@ -361,8 +364,8 @@ public class Jogo {
 
     int danoNoAlvo(int i, int alvo, Golpe golpe) {
         int dano = golpe.dano();
-        // quem está no vermelho luta com raiva
-        if (dano > 0 && cor(i).equals("vermelha")) dano = dano + 2;
+        // quem está mal ferido luta com raiva
+        if (dano > 0 && malFerido(i)) dano = dano + 2;
         if (golpe.arma().equals("magia")) return dano;
         // esqueleto: só toma dano de magia
         if (tipo.get(alvo).equals("esqueleto")) return 0;
