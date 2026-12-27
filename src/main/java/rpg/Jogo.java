@@ -185,23 +185,8 @@ public class Jogo {
 
             sofrerVeneno(i);
 
-            // tonto perde a vez
-            if (tonto.get(i) > 0) {
-                tonto.set(i, tonto.get(i) - 1);
-                dizer(nome.get(i) + " está sem equilíbrio e perde a vez");
-                continue;
-            }
-
-            // quem está mal bebe a poção
-            if (item.get(i).equals("poção") && cor(i).equals("vermelha")) {
-                int cura = 8;
-                if (vida.get(i) + cura > vidaCheia.get(i)) cura = vidaCheia.get(i) - vida.get(i);
-                vida.set(i, vida.get(i) + cura);
-                veneno.set(i, 0);
-                item.set(i, "");
-                dizer(nome.get(i) + " bebe a poção: vida " + vida.get(i));
-                continue;
-            }
+            if (perdeAVez(i)) continue;
+            if (bebePocao(i)) continue;
 
             // procura o alvo mais perto do outro lado
             int alvo = -1, distancia = 999;
@@ -357,5 +342,23 @@ public class Jogo {
         if (veneno.get(i) == 0) return;
         veneno.set(i, veneno.get(i) - 1);
         ferir(i, 1, nome.get(i) + " sofre com o veneno");
+    }
+
+    boolean perdeAVez(int i) {
+        if (tonto.get(i) == 0) return false;
+        tonto.set(i, tonto.get(i) - 1);
+        dizer(nome.get(i) + " está sem equilíbrio e perde a vez");
+        return true;
+    }
+
+    /** Quem está mal e tem uma poção gasta a vez para beber. */
+    boolean bebePocao(int i) {
+        if (!item.get(i).equals("poção") || !cor(i).equals("vermelha")) return false;
+        int cura = Math.min(8, vidaCheia.get(i) - vida.get(i));
+        vida.set(i, vida.get(i) + cura);
+        veneno.set(i, 0);
+        item.set(i, "");
+        dizer(nome.get(i) + " bebe a poção: vida " + vida.get(i));
+        return true;
     }
 }
