@@ -10,7 +10,7 @@ class Tela {
     Tela(Jogo mesa) { this.mesa = mesa; }
 
     static String cor(int vida, int cheia) {
-        if (vida * 3 < cheia) return "vermelha";
+        if (vida * 2 < cheia) return "vermelha";
         if (vida * 3 < cheia * 2) return "amarela";
         return "verde";
     }

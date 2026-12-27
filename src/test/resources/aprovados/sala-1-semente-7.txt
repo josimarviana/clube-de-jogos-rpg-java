@@ -11,7 +11,7 @@ Olhem para cima.
 Carla (maga) acerta G1 com magia: 8 de dano, vida 4
 ##############  Ana [##########] verde
 #....!!.#....#  Carla [##########] verde
-#.CA.!!!.G...#  G1 [###.......] amarela
+#.CA.!!!.G...#  G1 [###.......] vermelha
 #..#.!!!.#...#  G2 [##########] verde
 #....!!!.#G..#  P1 [##########] verde
 #..p..!!P....#
@@ -38,7 +38,7 @@ P1 leva uma pedra do teto: 2 de dano, vida 8
 ##############  Ana [########..] verde
 #....!!.#....#  Carla [########..] verde
 #....!CA..G..#  G2 [##########] verde
-#..#.!!!.#...#  P1 [####......] amarela
+#..#.!!!.#...#  P1 [####......] vermelha
 #....!!P.#...#
 #..p..!!.....#
 ##############

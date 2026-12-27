@@ -8,7 +8,7 @@ Aqui você recebe um jogo **pronto e mal arrumado**: o protótipo do Bruno, um R
 
 | Pasta | O que é |
 |---|---|
-| `src/main/java/rpg/` | o jogo: `Jogo`, que ainda faz quase tudo, o `Chao` e o `Main` |
+| `src/main/java/rpg/` | o jogo: `Jogo` conduz a batalha; `Regras` faz as contas, `Sorteio` tem o dado, `Tela` desenha, `Diario` registra e `Chao` cuida do mapa (aula 4) |
 | `campanha/` | o mapa e os personagens da entrada da mina, a primeira página das *Crônicas do Córrego Rico* |
 | `campanha/sala-1/` | a primeira sala, com o teto solto (aula 3) |
 | `src/test/java/rpg/` | os testes de cada aula |
@@ -33,6 +33,7 @@ A batalha inteira fica gravada em `batalha.txt`.
 ./mvnw test -Dtest=JogoTest              # aula 1
 ./mvnw test -Dtest='BatalhaInteiraTest,RegrasTest,AprovacaoTest'   # aula 2
 ./mvnw test -Dtest='ChaoTest,PrimeiraSalaTest,RegrasTest'          # aula 3
+./mvnw test -Dtest='TelaTest,SorteioTest,DiarioTest,RegrasTest'   # aula 4
 ```
 
 Quando um texto aprovado muda, o teste falha e deixa um arquivo `.recebido.txt` ao lado do aprovado. Leia a diferença. Se a mudança foi de propósito, troque o aprovado pelo recebido. Se não foi, desfaça o que mudou.
@@ -45,10 +46,11 @@ Cada aula tem uma etiqueta (`aula-01`, `aula-02`...), com o código **no fim** d
 git switch -c minha-aula-02 aula-01
 ```
 
-Na aula 3, cada passo da refatoração é um commit. Veja-os em ordem:
+Nas aulas 3 e 4, cada passo da refatoração é um commit. Veja-os em ordem:
 
 ```bash
 git log --oneline --reverse aula-02..aula-03
+git log --oneline --reverse aula-03..aula-04
 ```
 
 O jogo tem defeitos conhecidos, e alguns testes os registram de propósito. Não corrija antes de a aula pedir.

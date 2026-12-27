@@ -53,17 +53,17 @@ class RegrasTest {
 
     // ---- casos de limite
     @Test
-    void umTercoExatoDaVidaAindaNaoEhVermelho() {
+    void umTercoExatoDaVidaAindaNaoEhMalFerido() {
         Jogo jogo = mesa();
         jogo.adicionar("guerreiro", "Ana", 1, 1);
         jogo.vida.set(0, 10);
-        assertEquals("amarela", jogo.cor(0));
+        assertFalse(jogo.malFerido(0));
         jogo.vida.set(0, 9);
-        assertEquals("vermelha", jogo.cor(0));
+        assertTrue(jogo.malFerido(0));
     }
 
     @Test
-    void aPocaoEsperaAVidaFicarVermelha() {
+    void aPocaoEsperaAVidaCairDeUmTerco() {
         Jogo jogo = mesa();
         jogo.adicionar("guerreiro", "Ana", 1, 1);
         jogo.adicionar("goblin", "G1", 9, 9);
@@ -83,6 +83,25 @@ class RegrasTest {
         turno(jogo);
         assertEquals(6, jogo.vida.get(1));
         assertEquals("#...^.#", jogo.mapa.get(1).toString());
+    }
+
+    // ---- as contas da campanha, sem mesa e sem dado (aula 4)
+    @Test
+    void aRaivaSomaAntesDeAPedraDividir() {
+        Golpe golpe = new Golpe("espada", 5);
+        assertEquals(2, Regras.dano(golpe, false, "pedra"));
+        assertEquals(3, Regras.dano(golpe, true, "pedra"));
+    }
+
+    @Test
+    void quemNaoAcertouNaoGanhaRaiva() {
+        assertEquals(0, Regras.dano(new Golpe("", 0), true, "goblin"));
+    }
+
+    @Test
+    void oEsqueletoSoSenteAMagia() {
+        assertEquals(0, Regras.dano(new Golpe("espada", 9), true, "esqueleto"));
+        assertEquals(9, Regras.dano(new Golpe("magia", 9), false, "esqueleto"));
     }
 
     // ---- casos estranhos: o que o jogo faz hoje, mesmo que pareça errado

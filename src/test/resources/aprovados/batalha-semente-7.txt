@@ -12,7 +12,7 @@ Carla (maga) acerta E1 com magia: 8 de dano, vida 7
 ##############  Ana [##########] verde
 #..A..~G....p#  Carla [##########] verde
 #..C..~E..M..#  G1 [##########] verde
-#..##....#.P.#  E1 [####......] amarela
+#..##....#.P.#  E1 [####......] vermelha
 #.....~..#.^.#  M1 [##########] verde
 #f....~.B....#  B1 [##########] verde
 ##############  P1 [##########] verde
@@ -61,7 +61,7 @@ Carla (maga) acerta B1 com magia: 8 de dano, vida 6
 B1 (barro) acerta Carla com lama: 2 de dano, vida 12
 ##############  Ana [########..] verde
 #.....~.....p#  Carla [######....] verde
-#.....A.P....#  B1 [####......] amarela
+#.....A.P....#  B1 [####......] vermelha
 #..##.C..#...#  P1 [##########] verde
 #.....B..#.^.#
 #f....~......#
@@ -102,7 +102,7 @@ Ana (guerreiro) acerta P1 com espada: 2 de dano, vida 18
 Carla (maga) acerta P1 com magia: 8 de dano, vida 10
 P1 (pedra) acerta Ana com punho: 4 de dano, vida 15
 B1b (barrinho) acerta Ana com lama: 1 de dano, vida 14
-##############  Ana [####......] amarela
+##############  Ana [####......] vermelha
 #.....~.....p#  Carla [######....] amarela
 #.....P......#  P1 [#####.....] amarela
 #..##.C..#...#  B1b [##########] verde
@@ -115,7 +115,7 @@ Ana (guerreiro) acerta P1 com espada: 2 de dano, vida 8
 Carla (maga) acerta P1 com magia: 10 de dano, vida 0
 P1 caiu!
 B1b (barrinho) acerta Ana com lama: 1 de dano, vida 13
-##############  Ana [####......] amarela
+##############  Ana [####......] vermelha
 #.....~.....p#  Carla [######....] amarela
 #.....~......#  B1b [##########] verde
 #..##.C..#...#
@@ -126,7 +126,7 @@ vivos: 4, ouro: 109
 -- rodada 10
 Ana (guerreiro) acerta B1b com espada: 7 de dano, vida 0
 B1b caiu!
-##############  Ana [####......] amarela
+##############  Ana [####......] vermelha
 #.....~.....p#  Carla [######....] amarela
 #.....~......#
 #..##.C..#...#

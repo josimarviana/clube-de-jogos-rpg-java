@@ -79,8 +79,6 @@ public class Jogo {
 
     boolean malFerido(int i) { return Regras.malFerido(vida.get(i), vidaCheia.get(i)); }
 
-    String cor(int i) { return Tela.cor(vida.get(i), vidaCheia.get(i)); }
-
     int vivos() {
         int n = 0;
         for (int i = 0; i < tipo.size(); i++) if (vida.get(i) > 0) n++;
