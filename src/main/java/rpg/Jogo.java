@@ -202,92 +202,7 @@ public class Jogo {
             if (alvo == -1) return;
 
             andar(i, alvo);
-            int distancia = distancia(i, alvo);
-
-            // ataca. não mexa na ordem dos dados. -- B.
-            int dano = 0;
-            String arma = "";
-            if (tipo.get(i).equals("guerreiro")) {
-                if (distancia <= 1) {
-                    dano = 4 + dado.nextInt(6);
-                    arma = "espada";
-                    if (item.get(i).equals("fogo")) {
-                        dano = dano + 2;
-                        arma = "espada de fogo";
-                    }
-                }
-            } else if (tipo.get(i).equals("maga")) {
-                dano = 3 + dado.nextInt(8);   // magia alcança longe
-                arma = "magia";
-            } else if (tipo.get(i).equals("goblin")) {
-                if (distancia <= 1) {
-                    dano = 2 + dado.nextInt(4);
-                    arma = "adaga";
-                }
-            } else if (tipo.get(i).equals("morcego")) {
-                if (distancia <= 1) {
-                    dano = 1 + dado.nextInt(3);
-                    arma = "mordida";
-                }
-            } else if (tipo.get(i).equals("barro")) {
-                if (distancia <= 1) {
-                    dano = 2 + dado.nextInt(3);
-                    arma = "lama";
-                }
-            } else if (tipo.get(i).equals("barrinho")) {
-                if (distancia <= 1) {
-                    dano = 1;
-                    arma = "lama";
-                }
-            } else if (tipo.get(i).equals("pedra")) {
-                if (distancia <= 1) {
-                    dano = 3 + dado.nextInt(5);
-                    arma = "punho";
-                }
-            }
-
-            // quem está no vermelho luta com raiva
-            if (dano > 0 && cor(i).equals("vermelha")) dano = dano + 2;
-
-            // esqueleto: só toma dano de magia
-            if (tipo.get(alvo).equals("esqueleto") && !arma.equals("magia")) dano = 0;
-            // pedra: arma comum tira metade
-            if (tipo.get(alvo).equals("pedra") && !arma.equals("magia")) dano = dano / 2;
-            // água apaga o fogo
-            if (arma.equals("espada de fogo") && chao.em(x.get(i), y.get(i)) == '~') {
-                item.set(i, "");
-                dizer("a água apaga a espada de " + nome.get(i));
-            }
-
-            if (dano > 0) {
-                ferir(alvo, dano, nome.get(i) + " (" + tipo.get(i) + ") acerta " + nome.get(alvo) + " com " + arma);
-                // efeitos
-                if (tipo.get(i).equals("morcego") && vida.get(alvo) > 0 && veneno.get(alvo) == 0) {
-                    veneno.set(alvo, 3);
-                    dizer(nome.get(alvo) + " está com veneno");
-                }
-                if (tipo.get(i).equals("pedra") && dano >= 6 && vida.get(alvo) > 0) {
-                    tonto.set(alvo, 1);
-                    dizer(nome.get(alvo) + " perde o equilíbrio");
-                }
-                if (vida.get(alvo) <= 0) {
-                    // o que cada um deixa quando cai
-                    if (tipo.get(alvo).equals("goblin")) {
-                        ouro = ouro + 5;
-                    } else if (tipo.get(alvo).equals("esqueleto")) {
-                        ouro = ouro + 3;
-                    } else if (tipo.get(alvo).equals("pedra")) {
-                        ouro = ouro + 10;
-                    } else if (tipo.get(alvo).equals("barro")) {
-                        // o barro se divide em dois
-                        adicionar("barrinho", nome.get(alvo) + "a", x.get(alvo), y.get(alvo));
-                        adicionar("barrinho", nome.get(alvo) + "b", x.get(alvo), y.get(alvo));
-                        dizer(nome.get(alvo) + " se divide em dois");
-                    }
-                }
-            } else if (distancia <= 1) {
-                dizer(nome.get(i) + " (" + tipo.get(i) + ") ataca " + nome.get(alvo) + " e nada acontece");
-            }
+            atacar(i, alvo);
         }
     }
 
@@ -374,5 +289,111 @@ public class Jogo {
             chao.limpar(cx, cy);
         }
         return true;
+    }
+
+    /** O que saiu do sorteio: a arma e a força. */
+    record Golpe(String arma, int dano) {}
+
+    void atacar(int i, int alvo) {
+        boolean perto = distancia(i, alvo) <= 1;
+        Golpe golpe = sortearGolpe(i, perto);
+        int dano = danoNoAlvo(i, alvo, golpe);
+        // água apaga o fogo
+        if (golpe.arma().equals("espada de fogo") && chao.em(x.get(i), y.get(i)) == '~') {
+            item.set(i, "");
+            dizer("a água apaga a espada de " + nome.get(i));
+        }
+        String quem = nome.get(i) + " (" + tipo.get(i) + ")";
+        if (dano > 0) {
+            ferir(alvo, dano, quem + " acerta " + nome.get(alvo) + " com " + golpe.arma());
+            if (vida.get(alvo) > 0) deixarEfeito(i, alvo, dano);
+            else deixarCair(alvo);
+        } else if (perto) {
+            dizer(quem + " ataca " + nome.get(alvo) + " e nada acontece");
+        }
+    }
+
+    // não mexa na ordem dos dados. -- B.
+    Golpe sortearGolpe(int i, boolean perto) {
+        int dano = 0;
+        String arma = "";
+        if (tipo.get(i).equals("guerreiro")) {
+            if (perto) {
+                dano = 4 + dado.nextInt(6);
+                arma = "espada";
+                if (item.get(i).equals("fogo")) {
+                    dano = dano + 2;
+                    arma = "espada de fogo";
+                }
+            }
+        } else if (tipo.get(i).equals("maga")) {
+            dano = 3 + dado.nextInt(8);   // magia alcança longe
+            arma = "magia";
+        } else if (tipo.get(i).equals("goblin")) {
+            if (perto) {
+                dano = 2 + dado.nextInt(4);
+                arma = "adaga";
+            }
+        } else if (tipo.get(i).equals("morcego")) {
+            if (perto) {
+                dano = 1 + dado.nextInt(3);
+                arma = "mordida";
+            }
+        } else if (tipo.get(i).equals("barro")) {
+            if (perto) {
+                dano = 2 + dado.nextInt(3);
+                arma = "lama";
+            }
+        } else if (tipo.get(i).equals("barrinho")) {
+            if (perto) {
+                dano = 1;
+                arma = "lama";
+            }
+        } else if (tipo.get(i).equals("pedra")) {
+            if (perto) {
+                dano = 3 + dado.nextInt(5);
+                arma = "punho";
+            }
+        }
+        return new Golpe(arma, dano);
+    }
+
+    int danoNoAlvo(int i, int alvo, Golpe golpe) {
+        int dano = golpe.dano();
+        // quem está no vermelho luta com raiva
+        if (dano > 0 && cor(i).equals("vermelha")) dano = dano + 2;
+        if (golpe.arma().equals("magia")) return dano;
+        // esqueleto: só toma dano de magia
+        if (tipo.get(alvo).equals("esqueleto")) return 0;
+        // pedra: arma comum tira metade
+        if (tipo.get(alvo).equals("pedra")) return dano / 2;
+        return dano;
+    }
+
+    void deixarEfeito(int i, int alvo, int dano) {
+        if (tipo.get(i).equals("morcego") && veneno.get(alvo) == 0) {
+            veneno.set(alvo, 3);
+            dizer(nome.get(alvo) + " está com veneno");
+        }
+        if (tipo.get(i).equals("pedra") && dano >= 6) {
+            tonto.set(alvo, 1);
+            dizer(nome.get(alvo) + " perde o equilíbrio");
+        }
+    }
+
+    /** O que cada um deixa quando cai. */
+    void deixarCair(int alvo) {
+        if (tipo.get(alvo).equals("goblin")) {
+            ouro = ouro + 5;
+        } else if (tipo.get(alvo).equals("esqueleto")) {
+            ouro = ouro + 3;
+        } else if (tipo.get(alvo).equals("pedra")) {
+            ouro = ouro + 10;
+        } else if (tipo.get(alvo).equals("barro")) {
+            // o barro se divide em dois
+            adicionar("barrinho", nome.get(alvo) + "a", x.get(alvo), y.get(alvo));
+            adicionar("barrinho", nome.get(alvo) + "b", x.get(alvo), y.get(alvo));
+            dizer(nome.get(alvo) + " se divide em dois");
+        }
     }
 }
