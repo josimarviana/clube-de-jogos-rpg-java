@@ -17,4 +17,10 @@ class Tipo {
 
     /** Quanto tira deste tipo um golpe que chegaria com esse dano. Nunca menos de zero. */
     int sofre(Golpe golpe, int dano) { return dano; }
+
+    /** Depois de acertar alguém que continua de pé. */
+    void aoAcertar(Jogo mesa, int alvo, int dano) {}
+
+    /** Depois de cair. */
+    void aoCair(Jogo mesa, int eu) {}
 }

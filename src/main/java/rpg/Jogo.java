@@ -249,37 +249,10 @@ public class Jogo {
         String quem = nome.get(i) + " (" + tipo.get(i) + ")";
         if (dano > 0) {
             ferir(alvo, dano, quem + " acerta " + nome.get(alvo) + " com " + golpe.arma());
-            if (vida.get(alvo) > 0) deixarEfeito(i, alvo, dano);
-            else deixarCair(alvo);
+            if (vida.get(alvo) > 0) tipoDe(i).aoAcertar(this, alvo, dano);
+            else tipoDe(alvo).aoCair(this, alvo);
         } else if (perto) {
             diario.dizer(quem + " ataca " + nome.get(alvo) + " e nada acontece");
-        }
-    }
-
-    void deixarEfeito(int i, int alvo, int dano) {
-        if (tipo.get(i).equals("morcego") && veneno.get(alvo) == 0) {
-            veneno.set(alvo, 3);
-            diario.dizer(nome.get(alvo) + " está com veneno");
-        }
-        if (tipo.get(i).equals("pedra") && dano >= 6) {
-            tonto.set(alvo, 1);
-            diario.dizer(nome.get(alvo) + " perde o equilíbrio");
-        }
-    }
-
-    /** O que cada um deixa quando cai. */
-    void deixarCair(int alvo) {
-        if (tipo.get(alvo).equals("goblin")) {
-            ouro = ouro + 5;
-        } else if (tipo.get(alvo).equals("esqueleto")) {
-            ouro = ouro + 3;
-        } else if (tipo.get(alvo).equals("pedra")) {
-            ouro = ouro + 10;
-        } else if (tipo.get(alvo).equals("barro")) {
-            // o barro se divide em dois
-            adicionar("barrinho", nome.get(alvo) + "a", x.get(alvo), y.get(alvo));
-            adicionar("barrinho", nome.get(alvo) + "b", x.get(alvo), y.get(alvo));
-            diario.dizer(nome.get(alvo) + " se divide em dois");
         }
     }
 }

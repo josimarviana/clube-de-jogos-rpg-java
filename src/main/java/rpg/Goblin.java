@@ -7,4 +7,6 @@ class Goblin extends Tipo {
     @Override Golpe golpe(Sorteio sorteio, String item, boolean perto) {
         return perto ? new Golpe("adaga", sorteio.entre(2, 5)) : Golpe.NENHUM;
     }
+
+    @Override void aoCair(Jogo mesa, int eu) { Jogo.ouro += 5; }
 }
