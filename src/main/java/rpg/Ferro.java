@@ -18,8 +18,5 @@ class Ferro extends Tipo {
         };
     }
 
-    @Override void aoCair(Jogo mesa, int eu) {
-        mesa.diario.dizer("o morro treme");
-        mesa.chao.soltarTeto(mesa.x.get(eu), mesa.y.get(eu));
-    }
+    @Override void aoCair(Queda queda) { queda.tremer(); }
 }

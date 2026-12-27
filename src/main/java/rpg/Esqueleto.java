@@ -8,5 +8,5 @@ class Esqueleto extends Tipo {
         return golpe.arma().equals("magia") ? dano : 0;
     }
 
-    @Override void aoCair(Jogo mesa, int eu) { Jogo.ouro += 3; }
+    @Override void aoCair(Queda queda) { queda.deixarOuro(3); }
 }

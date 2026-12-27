@@ -8,10 +8,5 @@ class Barro extends Tipo {
         return perto ? new Golpe("lama", dado.entre(2, 4)) : Golpe.NENHUM;
     }
 
-    @Override void aoCair(Jogo mesa, int eu) {
-        String nome = mesa.nome.get(eu);
-        mesa.adicionar("barrinho", nome + "a", mesa.x.get(eu), mesa.y.get(eu));
-        mesa.adicionar("barrinho", nome + "b", mesa.x.get(eu), mesa.y.get(eu));
-        mesa.diario.dizer(nome + " se divide em dois");
-    }
+    @Override void aoCair(Queda queda) { queda.dividirEm("barrinho"); }
 }

@@ -22,5 +22,5 @@ class Tipo {
     void aoAcertar(Alvo alvo, int dano) {}
 
     /** Depois de cair. */
-    void aoCair(Jogo mesa, int eu) {}
+    void aoCair(Queda queda) {}
 }

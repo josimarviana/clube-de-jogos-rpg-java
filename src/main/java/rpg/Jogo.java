@@ -249,7 +249,7 @@ public class Jogo {
         if (dano > 0) {
             ferir(alvo, dano, quem + " acerta " + nome.get(alvo) + " com " + golpe.arma());
             if (vida.get(alvo) > 0) tipoDe(i).aoAcertar(new AlvoNaMesa(this, alvo), dano);
-            else tipoDe(alvo).aoCair(this, alvo);
+            else tipoDe(alvo).aoCair(new QuedaNaMesa(this, alvo));
         } else if (perto) {
             diario.dizer(quem + " ataca " + nome.get(alvo) + " e nada acontece");
         }

@@ -8,5 +8,5 @@ class Goblin extends Tipo {
         return perto ? new Golpe("adaga", dado.entre(2, 5)) : Golpe.NENHUM;
     }
 
-    @Override void aoCair(Jogo mesa, int eu) { Jogo.ouro += 5; }
+    @Override void aoCair(Queda queda) { queda.deixarOuro(5); }
 }

@@ -16,5 +16,5 @@ class Pedra extends Tipo {
         if (dano >= 6) alvo.desequilibrar();
     }
 
-    @Override void aoCair(Jogo mesa, int eu) { Jogo.ouro += 10; }
+    @Override void aoCair(Queda queda) { queda.deixarOuro(10); }
 }
