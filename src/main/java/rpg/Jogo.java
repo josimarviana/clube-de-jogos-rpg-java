@@ -149,6 +149,21 @@ public class Jogo {
         return String.join("\n", d);
     }
 
+    int distancia(int i, int j) {
+        return Math.abs(x.get(i) - x.get(j)) + Math.abs(y.get(i) - y.get(j));
+    }
+
+    /** O adversário mais perto, ou -1 se não há nenhum de pé. */
+    int alvoMaisPerto(int i) {
+        int alvo = -1, menor = 999;
+        for (int j = 0; j < tipo.size(); j++) {
+            if (vida.get(j) <= 0 || x.get(j) < 0 || heroi(j) == heroi(i)) continue;
+            int d = distancia(i, j);
+            if (d < menor) { menor = d; alvo = j; }
+        }
+        return alvo;
+    }
+
     // ------------------------------------------------------------ a batalha
 
     void dizer(String texto) {
@@ -188,14 +203,9 @@ public class Jogo {
             if (perdeAVez(i)) continue;
             if (bebePocao(i)) continue;
 
-            // procura o alvo mais perto do outro lado
-            int alvo = -1, distancia = 999;
-            for (int j = 0; j < tipo.size(); j++) {
-                if (vida.get(j) <= 0 || x.get(j) < 0 || heroi(j) == heroi(i)) continue;
-                int d = Math.abs(x.get(i) - x.get(j)) + Math.abs(y.get(i) - y.get(j));
-                if (d < distancia) { distancia = d; alvo = j; }
-            }
+            int alvo = alvoMaisPerto(i);
             if (alvo == -1) return;
+            int distancia = distancia(i, alvo);
 
             // anda até ficar do lado (heróis andam 2, monstros 1, morcego 3)
             int passo = heroi(i) ? 2 : 1;
@@ -218,7 +228,7 @@ public class Jogo {
                 }
                 x.set(i, nx);
                 y.set(i, ny);
-                distancia = Math.abs(x.get(i) - x.get(alvo)) + Math.abs(y.get(i) - y.get(alvo));
+                distancia = distancia(i, alvo);
                 passo--;
                 // a água cansa, menos quem voa
                 if (casa(nx, ny) == '~' && !tipo.get(i).equals("morcego")) passo--;
