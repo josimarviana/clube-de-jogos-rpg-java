@@ -7,7 +7,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.util.List;
 import java.util.Random;
 import java.util.Set;
-import java.util.TreeSet;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 
@@ -15,11 +14,7 @@ import org.junit.jupiter.params.provider.MethodSource;
 class ContratoDosTiposTest {
     static final List<String> ARMAS = List.of("espada", "espada de fogo", "magia", "adaga", "punho");
 
-    static Set<String> nomes() {
-        Set<String> nomes = new TreeSet<>(Tipos.TODOS.keySet());
-        nomes.add("fidalga");   // e um que ninguém escreveu
-        return nomes;
-    }
+    static Set<String> nomes() { return Tipos.TODOS.keySet(); }
 
     @ParameterizedTest
     @MethodSource("nomes")
@@ -66,6 +61,6 @@ class ContratoDosTiposTest {
         Jogo jogo = RegrasTest.mesa("#####", "#...#", "#####");
         jogo.adicionar(nome, "X", 2, 1);
         JogoTest.capturar(() -> jogo.tipoDe(0).aoCair(new QuedaNaMesa(jogo, 0)));
-        assertTrue(jogo.tipo.stream().allMatch(Tipos.TODOS::containsKey) || nome.equals("fidalga"), jogo.tipo.toString());
+        assertTrue(jogo.tipo.stream().allMatch(Tipos.TODOS::containsKey), jogo.tipo.toString());
     }
 }

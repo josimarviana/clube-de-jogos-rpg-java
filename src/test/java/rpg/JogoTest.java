@@ -72,12 +72,23 @@ class JogoTest {
     }
 
     @Test
-    void tipoDesconhecidoNasceComDezDeVidaENaoAtaca() {
+    void tipoDesconhecidoNaoEntraNaMesa() {
         Jogo jogo = new Jogo(new Sorteio(new Random(1)));
         jogo.adicionar("guerreiro", "Ana", 1, 1);
-        jogo.adicionar("dragao", "D1", 2, 1);
+        var erro = assertThrows(IllegalArgumentException.class, () -> jogo.adicionar("dragao", "D1", 2, 1));
+        assertEquals("tipo desconhecido: dragao", erro.getMessage());
+        assertEquals(1, jogo.nome.size());   // nada pela metade
+        assertEquals(1, jogo.vida.size());
+    }
+
+    /** O que o jogo já fazia com ela, sem ninguém saber. Agora está escrito em tipos.txt. */
+    @Test
+    void aFidalgaNasceComDezDeVidaENaoAtaca() {
+        Jogo jogo = new Jogo(new Sorteio(new Random(1)));
+        jogo.adicionar("guerreiro", "Ana", 1, 1);
+        jogo.adicionar("fidalga", "Mariana", 2, 1);
         assertEquals(10, jogo.vida.get(1));
         String log = capturar(jogo::turno);
-        assertTrue(log.contains("D1 (dragao) ataca Ana e nada acontece"), log);
+        assertTrue(log.contains("Mariana (fidalga) ataca Ana e nada acontece"), log);
     }
 }

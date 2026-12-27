@@ -6,9 +6,13 @@ import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
@@ -37,9 +41,9 @@ class TiposTest {
     }
 
     @Test
-    void aPaginaCincoTemQuarentaGuardioes() {
+    void quarentaDaPaginaCincoEAFidalga() {
         long quantos = Tipos.TODOS.values().stream().filter(t -> t instanceof Guardiao).count();
-        assertEquals(40, quantos);
+        assertEquals(41, quantos);
     }
 
     // ---- casos de limite
@@ -52,7 +56,15 @@ class TiposTest {
     @Test
     void linhaVaziaEComentarioNaoContam() {
         Map<String, Tipo> tipos = Tipos.ler(List.of("# nada", "", "seixo;comum;7;2;pedrada;1;3;1"));
-        assertEquals(java.util.Set.of("guerreiro", "maga", "seixo"), tipos.keySet());
+        assertEquals(Set.of("guerreiro", "maga", "seixo"), tipos.keySet());
+    }
+
+    @Test
+    void aCampanhaDizALinhaDoDefeito(@TempDir Path pasta) throws Exception {
+        Path arquivo = Files.writeString(pasta.resolve("campanha.txt"), "# página 5\ngranito;G1;2;1\nganito;G2;3;1\n");
+        Jogo jogo = new Jogo(new DadoCombinado());
+        var erro = assertThrows(IllegalArgumentException.class, () -> jogo.carregarCampanha(arquivo));
+        assertEquals("campanha.txt, linha 3: tipo desconhecido: ganito", erro.getMessage());
     }
 
     // ---- linhas com defeito: nenhuma entra calada

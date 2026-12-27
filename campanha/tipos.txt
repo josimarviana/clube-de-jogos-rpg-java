@@ -50,3 +50,6 @@ granito;pedra;28;1;punho;4;8;12
 trilho;ferro;20;0;tranco;3;6;0
 bigorna;ferro;30;0;tranco;5;8;0
 argila;barro;12;1;lama;2;3;0
+
+# mandou a carta aos heróis; não luta
+fidalga;comum;10;1;-;0;0;0

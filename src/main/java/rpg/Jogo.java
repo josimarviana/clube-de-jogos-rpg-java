@@ -38,6 +38,7 @@ public class Jogo {
     // ------------------------------------------------------------ montar a mesa
 
     void adicionar(String t, String n, int px, int py) {
+        int cheia = Regras.vidaCheia(t);   // tipo desconhecido para aqui, antes de mexer nas listas
         tipo.add(t);
         nome.add(n);
         x.add(px);
@@ -45,8 +46,8 @@ public class Jogo {
         veneno.add(0);
         tonto.add(0);
         item.add("");
-        vida.add(Regras.vidaCheia(t));
-        vidaCheia.add(Regras.vidaCheia(t));
+        vida.add(cheia);
+        vidaCheia.add(cheia);
     }
 
     void carregarMapa(Path arquivo) throws IOException {
@@ -57,7 +58,9 @@ public class Jogo {
     }
 
     void carregarCampanha(Path arquivo) throws IOException {
-        for (String linha : Files.readAllLines(arquivo)) {
+        List<String> linhas = Files.readAllLines(arquivo);
+        for (int n = 0; n < linhas.size(); n++) {
+            String linha = linhas.get(n);
             if (linha.isBlank() || linha.startsWith("#")) continue;
             if (linha.startsWith(">")) {
                 // a primeira fala abre a batalha
@@ -66,9 +69,13 @@ public class Jogo {
                 continue;
             }
             String[] campos = linha.split(";");
-            int px = campos[2].equals("-") ? -1 : Integer.parseInt(campos[2]);
-            int py = campos[3].equals("-") ? -1 : Integer.parseInt(campos[3]);
-            adicionar(campos[0], campos[1], px, py);
+            try {
+                int px = campos[2].equals("-") ? -1 : Integer.parseInt(campos[2]);
+                int py = campos[3].equals("-") ? -1 : Integer.parseInt(campos[3]);
+                adicionar(campos[0], campos[1], px, py);
+            } catch (IllegalArgumentException e) {
+                throw new IllegalArgumentException(arquivo.getFileName() + ", linha " + (n + 1) + ": " + e.getMessage(), e);
+            }
         }
     }
 

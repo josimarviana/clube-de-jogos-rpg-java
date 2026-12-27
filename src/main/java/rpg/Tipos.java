@@ -11,13 +11,15 @@ import java.util.TreeMap;
 
 /** Do nome escrito na campanha para o tipo. Os heróis moram no código; os guardiões, no arquivo. */
 class Tipos {
-    private static final Tipo DESCONHECIDO = new Tipo();
-
     static final Map<String, Tipo> TODOS = abrir(Path.of("campanha", "tipos.txt"));
 
     private Tipos() {}
 
-    static Tipo de(String nome) { return TODOS.getOrDefault(nome, DESCONHECIDO); }
+    static Tipo de(String nome) {
+        Tipo tipo = TODOS.get(nome);
+        if (tipo == null) throw new IllegalArgumentException("tipo desconhecido: " + nome);
+        return tipo;
+    }
 
     private static Map<String, Tipo> abrir(Path arquivo) {
         try {
