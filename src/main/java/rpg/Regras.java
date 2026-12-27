@@ -15,11 +15,6 @@ class Regras {
     static int dano(Golpe golpe, boolean comRaiva, String tipoDoAlvo) {
         int dano = golpe.dano();
         if (dano > 0 && comRaiva) dano = dano + 2;
-        if (golpe.arma().equals("magia")) return dano;
-        // esqueleto: só toma dano de magia
-        if (tipoDoAlvo.equals("esqueleto")) return 0;
-        // pedra: arma comum tira metade
-        if (tipoDoAlvo.equals("pedra")) return dano / 2;
-        return dano;
+        return Tipos.de(tipoDoAlvo).sofre(golpe, dano);
     }
 }
