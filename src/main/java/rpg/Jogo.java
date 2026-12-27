@@ -29,6 +29,7 @@ public class Jogo {
     // o mapa: # parede, . chão, ~ água, p poção, f fogo, ^ armadilha, ! teto solto
     List<StringBuilder> mapa = new ArrayList<>();
     Chao chao = new Chao(mapa);
+    Tela tela = new Tela(this);
 
     // tudo o que aconteceu, para gravar no fim
     List<String> diario = new ArrayList<>();
@@ -90,18 +91,7 @@ public class Jogo {
     /** Menos de um terço da vida: luta com raiva e bebe a poção. */
     boolean malFerido(int i) { return vida.get(i) * 3 < vidaCheia.get(i); }
 
-    String cor(int i) {
-        if (vida.get(i) * 3 < vidaCheia.get(i)) return "vermelha";
-        if (vida.get(i) * 3 < vidaCheia.get(i) * 2) return "amarela";
-        return "verde";
-    }
-
-    String barra(int i) {
-        StringBuilder s = new StringBuilder("[");
-        int cheios = Math.max(0, vida.get(i)) * 10 / vidaCheia.get(i);
-        for (int k = 0; k < 10; k++) s.append(k < cheios ? "#" : ".");
-        return s.append("] ").append(cor(i)).toString();
-    }
+    String cor(int i) { return Tela.cor(vida.get(i), vidaCheia.get(i)); }
 
     int vivos() {
         int n = 0;
@@ -119,33 +109,7 @@ public class Jogo {
         return !herois || !monstros;
     }
 
-    String resumo() {
-        StringBuilder s = new StringBuilder("== fim:");
-        for (int i = 0; i < tipo.size(); i++) {
-            if (x.get(i) < 0) continue;
-            s.append(" ").append(nome.get(i)).append("=").append(Math.max(0, vida.get(i)));
-        }
-        return s.toString();
-    }
-
-    String desenho() {
-        List<StringBuilder> d = new ArrayList<>();
-        for (StringBuilder linha : mapa) d.add(new StringBuilder(linha));
-        for (int i = 0; i < tipo.size(); i++) {
-            if (vida.get(i) <= 0 || x.get(i) < 0) continue;
-            if (y.get(i) < d.size() && x.get(i) < d.get(y.get(i)).length()) {
-                d.get(y.get(i)).setCharAt(x.get(i), nome.get(i).charAt(0));
-            }
-        }
-        for (int i = 0, linha = 0; i < tipo.size(); i++) {
-            if (vida.get(i) <= 0 || x.get(i) < 0) continue;
-            String barra = nome.get(i) + " " + barra(i);
-            if (linha < d.size()) d.get(linha).append("  ").append(barra);
-            else d.add(new StringBuilder(barra));
-            linha++;
-        }
-        return String.join("\n", d);
-    }
+    String resumo() { return tela.resumo(); }
 
     int distancia(int i, int j) {
         return Math.abs(x.get(i) - x.get(j)) + Math.abs(y.get(i) - y.get(j));
@@ -173,11 +137,11 @@ public class Jogo {
         String quando = LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss"));
         diario.add(0, "RPG do clube, batalha de " + quando);
         for (String linha : diario) System.out.println(linha);
-        dizer(desenho());
+        dizer(tela.desenho());
         while (rodada < maximo && !acabou()) {
             dizer("-- rodada " + (rodada + 1));
             turno();
-            dizer(desenho());
+            dizer(tela.desenho());
             dizer("vivos: " + vivos() + ", ouro: " + ouro);
         }
         if (!acabou()) dizer("ninguém venceu em " + maximo + " rodadas");
