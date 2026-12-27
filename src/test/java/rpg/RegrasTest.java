@@ -1,0 +1,119 @@
+package rpg;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.util.Random;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+/** As regras que a batalha inteira nunca usa, uma por teste. O que elas fazem hoje, certo ou errado. */
+class RegrasTest {
+
+    @BeforeEach
+    void enchaOCofre() { Jogo.ouro = 100; }
+
+    static Jogo mesa(String... mapa) {
+        Jogo jogo = new Jogo(new Random(7));
+        for (String linha : mapa) jogo.mapa.add(new StringBuilder(linha));
+        return jogo;
+    }
+
+    static String turno(Jogo jogo) { return JogoTest.capturar(jogo::turno); }
+
+    // ---- casos normais
+    @Test
+    void quemPassaPelaPocaoGuarda() {
+        Jogo jogo = mesa("#######", "#.p...#", "#######");
+        jogo.adicionar("guerreiro", "Ana", 1, 1);
+        jogo.adicionar("goblin", "G1", 5, 1);
+        assertTrue(turno(jogo).startsWith("Ana pega uma poção\n"));
+        assertEquals("poção", jogo.item.get(0));
+        assertEquals("#.....#", jogo.mapa.get(1).toString());
+    }
+
+    @Test
+    void aEspadaDeFogoTiraDoisAMais() {
+        Jogo jogo = mesa("######", "#.f..#", "######");
+        jogo.adicionar("guerreiro", "Ana", 1, 1);
+        jogo.adicionar("goblin", "G1", 4, 1);
+        String log = turno(jogo);
+        assertTrue(log.contains("Ana (guerreiro) acerta G1 com espada de fogo: 10 de dano"), log);   // sem fogo, 8
+    }
+
+    @Test
+    void aArmadilhaTiraTresESome() {
+        Jogo jogo = mesa("#######", "#.^...#", "#######");
+        jogo.adicionar("guerreiro", "Ana", 1, 1);
+        jogo.adicionar("goblin", "G1", 5, 1);
+        assertTrue(turno(jogo).startsWith("Ana pisa na armadilha: 3 de dano, vida 27\n"));
+        assertEquals("#.....#", jogo.mapa.get(1).toString());
+    }
+
+    // ---- casos de limite
+    @Test
+    void umTercoExatoDaVidaAindaNaoEhVermelho() {
+        Jogo jogo = mesa();
+        jogo.adicionar("guerreiro", "Ana", 1, 1);
+        jogo.vida.set(0, 10);
+        assertEquals("amarela", jogo.cor(0));
+        jogo.vida.set(0, 9);
+        assertEquals("vermelha", jogo.cor(0));
+    }
+
+    @Test
+    void aPocaoEsperaAVidaFicarVermelha() {
+        Jogo jogo = mesa();
+        jogo.adicionar("guerreiro", "Ana", 1, 1);
+        jogo.adicionar("goblin", "G1", 9, 9);
+        jogo.item.set(0, "poção");
+        jogo.vida.set(0, 10);
+        assertFalse(turno(jogo).contains("bebe"));
+        jogo.vida.set(0, 9);
+        assertTrue(turno(jogo).contains("Ana bebe a poção: vida 17"));
+    }
+
+    @Test
+    void oMorcegoVoaPorCimaDaArmadilha() {
+        Jogo jogo = mesa("#######", "#...^.#", "#######");
+        jogo.adicionar("guerreiro", "Ana", 1, 1);
+        jogo.adicionar("morcego", "M1", 5, 1);
+        jogo.tonto.set(0, 1);   // a Ana perde a vez, e o morcego vem
+        turno(jogo);
+        assertEquals(6, jogo.vida.get(1));
+        assertEquals("#...^.#", jogo.mapa.get(1).toString());
+    }
+
+    // ---- casos estranhos: o que o jogo faz hoje, mesmo que pareça errado
+    @Test
+    void quemCaiPeloVenenoAindaAtaca() {
+        Jogo jogo = mesa();
+        jogo.adicionar("goblin", "G1", 1, 1);
+        jogo.adicionar("guerreiro", "Ana", 2, 1);
+        jogo.vida.set(0, 1);
+        jogo.veneno.set(0, 1);
+        String log = turno(jogo);
+        assertTrue(log.contains("G1 caiu!\nG1 (goblin) acerta Ana"), log);
+    }
+
+    @Test
+    void osBarrinhosNascemNaMesmaCasaEJaJogam() {
+        Jogo jogo = mesa();
+        jogo.adicionar("guerreiro", "Ana", 1, 1);
+        jogo.adicionar("barro", "B1", 2, 1);
+        jogo.vida.set(1, 1);
+        String log = turno(jogo);
+        assertEquals(jogo.x.get(2), jogo.x.get(3));
+        assertTrue(log.contains("B1a (barrinho) acerta Ana") && log.contains("B1b (barrinho) acerta Ana"), log);
+    }
+
+    @Test
+    void oCofrePassaDeUmJogoParaOOutro() {
+        Jogo primeiro = mesa();
+        primeiro.adicionar("guerreiro", "Ana", 1, 1);
+        turno(primeiro);
+        mesa();   // outro jogo, novo em folha
+        assertEquals(99, Jogo.ouro);
+    }
+}

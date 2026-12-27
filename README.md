@@ -11,6 +11,7 @@ Aqui você recebe um jogo **pronto e mal arrumado**: o protótipo do Bruno, um R
 | `src/main/java/rpg/` | o jogo: `Jogo`, que faz tudo, e o `Main` |
 | `campanha/` | o mapa e os personagens da primeira página das *Crônicas do Córrego Rico* |
 | `src/test/java/rpg/` | os testes de cada aula |
+| `src/test/resources/aprovados/` | os textos aprovados (aula 2) |
 
 ## Como jogar
 
@@ -28,7 +29,10 @@ A batalha inteira fica gravada em `batalha.txt`.
 ```bash
 ./mvnw test                              # todos
 ./mvnw test -Dtest=JogoTest              # aula 1
+./mvnw test -Dtest='BatalhaInteiraTest,RegrasTest,AprovacaoTest'   # aula 2
 ```
+
+Quando um texto aprovado muda, o teste falha e deixa um arquivo `.recebido.txt` ao lado do aprovado. Leia a diferença. Se a mudança foi de propósito, troque o aprovado pelo recebido. Se não foi, desfaça o que mudou.
 
 ## Por onde começar
 
