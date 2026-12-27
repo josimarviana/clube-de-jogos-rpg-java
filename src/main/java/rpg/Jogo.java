@@ -49,16 +49,8 @@ public class Jogo {
         veneno.add(0);
         tonto.add(0);
         item.add("");
-        if (t.equals("guerreiro")) vida.add(30);
-        else if (t.equals("maga")) vida.add(18);
-        else if (t.equals("goblin")) vida.add(12);
-        else if (t.equals("esqueleto")) vida.add(15);
-        else if (t.equals("morcego")) vida.add(6);
-        else if (t.equals("barro")) vida.add(14);
-        else if (t.equals("barrinho")) vida.add(5);
-        else if (t.equals("pedra")) vida.add(20);
-        else vida.add(10);
-        vidaCheia.add(vida.get(vida.size() - 1));
+        vida.add(Regras.vidaCheia(t));
+        vidaCheia.add(Regras.vidaCheia(t));
     }
 
     void carregarMapa(Path arquivo) throws IOException {
@@ -86,10 +78,9 @@ public class Jogo {
 
     // ------------------------------------------------------------ perguntas
 
-    boolean heroi(int i) { return tipo.get(i).equals("guerreiro") || tipo.get(i).equals("maga"); }
+    boolean heroi(int i) { return Regras.heroi(tipo.get(i)); }
 
-    /** Menos de um terço da vida: luta com raiva e bebe a poção. */
-    boolean malFerido(int i) { return vida.get(i) * 3 < vidaCheia.get(i); }
+    boolean malFerido(int i) { return Regras.malFerido(vida.get(i), vidaCheia.get(i)); }
 
     String cor(int i) { return Tela.cor(vida.get(i), vidaCheia.get(i)); }
 
@@ -262,7 +253,7 @@ public class Jogo {
     void atacar(int i, int alvo) {
         boolean perto = distancia(i, alvo) <= 1;
         Golpe golpe = sorteio.golpe(tipo.get(i), item.get(i), perto);
-        int dano = danoNoAlvo(i, alvo, golpe);
+        int dano = Regras.dano(golpe, malFerido(i), tipo.get(alvo));
         // água apaga o fogo
         if (golpe.arma().equals("espada de fogo") && chao.em(x.get(i), y.get(i)) == '~') {
             item.set(i, "");
@@ -276,18 +267,6 @@ public class Jogo {
         } else if (perto) {
             dizer(quem + " ataca " + nome.get(alvo) + " e nada acontece");
         }
-    }
-
-    int danoNoAlvo(int i, int alvo, Golpe golpe) {
-        int dano = golpe.dano();
-        // quem está mal ferido luta com raiva
-        if (dano > 0 && malFerido(i)) dano = dano + 2;
-        if (golpe.arma().equals("magia")) return dano;
-        // esqueleto: só toma dano de magia
-        if (tipo.get(alvo).equals("esqueleto")) return 0;
-        // pedra: arma comum tira metade
-        if (tipo.get(alvo).equals("pedra")) return dano / 2;
-        return dano;
     }
 
     void deixarEfeito(int i, int alvo, int dano) {
