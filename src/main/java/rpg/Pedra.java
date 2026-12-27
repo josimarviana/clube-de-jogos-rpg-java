@@ -1,12 +1,8 @@
 package rpg;
 
-/** Arma comum tira metade; o punho desequilibra. */
-class Pedra extends Tipo {
-    @Override int vidaCheia() { return 20; }
-
-    @Override Golpe golpe(Dado dado, String item, boolean perto) {
-        return perto ? new Golpe("punho", dado.entre(3, 7)) : Golpe.NENHUM;
-    }
+/** Arma comum tira metade; o golpe forte desequilibra. */
+class Pedra extends Guardiao {
+    Pedra(Ficha ficha) { super(ficha); }
 
     @Override int sofre(Golpe golpe, int dano) {
         return golpe.arma().equals("magia") ? dano : dano / 2;
@@ -15,6 +11,4 @@ class Pedra extends Tipo {
     @Override void aoAcertar(Alvo alvo, int dano) {
         if (dano >= 6) alvo.desequilibrar();
     }
-
-    @Override void aoCair(Queda queda) { queda.deixarOuro(10); }
 }

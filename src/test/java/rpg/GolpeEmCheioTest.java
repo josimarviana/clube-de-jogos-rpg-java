@@ -99,8 +99,8 @@ class GolpeEmCheioTest {
         };
         new Guerreiro().aoAcertar(anota, 8);
         new Guerreiro().aoAcertar(anota, 9);
-        new Morcego().aoAcertar(anota, 1);
-        new Pedra().aoAcertar(anota, 6);
+        Tipos.de("morcego").aoAcertar(anota, 1);
+        Tipos.de("pedra").aoAcertar(anota, 6);
         assertEquals(List.of("empurrão", "veneno 3", "tonto"), pedidos);
     }
 

@@ -1,14 +1,8 @@
 package rpg;
 
-/** Não sai do lugar. A magia escorre, o fogo amolece. Quando cai, o teto em volta se solta. */
-class Ferro extends Tipo {
-    @Override int vidaCheia() { return 24; }
-
-    @Override int passo() { return 0; }
-
-    @Override Golpe golpe(Dado dado, String item, boolean perto) {
-        return perto ? new Golpe("marreta", dado.entre(4, 8)) : Golpe.NENHUM;
-    }
+/** A magia escorre, o fogo amolece. Quando cai, o teto em volta se solta. */
+class Ferro extends Guardiao {
+    Ferro(Ficha ficha) { super(ficha); }
 
     @Override int sofre(Golpe golpe, int dano) {
         return switch (golpe.arma()) {
@@ -18,5 +12,8 @@ class Ferro extends Tipo {
         };
     }
 
-    @Override void aoCair(Queda queda) { queda.tremer(); }
+    @Override void aoCair(Queda queda) {
+        super.aoCair(queda);
+        queda.tremer();
+    }
 }
