@@ -186,9 +186,7 @@ public class Jogo {
             // veneno
             if (veneno.get(i) > 0) {
                 veneno.set(i, veneno.get(i) - 1);
-                vida.set(i, vida.get(i) - 1);
-                dizer(nome.get(i) + " sofre com o veneno: 1 de dano, vida " + Math.max(0, vida.get(i)));
-                if (vida.get(i) <= 0) dizer(nome.get(i) + " caiu!");
+                ferir(i, 1, nome.get(i) + " sofre com o veneno");
             }
 
             // tonto perde a vez
@@ -245,13 +243,9 @@ public class Jogo {
                 if (casa(nx, ny) == '~' && !tipo.get(i).equals("morcego")) passo--;
                 // o que tem no chão
                 if (casa(nx, ny) == '^' && !tipo.get(i).equals("morcego")) {
-                    vida.set(i, vida.get(i) - 3);
-                    dizer(nome.get(i) + " pisa na armadilha: 3 de dano, vida " + Math.max(0, vida.get(i)));
+                    ferir(i, 3, nome.get(i) + " pisa na armadilha");
                     mapa.get(ny).setCharAt(nx, '.');
-                    if (vida.get(i) <= 0) {
-                        dizer(nome.get(i) + " caiu!");
-                        break;
-                    }
+                    if (vida.get(i) <= 0) break;
                 }
                 if (casa(nx, ny) == 'p' && heroi(i) && item.get(i).equals("")) {
                     item.set(i, "poção");
@@ -321,9 +315,7 @@ public class Jogo {
             }
 
             if (dano > 0) {
-                vida.set(alvo, vida.get(alvo) - dano);
-                dizer(String.format("%s (%s) acerta %s com %s: %d de dano, vida %d",
-                        nome.get(i), tipo.get(i), nome.get(alvo), arma, dano, Math.max(0, vida.get(alvo))));
+                ferir(alvo, dano, nome.get(i) + " (" + tipo.get(i) + ") acerta " + nome.get(alvo) + " com " + arma);
                 // efeitos
                 if (tipo.get(i).equals("morcego") && vida.get(alvo) > 0 && veneno.get(alvo) == 0) {
                     veneno.set(alvo, 3);
@@ -334,7 +326,6 @@ public class Jogo {
                     dizer(nome.get(alvo) + " perde o equilíbrio");
                 }
                 if (vida.get(alvo) <= 0) {
-                    dizer(nome.get(alvo) + " caiu!");
                     // o que cada um deixa quando cai
                     if (tipo.get(alvo).equals("goblin")) {
                         ouro = ouro + 5;
@@ -357,5 +348,12 @@ public class Jogo {
 
     void gastarLamparinas() {
         if (ouro > 0) ouro = ouro - 1;
+    }
+
+    /** Tira vida e conta o que houve. O golpe, o veneno e a armadilha passam por aqui. */
+    void ferir(int i, int dano, String oQueHouve) {
+        vida.set(i, vida.get(i) - dano);
+        dizer(oQueHouve + ": " + dano + " de dano, vida " + Math.max(0, vida.get(i)));
+        if (vida.get(i) <= 0) dizer(nome.get(i) + " caiu!");
     }
 }
