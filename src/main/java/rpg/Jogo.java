@@ -75,10 +75,10 @@ public class Jogo {
                 fala = linha.substring(2);   // não mexa: sem isto a batalha não abre
                 continue;
             }
-            String[] p = linha.split(";");
-            int px = p[2].equals("-") ? -1 : Integer.parseInt(p[2]);
-            int py = p[3].equals("-") ? -1 : Integer.parseInt(p[3]);
-            adicionar(p[0], p[1], px, py);
+            String[] campos = linha.split(";");
+            int px = campos[2].equals("-") ? -1 : Integer.parseInt(campos[2]);
+            int py = campos[3].equals("-") ? -1 : Integer.parseInt(campos[3]);
+            adicionar(campos[0], campos[1], px, py);
         }
     }
 
@@ -211,18 +211,18 @@ public class Jogo {
             }
 
             // procura o alvo mais perto do outro lado
-            int alvo = -1, melhor = 999;
+            int alvo = -1, distancia = 999;
             for (int j = 0; j < tipo.size(); j++) {
                 if (vida.get(j) <= 0 || x.get(j) < 0 || heroi(j) == heroi(i)) continue;
                 int d = Math.abs(x.get(i) - x.get(j)) + Math.abs(y.get(i) - y.get(j));
-                if (d < melhor) { melhor = d; alvo = j; }
+                if (d < distancia) { distancia = d; alvo = j; }
             }
             if (alvo == -1) return;
 
             // anda até ficar do lado (heróis andam 2, monstros 1, morcego 3)
             int passo = heroi(i) ? 2 : 1;
             if (tipo.get(i).equals("morcego")) passo = 3;
-            while (melhor > 1 && passo > 0) {
+            while (distancia > 1 && passo > 0) {
                 int nx = x.get(i), ny = y.get(i);
                 if (x.get(i) < x.get(alvo)) nx = nx + 1;
                 else if (x.get(i) > x.get(alvo)) nx = nx - 1;
@@ -240,7 +240,7 @@ public class Jogo {
                 }
                 x.set(i, nx);
                 y.set(i, ny);
-                melhor = Math.abs(x.get(i) - x.get(alvo)) + Math.abs(y.get(i) - y.get(alvo));
+                distancia = Math.abs(x.get(i) - x.get(alvo)) + Math.abs(y.get(i) - y.get(alvo));
                 passo--;
                 // a água cansa, menos quem voa
                 if (casa(nx, ny) == '~' && !tipo.get(i).equals("morcego")) passo--;
@@ -268,43 +268,43 @@ public class Jogo {
 
             // ataca. não mexa na ordem dos dados. -- B.
             int dano = 0;
-            String como = "";
+            String arma = "";
             if (tipo.get(i).equals("guerreiro")) {
-                if (melhor <= 1) {
+                if (distancia <= 1) {
                     dano = 4 + dado.nextInt(6);
-                    como = "espada";
+                    arma = "espada";
                     if (item.get(i).equals("fogo")) {
                         dano = dano + 2;
-                        como = "espada de fogo";
+                        arma = "espada de fogo";
                     }
                 }
             } else if (tipo.get(i).equals("maga")) {
                 dano = 3 + dado.nextInt(8);   // magia alcança longe
-                como = "magia";
+                arma = "magia";
             } else if (tipo.get(i).equals("goblin")) {
-                if (melhor <= 1) {
+                if (distancia <= 1) {
                     dano = 2 + dado.nextInt(4);
-                    como = "adaga";
+                    arma = "adaga";
                 }
             } else if (tipo.get(i).equals("morcego")) {
-                if (melhor <= 1) {
+                if (distancia <= 1) {
                     dano = 1 + dado.nextInt(3);
-                    como = "mordida";
+                    arma = "mordida";
                 }
             } else if (tipo.get(i).equals("barro")) {
-                if (melhor <= 1) {
+                if (distancia <= 1) {
                     dano = 2 + dado.nextInt(3);
-                    como = "lama";
+                    arma = "lama";
                 }
             } else if (tipo.get(i).equals("barrinho")) {
-                if (melhor <= 1) {
+                if (distancia <= 1) {
                     dano = 1;
-                    como = "lama";
+                    arma = "lama";
                 }
             } else if (tipo.get(i).equals("pedra")) {
-                if (melhor <= 1) {
+                if (distancia <= 1) {
                     dano = 3 + dado.nextInt(5);
-                    como = "punho";
+                    arma = "punho";
                 }
             }
 
@@ -312,11 +312,11 @@ public class Jogo {
             if (dano > 0 && cor(i).equals("vermelha")) dano = dano + 2;
 
             // esqueleto: só toma dano de magia
-            if (tipo.get(alvo).equals("esqueleto") && !como.equals("magia")) dano = 0;
+            if (tipo.get(alvo).equals("esqueleto") && !arma.equals("magia")) dano = 0;
             // pedra: arma comum tira metade
-            if (tipo.get(alvo).equals("pedra") && !como.equals("magia")) dano = dano / 2;
+            if (tipo.get(alvo).equals("pedra") && !arma.equals("magia")) dano = dano / 2;
             // água apaga o fogo
-            if (como.equals("espada de fogo") && casa(x.get(i), y.get(i)) == '~') {
+            if (arma.equals("espada de fogo") && casa(x.get(i), y.get(i)) == '~') {
                 item.set(i, "");
                 dizer("a água apaga a espada de " + nome.get(i));
             }
@@ -324,7 +324,7 @@ public class Jogo {
             if (dano > 0) {
                 vida.set(alvo, vida.get(alvo) - dano);
                 dizer(String.format("%s (%s) acerta %s com %s: %d de dano, vida %d",
-                        nome.get(i), tipo.get(i), nome.get(alvo), como, dano, Math.max(0, vida.get(alvo))));
+                        nome.get(i), tipo.get(i), nome.get(alvo), arma, dano, Math.max(0, vida.get(alvo))));
                 // efeitos
                 if (tipo.get(i).equals("morcego") && vida.get(alvo) > 0 && veneno.get(alvo) == 0) {
                     veneno.set(alvo, 3);
@@ -350,7 +350,7 @@ public class Jogo {
                         dizer(nome.get(alvo) + " se divide em dois");
                     }
                 }
-            } else if (melhor <= 1) {
+            } else if (distancia <= 1) {
                 dizer(nome.get(i) + " (" + tipo.get(i) + ") ataca " + nome.get(alvo) + " e nada acontece");
             }
         }
