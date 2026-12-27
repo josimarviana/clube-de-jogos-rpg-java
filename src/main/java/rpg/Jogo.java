@@ -35,9 +35,9 @@ public class Jogo {
     List<String> diario = new ArrayList<>();
     String fala = "";
     int rodada = 0;
-    Random dado;
+    Sorteio sorteio;
 
-    Jogo(Random dado) { this.dado = dado; }
+    Jogo(Random dado) { sorteio = new Sorteio(dado); }
 
     // ------------------------------------------------------------ montar a mesa
 
@@ -259,12 +259,9 @@ public class Jogo {
         ferir(i, 2, nome.get(i) + " leva uma pedra do teto");
     }
 
-    /** O que saiu do sorteio: a arma e a força. */
-    record Golpe(String arma, int dano) {}
-
     void atacar(int i, int alvo) {
         boolean perto = distancia(i, alvo) <= 1;
-        Golpe golpe = sortearGolpe(i, perto);
+        Golpe golpe = sorteio.golpe(tipo.get(i), item.get(i), perto);
         int dano = danoNoAlvo(i, alvo, golpe);
         // água apaga o fogo
         if (golpe.arma().equals("espada de fogo") && chao.em(x.get(i), y.get(i)) == '~') {
@@ -279,51 +276,6 @@ public class Jogo {
         } else if (perto) {
             dizer(quem + " ataca " + nome.get(alvo) + " e nada acontece");
         }
-    }
-
-    // cada golpe gasta um número do sorteio: mudar a ordem muda todas as batalhas gravadas
-    Golpe sortearGolpe(int i, boolean perto) {
-        int dano = 0;
-        String arma = "";
-        if (tipo.get(i).equals("guerreiro")) {
-            if (perto) {
-                dano = 4 + dado.nextInt(6);
-                arma = "espada";
-                if (item.get(i).equals("fogo")) {
-                    dano = dano + 2;
-                    arma = "espada de fogo";
-                }
-            }
-        } else if (tipo.get(i).equals("maga")) {
-            dano = 3 + dado.nextInt(8);   // magia alcança longe
-            arma = "magia";
-        } else if (tipo.get(i).equals("goblin")) {
-            if (perto) {
-                dano = 2 + dado.nextInt(4);
-                arma = "adaga";
-            }
-        } else if (tipo.get(i).equals("morcego")) {
-            if (perto) {
-                dano = 1 + dado.nextInt(3);
-                arma = "mordida";
-            }
-        } else if (tipo.get(i).equals("barro")) {
-            if (perto) {
-                dano = 2 + dado.nextInt(3);
-                arma = "lama";
-            }
-        } else if (tipo.get(i).equals("barrinho")) {
-            if (perto) {
-                dano = 1;
-                arma = "lama";
-            }
-        } else if (tipo.get(i).equals("pedra")) {
-            if (perto) {
-                dano = 3 + dado.nextInt(5);
-                arma = "punho";
-            }
-        }
-        return new Golpe(arma, dano);
     }
 
     int danoNoAlvo(int i, int alvo, Golpe golpe) {
