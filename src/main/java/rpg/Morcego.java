@@ -12,9 +12,5 @@ class Morcego extends Tipo {
         return perto ? new Golpe("mordida", dado.entre(1, 3)) : Golpe.NENHUM;
     }
 
-    @Override void aoAcertar(Jogo mesa, int alvo, int dano) {
-        if (mesa.veneno.get(alvo) > 0) return;
-        mesa.veneno.set(alvo, 3);
-        mesa.diario.dizer(mesa.nome.get(alvo) + " está com veneno");
-    }
+    @Override void aoAcertar(Alvo alvo, int dano) { alvo.envenenar(3); }
 }

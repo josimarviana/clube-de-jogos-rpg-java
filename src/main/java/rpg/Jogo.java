@@ -248,7 +248,7 @@ public class Jogo {
         String quem = nome.get(i) + " (" + tipo.get(i) + ")";
         if (dano > 0) {
             ferir(alvo, dano, quem + " acerta " + nome.get(alvo) + " com " + golpe.arma());
-            if (vida.get(alvo) > 0) tipoDe(i).aoAcertar(this, alvo, dano);
+            if (vida.get(alvo) > 0) tipoDe(i).aoAcertar(new AlvoNaMesa(this, alvo), dano);
             else tipoDe(alvo).aoCair(this, alvo);
         } else if (perto) {
             diario.dizer(quem + " ataca " + nome.get(alvo) + " e nada acontece");

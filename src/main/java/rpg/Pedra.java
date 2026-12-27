@@ -12,10 +12,8 @@ class Pedra extends Tipo {
         return golpe.arma().equals("magia") ? dano : dano / 2;
     }
 
-    @Override void aoAcertar(Jogo mesa, int alvo, int dano) {
-        if (dano < 6) return;
-        mesa.tonto.set(alvo, 1);
-        mesa.diario.dizer(mesa.nome.get(alvo) + " perde o equilíbrio");
+    @Override void aoAcertar(Alvo alvo, int dano) {
+        if (dano >= 6) alvo.desequilibrar();
     }
 
     @Override void aoCair(Jogo mesa, int eu) { Jogo.ouro += 10; }

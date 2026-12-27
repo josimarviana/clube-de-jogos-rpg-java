@@ -19,7 +19,7 @@ class Tipo {
     int sofre(Golpe golpe, int dano) { return dano; }
 
     /** Depois de acertar alguém que continua de pé. */
-    void aoAcertar(Jogo mesa, int alvo, int dano) {}
+    void aoAcertar(Alvo alvo, int dano) {}
 
     /** Depois de cair. */
     void aoCair(Jogo mesa, int eu) {}
