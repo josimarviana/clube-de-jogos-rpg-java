@@ -16,4 +16,13 @@ class Chao {
 
     /** A poção foi pega, a armadilha disparou: a casa volta a ser chão. */
     void limpar(int x, int y) { mapa.get(y).setCharAt(x, '.'); }
+
+    /** O chão livre em volta da casa fica embaixo de teto solto. */
+    void soltarTeto(int x, int y) {
+        for (int ny = y - 1; ny <= y + 1; ny++) {
+            for (int nx = x - 1; nx <= x + 1; nx++) {
+                if (!mapa.isEmpty() && em(nx, ny) == '.') mapa.get(ny).setCharAt(nx, '!');
+            }
+        }
+    }
 }

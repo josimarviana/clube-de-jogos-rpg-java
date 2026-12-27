@@ -1,0 +1,55 @@
+RPG do clube, batalha de <quando>
+Este não arreda o pé.
+##############  Ana [##########] verde
+#......#G....#  Carla [##########] verde
+#Af....#..#..#  G1 [##########] verde
+#C.......F#..#  F1 [##########] verde
+#......#..#..#
+#..p...#.....#
+##############
+-- rodada 1
+Ana acende a espada no braseiro
+Carla (maga) acerta F1 com magia: 4 de dano, vida 20
+##############  Ana [##########] verde
+#......#.....#  Carla [##########] verde
+#..A...#G.#..#  G1 [##########] verde
+#..C.....F#..#  F1 [########..] verde
+#......#..#..#
+#..p...#.....#
+##############
+vivos: 4, ouro: 99
+-- rodada 2
+Carla (maga) acerta G1 com magia: 8 de dano, vida 4
+##############  Ana [##########] verde
+#......#.....#  Carla [##########] verde
+#....A.#..#..#  G1 [###.......] vermelha
+#....C..GF#..#  F1 [########..] verde
+#......#..#..#
+#..p...#.....#
+##############
+vivos: 4, ouro: 98
+-- rodada 3
+Carla (maga) acerta G1 com magia: 8 de dano, vida 0
+G1 caiu!
+##############  Ana [##########] verde
+#......#.....#  Carla [##########] verde
+#......#..#..#  F1 [########..] verde
+#.....AC.F#..#
+#......#..#..#
+#..p...#.....#
+##############
+vivos: 3, ouro: 102
+-- rodada 4
+Ana (guerreiro) acerta F1 com espada de fogo: 20 de dano, vida 0
+F1 caiu!
+o morro treme
+Ana leva uma pedra do teto: 2 de dano, vida 28
+##############  Ana [#########.] verde
+#......#.....#  Carla [##########] verde
+#......#!!#..#
+#......CA!#..#
+#......#!!#..#
+#..p...#.....#
+##############
+vivos: 2, ouro: 101
+== fim: Ana=28 Carla=18 G1=0 F1=0

@@ -1,0 +1,7 @@
+# Crônicas do Córrego Rico, página 3: a segunda sala. Copiado do caderno da Carla. -- B.
+# o de ferro fica encostado na coluna
+guerreiro;Ana;1;2
+maga;Carla;1;3
+goblin;G1;8;1
+ferro;F1;9;3
+> Este não arreda o pé.

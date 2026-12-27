@@ -14,7 +14,8 @@ class Tipos {
             "morcego", new Morcego(),
             "barro", new Barro(),
             "barrinho", new Barrinho(),
-            "pedra", new Pedra());
+            "pedra", new Pedra(),
+            "ferro", new Ferro());
 
     private Tipos() {}
 
