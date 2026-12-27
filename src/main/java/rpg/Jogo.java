@@ -183,11 +183,7 @@ public class Jogo {
             if (vida.get(i) <= 0) continue;
             if (x.get(i) < 0) continue;
 
-            // veneno
-            if (veneno.get(i) > 0) {
-                veneno.set(i, veneno.get(i) - 1);
-                ferir(i, 1, nome.get(i) + " sofre com o veneno");
-            }
+            sofrerVeneno(i);
 
             // tonto perde a vez
             if (tonto.get(i) > 0) {
@@ -355,5 +351,11 @@ public class Jogo {
         vida.set(i, vida.get(i) - dano);
         dizer(oQueHouve + ": " + dano + " de dano, vida " + Math.max(0, vida.get(i)));
         if (vida.get(i) <= 0) dizer(nome.get(i) + " caiu!");
+    }
+
+    void sofrerVeneno(int i) {
+        if (veneno.get(i) == 0) return;
+        veneno.set(i, veneno.get(i) - 1);
+        ferir(i, 1, nome.get(i) + " sofre com o veneno");
     }
 }
