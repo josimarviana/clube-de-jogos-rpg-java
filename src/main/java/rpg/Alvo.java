@@ -7,4 +7,7 @@ interface Alvo {
 
     /** Perde a próxima vez. */
     void desequilibrar();
+
+    /** Uma casa para trás, se ela existe, está livre e quem levou sai do lugar. */
+    void empurrar();
 }

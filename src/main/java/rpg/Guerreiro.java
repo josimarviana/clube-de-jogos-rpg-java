@@ -9,4 +9,9 @@ class Guerreiro extends Heroi {
         int dano = dado.entre(4, 9);
         return item.equals("fogo") ? new Golpe("espada de fogo", dano + 2) : new Golpe("espada", dano);
     }
+
+    /** Golpe em cheio: com 9 ou mais, empurra. */
+    @Override void aoAcertar(Alvo alvo, int dano) {
+        if (dano >= 9) alvo.empurrar();
+    }
 }

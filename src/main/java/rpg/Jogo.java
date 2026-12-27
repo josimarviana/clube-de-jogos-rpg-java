@@ -102,6 +102,15 @@ public class Jogo {
         return Math.abs(x.get(i) - x.get(j)) + Math.abs(y.get(i) - y.get(j));
     }
 
+    /** Uma casa onde cabe alguém: sem parede e sem ninguém de pé. */
+    boolean livre(int cx, int cy) {
+        if (chao.em(cx, cy) == '#') return false;
+        for (int i = 0; i < tipo.size(); i++) {
+            if (vida.get(i) > 0 && x.get(i) == cx && y.get(i) == cy) return false;
+        }
+        return true;
+    }
+
     /** O adversário mais perto, ou -1 se não há nenhum de pé. */
     int alvoMaisPerto(int i) {
         int alvo = -1, menor = 999;
@@ -248,7 +257,7 @@ public class Jogo {
         String quem = nome.get(i) + " (" + tipo.get(i) + ")";
         if (dano > 0) {
             ferir(alvo, dano, quem + " acerta " + nome.get(alvo) + " com " + golpe.arma());
-            if (vida.get(alvo) > 0) tipoDe(i).aoAcertar(new AlvoNaMesa(this, alvo), dano);
+            if (vida.get(alvo) > 0) tipoDe(i).aoAcertar(new AlvoNaMesa(this, i, alvo), dano);
             else tipoDe(alvo).aoCair(new QuedaNaMesa(this, alvo));
         } else if (perto) {
             diario.dizer(quem + " ataca " + nome.get(alvo) + " e nada acontece");
