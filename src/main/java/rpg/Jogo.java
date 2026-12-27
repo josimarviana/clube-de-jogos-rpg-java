@@ -26,7 +26,7 @@ public class Jogo {
     List<Integer> tonto = new ArrayList<>();
     List<String> item = new ArrayList<>();
 
-    // o mapa: # parede, . chão, ~ água, p poção, f fogo, ^ armadilha
+    // o mapa: # parede, . chão, ~ água, p poção, f fogo, ^ armadilha, ! teto solto
     List<StringBuilder> mapa = new ArrayList<>();
     Chao chao = new Chao(mapa);
 
@@ -197,6 +197,7 @@ public class Jogo {
                 andar(i, alvo);
                 atacar(i, alvo);
             }
+            cairPedra(i);
         }
     }
 
@@ -283,6 +284,12 @@ public class Jogo {
             chao.limpar(cx, cy);
         }
         return true;
+    }
+
+    /** Teto solto: quem termina a vez embaixo dele leva 2. O teto continua solto. */
+    void cairPedra(int i) {
+        if (vida.get(i) <= 0 || chao.em(x.get(i), y.get(i)) != '!') return;
+        ferir(i, 2, nome.get(i) + " leva uma pedra do teto");
     }
 
     /** O que saiu do sorteio: a arma e a força. */

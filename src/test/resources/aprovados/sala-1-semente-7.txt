@@ -1,0 +1,72 @@
+RPG do clube, batalha de <quando>
+Olhem para cima.
+##############  Ana [##########] verde
+#....!!.#....#  Carla [##########] verde
+#A...!!!..G..#  G1 [##########] verde
+#C.#.!!!.#...#  G2 [##########] verde
+#....!!!.#.G.#  P1 [##########] verde
+#..p..!!.P...#
+##############
+-- rodada 1
+Carla (maga) acerta G1 com magia: 8 de dano, vida 4
+##############  Ana [##########] verde
+#....!!.#....#  Carla [##########] verde
+#.CA.!!!.G...#  G1 [###.......] amarela
+#..#.!!!.#...#  G2 [##########] verde
+#....!!!.#G..#  P1 [##########] verde
+#..p..!!P....#
+##############
+vivos: 5, ouro: 99
+-- rodada 2
+Ana leva uma pedra do teto: 2 de dano, vida 28
+Carla (maga) acerta G1 com magia: 8 de dano, vida 0
+G1 caiu!
+P1 leva uma pedra do teto: 2 de dano, vida 18
+##############  Ana [#########.] verde
+#....!!.#....#  Carla [##########] verde
+#...CA!!.....#  G2 [##########] verde
+#..#.!!!.#G..#  P1 [#########.] verde
+#....!!!.#...#
+#..p..!P.....#
+##############
+vivos: 4, ouro: 103
+-- rodada 3
+Ana leva uma pedra do teto: 2 de dano, vida 26
+Carla (maga) acerta P1 com magia: 8 de dano, vida 10
+Carla leva uma pedra do teto: 2 de dano, vida 16
+P1 leva uma pedra do teto: 2 de dano, vida 8
+##############  Ana [########..] verde
+#....!!.#....#  Carla [########..] verde
+#....!CA..G..#  G2 [##########] verde
+#..#.!!!.#...#  P1 [####......] amarela
+#....!!P.#...#
+#..p..!!.....#
+##############
+vivos: 4, ouro: 102
+-- rodada 4
+Ana (guerreiro) acerta P1 com espada: 4 de dano, vida 4
+Ana leva uma pedra do teto: 2 de dano, vida 24
+Carla (maga) acerta P1 com magia: 5 de dano, vida 0
+P1 caiu!
+Carla leva uma pedra do teto: 2 de dano, vida 14
+##############  Ana [########..] verde
+#....!!.#....#  Carla [#######...] verde
+#....!!!.G...#  G2 [##########] verde
+#..#.!!C.#...#
+#....!!!.#...#
+#..p..!!.....#
+##############
+vivos: 3, ouro: 111
+-- rodada 5
+Ana (guerreiro) acerta G2 com espada: 8 de dano, vida 4
+Carla (maga) acerta G2 com magia: 10 de dano, vida 0
+G2 caiu!
+##############  Ana [########..] verde
+#....!!.#....#  Carla [#######...] verde
+#....!!!C....#
+#..#.!!!.#...#
+#....!!!.#...#
+#..p..!!.....#
+##############
+vivos: 2, ouro: 115
+== fim: Ana=24 Carla=14 G1=0 G2=0 P1=0

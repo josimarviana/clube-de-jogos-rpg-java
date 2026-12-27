@@ -13,4 +13,6 @@ jobs:
       - name: O jogo compila e todos os testes passam
         run: ./mvnw -B test
       - name: O jogo roda até o fim e grava a batalha
-        run: java -cp target/classes rpg.Main > /dev/null && tail -2 batalha.txt
+        run: |
+          java -cp target/classes rpg.Main > /dev/null && tail -2 batalha.txt
+          java -cp target/classes rpg.Main sala-1 > /dev/null && tail -2 batalha.txt

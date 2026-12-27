@@ -1,0 +1,8 @@
+# Crônicas do Córrego Rico, página 2: a primeira sala da mina. Copiado do caderno da Carla. -- B.
+# no mapa, ! é teto solto
+guerreiro;Ana;1;2
+maga;Carla;1;3
+goblin;G1;10;2
+goblin;G2;11;4
+pedra;P1;9;5
+> Olhem para cima.
