@@ -3,13 +3,11 @@ package rpg;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
-// O jogo inteiro. Funciona. Antes de mexer, rode os testes. -- B.
+// A batalha: quem joga, quando e contra quem. Antes de mexer, rode os testes. -- B.
 public class Jogo {
 
     // o cofre do arraial: é um só, todo mundo usa
@@ -31,8 +29,7 @@ public class Jogo {
     Chao chao = new Chao(mapa);
     Tela tela = new Tela(this);
 
-    // tudo o que aconteceu, para gravar no fim
-    List<String> diario = new ArrayList<>();
+    Diario diario = new Diario();
     String fala = "";
     int rodada = 0;
     Sorteio sorteio;
@@ -65,7 +62,7 @@ public class Jogo {
             if (linha.isBlank() || linha.startsWith("#")) continue;
             if (linha.startsWith(">")) {
                 // a primeira fala abre a batalha
-                if (fala.equals("")) diario.add(linha.substring(2));
+                if (fala.equals("")) diario.anotar(linha.substring(2));
                 fala = linha.substring(2);   // não mexa: sem isto a batalha não abre
                 continue;
             }
@@ -119,29 +116,20 @@ public class Jogo {
 
     // ------------------------------------------------------------ a batalha
 
-    void dizer(String texto) {
-        System.out.println(texto);
-        diario.add(texto);
-    }
-
     void batalha(int maximo) {
-        String quando = LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss"));
-        diario.add(0, "RPG do clube, batalha de " + quando);
-        for (String linha : diario) System.out.println(linha);
-        dizer(tela.desenho());
+        diario.abrir();
+        diario.dizer(tela.desenho());
         while (rodada < maximo && !acabou()) {
-            dizer("-- rodada " + (rodada + 1));
+            diario.dizer("-- rodada " + (rodada + 1));
             turno();
-            dizer(tela.desenho());
-            dizer("vivos: " + vivos() + ", ouro: " + ouro);
+            diario.dizer(tela.desenho());
+            diario.dizer("vivos: " + vivos() + ", ouro: " + ouro);
         }
-        if (!acabou()) dizer("ninguém venceu em " + maximo + " rodadas");
-        dizer(resumo());
+        if (!acabou()) diario.dizer("ninguém venceu em " + maximo + " rodadas");
+        diario.dizer(resumo());
     }
 
-    void gravar(Path arquivo) throws IOException {
-        Files.writeString(arquivo, String.join("\n", diario) + "\n" + fala + "\n");
-    }
+    void gravar(Path arquivo) throws IOException { diario.gravar(arquivo, fala); }
 
     void turno() {
         rodada++;
@@ -166,8 +154,8 @@ public class Jogo {
     /** Tira vida e conta o que houve. O golpe, o veneno e a armadilha passam por aqui. */
     void ferir(int i, int dano, String oQueHouve) {
         vida.set(i, vida.get(i) - dano);
-        dizer(oQueHouve + ": " + dano + " de dano, vida " + Math.max(0, vida.get(i)));
-        if (vida.get(i) <= 0) dizer(nome.get(i) + " caiu!");
+        diario.dizer(oQueHouve + ": " + dano + " de dano, vida " + Math.max(0, vida.get(i)));
+        if (vida.get(i) <= 0) diario.dizer(nome.get(i) + " caiu!");
     }
 
     void sofrerVeneno(int i) {
@@ -179,7 +167,7 @@ public class Jogo {
     boolean perdeAVez(int i) {
         if (tonto.get(i) == 0) return false;
         tonto.set(i, tonto.get(i) - 1);
-        dizer(nome.get(i) + " está sem equilíbrio e perde a vez");
+        diario.dizer(nome.get(i) + " está sem equilíbrio e perde a vez");
         return true;
     }
 
@@ -190,7 +178,7 @@ public class Jogo {
         vida.set(i, vida.get(i) + cura);
         veneno.set(i, 0);
         item.set(i, "");
-        dizer(nome.get(i) + " bebe a poção: vida " + vida.get(i));
+        diario.dizer(nome.get(i) + " bebe a poção: vida " + vida.get(i));
         return true;
     }
 
@@ -233,12 +221,12 @@ public class Jogo {
         }
         if (chao.em(cx, cy) == 'p' && heroi(i) && item.get(i).equals("")) {
             item.set(i, "poção");
-            dizer(nome.get(i) + " pega uma poção");
+            diario.dizer(nome.get(i) + " pega uma poção");
             chao.limpar(cx, cy);
         }
         if (chao.em(cx, cy) == 'f' && heroi(i) && item.get(i).equals("")) {
             item.set(i, "fogo");
-            dizer(nome.get(i) + " acende a espada no braseiro");
+            diario.dizer(nome.get(i) + " acende a espada no braseiro");
             chao.limpar(cx, cy);
         }
         return true;
@@ -257,7 +245,7 @@ public class Jogo {
         // água apaga o fogo
         if (golpe.arma().equals("espada de fogo") && chao.em(x.get(i), y.get(i)) == '~') {
             item.set(i, "");
-            dizer("a água apaga a espada de " + nome.get(i));
+            diario.dizer("a água apaga a espada de " + nome.get(i));
         }
         String quem = nome.get(i) + " (" + tipo.get(i) + ")";
         if (dano > 0) {
@@ -265,18 +253,18 @@ public class Jogo {
             if (vida.get(alvo) > 0) deixarEfeito(i, alvo, dano);
             else deixarCair(alvo);
         } else if (perto) {
-            dizer(quem + " ataca " + nome.get(alvo) + " e nada acontece");
+            diario.dizer(quem + " ataca " + nome.get(alvo) + " e nada acontece");
         }
     }
 
     void deixarEfeito(int i, int alvo, int dano) {
         if (tipo.get(i).equals("morcego") && veneno.get(alvo) == 0) {
             veneno.set(alvo, 3);
-            dizer(nome.get(alvo) + " está com veneno");
+            diario.dizer(nome.get(alvo) + " está com veneno");
         }
         if (tipo.get(i).equals("pedra") && dano >= 6) {
             tonto.set(alvo, 1);
-            dizer(nome.get(alvo) + " perde o equilíbrio");
+            diario.dizer(nome.get(alvo) + " perde o equilíbrio");
         }
     }
 
@@ -292,7 +280,7 @@ public class Jogo {
             // o barro se divide em dois
             adicionar("barrinho", nome.get(alvo) + "a", x.get(alvo), y.get(alvo));
             adicionar("barrinho", nome.get(alvo) + "b", x.get(alvo), y.get(alvo));
-            dizer(nome.get(alvo) + " se divide em dois");
+            diario.dizer(nome.get(alvo) + " se divide em dois");
         }
     }
 }
