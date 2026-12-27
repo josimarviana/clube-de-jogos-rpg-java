@@ -4,9 +4,9 @@ package rpg;
 class Guerreiro extends Heroi {
     @Override int vidaCheia() { return 30; }
 
-    @Override Golpe golpe(Sorteio sorteio, String item, boolean perto) {
+    @Override Golpe golpe(Dado dado, String item, boolean perto) {
         if (!perto) return Golpe.NENHUM;
-        int dano = sorteio.entre(4, 9);
+        int dano = dado.entre(4, 9);
         return item.equals("fogo") ? new Golpe("espada de fogo", dano + 2) : new Golpe("espada", dano);
     }
 }

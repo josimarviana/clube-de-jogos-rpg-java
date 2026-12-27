@@ -4,8 +4,8 @@ package rpg;
 class Goblin extends Tipo {
     @Override int vidaCheia() { return 12; }
 
-    @Override Golpe golpe(Sorteio sorteio, String item, boolean perto) {
-        return perto ? new Golpe("adaga", sorteio.entre(2, 5)) : Golpe.NENHUM;
+    @Override Golpe golpe(Dado dado, String item, boolean perto) {
+        return perto ? new Golpe("adaga", dado.entre(2, 5)) : Golpe.NENHUM;
     }
 
     @Override void aoCair(Jogo mesa, int eu) { Jogo.ouro += 5; }

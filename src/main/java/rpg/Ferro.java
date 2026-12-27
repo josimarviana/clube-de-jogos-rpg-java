@@ -6,8 +6,8 @@ class Ferro extends Tipo {
 
     @Override int passo() { return 0; }
 
-    @Override Golpe golpe(Sorteio sorteio, String item, boolean perto) {
-        return perto ? new Golpe("marreta", sorteio.entre(4, 8)) : Golpe.NENHUM;
+    @Override Golpe golpe(Dado dado, String item, boolean perto) {
+        return perto ? new Golpe("marreta", dado.entre(4, 8)) : Golpe.NENHUM;
     }
 
     @Override int sofre(Golpe golpe, int dano) {

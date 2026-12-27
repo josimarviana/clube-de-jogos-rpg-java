@@ -4,7 +4,7 @@ package rpg;
 class Maga extends Heroi {
     @Override int vidaCheia() { return 18; }
 
-    @Override Golpe golpe(Sorteio sorteio, String item, boolean perto) {
-        return new Golpe("magia", sorteio.entre(3, 10));
+    @Override Golpe golpe(Dado dado, String item, boolean perto) {
+        return new Golpe("magia", dado.entre(3, 10));
     }
 }

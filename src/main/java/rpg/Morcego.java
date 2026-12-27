@@ -8,8 +8,8 @@ class Morcego extends Tipo {
 
     @Override boolean voa() { return true; }
 
-    @Override Golpe golpe(Sorteio sorteio, String item, boolean perto) {
-        return perto ? new Golpe("mordida", sorteio.entre(1, 3)) : Golpe.NENHUM;
+    @Override Golpe golpe(Dado dado, String item, boolean perto) {
+        return perto ? new Golpe("mordida", dado.entre(1, 3)) : Golpe.NENHUM;
     }
 
     @Override void aoAcertar(Jogo mesa, int alvo, int dano) {

@@ -4,8 +4,8 @@ package rpg;
 class Pedra extends Tipo {
     @Override int vidaCheia() { return 20; }
 
-    @Override Golpe golpe(Sorteio sorteio, String item, boolean perto) {
-        return perto ? new Golpe("punho", sorteio.entre(3, 7)) : Golpe.NENHUM;
+    @Override Golpe golpe(Dado dado, String item, boolean perto) {
+        return perto ? new Golpe("punho", dado.entre(3, 7)) : Golpe.NENHUM;
     }
 
     @Override int sofre(Golpe golpe, int dano) {

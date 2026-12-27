@@ -4,7 +4,7 @@ package rpg;
 class Barrinho extends Tipo {
     @Override int vidaCheia() { return 5; }
 
-    @Override Golpe golpe(Sorteio sorteio, String item, boolean perto) {
+    @Override Golpe golpe(Dado dado, String item, boolean perto) {
         return perto ? new Golpe("lama", 1) : Golpe.NENHUM;
     }
 }
