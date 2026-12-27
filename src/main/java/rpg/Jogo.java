@@ -75,6 +75,8 @@ public class Jogo {
 
     // ------------------------------------------------------------ perguntas
 
+    Tipo tipoDe(int i) { return Tipos.de(tipo.get(i)); }
+
     boolean heroi(int i) { return Regras.heroi(tipo.get(i)); }
 
     boolean malFerido(int i) { return Regras.malFerido(vida.get(i), vidaCheia.get(i)); }
@@ -180,10 +182,9 @@ public class Jogo {
         return true;
     }
 
-    /** Anda até ficar do lado do alvo: herói, 2 casas; monstro, 1; morcego, 3. */
+    /** Anda até ficar do lado do alvo, ou até acabarem os passos do tipo. */
     void andar(int i, int alvo) {
-        int passo = heroi(i) ? 2 : 1;
-        if (tipo.get(i).equals("morcego")) passo = 3;
+        int passo = tipoDe(i).passo();
         while (distancia(i, alvo) > 1 && passo > 0) {
             int nx = x.get(i), ny = y.get(i);
             if (x.get(i) < x.get(alvo)) nx = nx + 1;
@@ -204,7 +205,7 @@ public class Jogo {
             y.set(i, ny);
             passo--;
             // a água cansa, menos quem voa
-            if (chao.em(nx, ny) == '~' && !tipo.get(i).equals("morcego")) passo--;
+            if (chao.em(nx, ny) == '~' && !tipoDe(i).voa()) passo--;
             if (!pisar(i)) break;
         }
     }
@@ -212,7 +213,7 @@ public class Jogo {
     /** O que há no chão age sobre quem chegou. Devolve false se a armadilha derrubou. */
     boolean pisar(int i) {
         int cx = x.get(i), cy = y.get(i);
-        if (chao.em(cx, cy) == '^' && !tipo.get(i).equals("morcego")) {
+        if (chao.em(cx, cy) == '^' && !tipoDe(i).voa()) {
             ferir(i, 3, nome.get(i) + " pisa na armadilha");
             chao.limpar(cx, cy);
             return vida.get(i) > 0;

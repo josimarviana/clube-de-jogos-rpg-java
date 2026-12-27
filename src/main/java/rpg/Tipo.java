@@ -6,6 +6,12 @@ class Tipo {
 
     int vidaCheia() { return 10; }
 
+    /** Quantas casas anda por vez. */
+    int passo() { return 1; }
+
+    /** Quem voa não sente a água nem a armadilha. */
+    boolean voa() { return false; }
+
     /** O golpe da vez. Nunca null: quem não alcança devolve Golpe.NENHUM, sem gastar o dado. */
     Golpe golpe(Sorteio sorteio, String item, boolean perto) { return Golpe.NENHUM; }
 
