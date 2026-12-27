@@ -8,8 +8,5 @@ class Sorteio implements Dado {
 
     Sorteio(Random dado) { this.dado = dado; }
 
-    // cada golpe gasta um número do sorteio: mudar a ordem muda todas as batalhas gravadas
-    Golpe golpe(String tipo, String item, boolean perto) { return Tipos.de(tipo).golpe(this, item, perto); }
-
     @Override public int entre(int menor, int maior) { return menor + dado.nextInt(maior - menor + 1); }
 }

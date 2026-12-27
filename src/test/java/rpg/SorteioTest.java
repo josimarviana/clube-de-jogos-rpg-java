@@ -14,7 +14,7 @@ class SorteioTest {
         Sorteio sorteio = new Sorteio(new Random(7));
         int menor = 99, maior = 0;
         for (int k = 0; k < 1000; k++) {
-            int dano = sorteio.golpe("guerreiro", "", true).dano();
+            int dano = Tipos.de("guerreiro").golpe(sorteio, "", true).dano();
             menor = Math.min(menor, dano);
             maior = Math.max(maior, dano);
         }
@@ -25,8 +25,8 @@ class SorteioTest {
     @Test
     void deLongeSoAMagiaAlcanca() {
         Sorteio sorteio = new Sorteio(new Random(7));
-        assertEquals(new Golpe("", 0), sorteio.golpe("guerreiro", "", false));
-        assertTrue(sorteio.golpe("maga", "", false).dano() >= 3);
+        assertEquals(new Golpe("", 0), Tipos.de("guerreiro").golpe(sorteio, "", false));
+        assertTrue(Tipos.de("maga").golpe(sorteio, "", false).dano() >= 3);
     }
 
     /** Quem está longe não gasta número: se gastasse, todas as batalhas gravadas mudariam. */
@@ -34,8 +34,8 @@ class SorteioTest {
     void golpeQueNaoSaiNaoGastaODado() {
         Sorteio um = new Sorteio(new Random(7)), outro = new Sorteio(new Random(7));
         for (int k = 0; k < 20; k++) {
-            um.golpe("goblin", "", false);
-            assertEquals(outro.golpe("maga", "", true), um.golpe("maga", "", true));
+            Tipos.de("goblin").golpe(um, "", false);
+            assertEquals(Tipos.de("maga").golpe(outro, "", true), Tipos.de("maga").golpe(um, "", true));
         }
     }
 }

@@ -5,7 +5,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Random;
 
 // A batalha: quem joga, quando e contra quem. Antes de mexer, rode os testes. -- B.
 public class Jogo {
@@ -32,9 +31,9 @@ public class Jogo {
     Diario diario = new Diario();
     String fala = "";
     int rodada = 0;
-    Sorteio sorteio;
+    private final Dado dado;
 
-    Jogo(Random dado) { sorteio = new Sorteio(dado); }
+    Jogo(Dado dado) { this.dado = dado; }
 
     // ------------------------------------------------------------ montar a mesa
 
@@ -239,7 +238,7 @@ public class Jogo {
 
     void atacar(int i, int alvo) {
         boolean perto = distancia(i, alvo) <= 1;
-        Golpe golpe = sorteio.golpe(tipo.get(i), item.get(i), perto);
+        Golpe golpe = tipoDe(i).golpe(dado, item.get(i), perto);
         int dano = Regras.dano(golpe, malFerido(i), tipo.get(alvo));
         // água apaga o fogo
         if (golpe.arma().equals("espada de fogo") && chao.em(x.get(i), y.get(i)) == '~') {

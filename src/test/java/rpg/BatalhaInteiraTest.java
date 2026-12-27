@@ -16,7 +16,7 @@ class BatalhaInteiraTest {
     void enchaOCofre() { Jogo.ouro = 100; }   // static: sobra de um teste para o outro
 
     static Jogo campanha(long semente) throws Exception {
-        Jogo jogo = new Jogo(new Random(semente));
+        Jogo jogo = new Jogo(new Sorteio(new Random(semente)));
         jogo.carregarMapa(Path.of("campanha/mapa.txt"));
         jogo.carregarCampanha(Path.of("campanha/campanha.txt"));
         return jogo;

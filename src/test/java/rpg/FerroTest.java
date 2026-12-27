@@ -36,7 +36,7 @@ class FerroTest {
 
     @Test
     void segundaSalaComSementeSete() throws Exception {
-        Jogo jogo = new Jogo(new Random(7));
+        Jogo jogo = new Jogo(new Sorteio(new Random(7)));
         jogo.carregarMapa(Path.of("campanha/sala-2/mapa.txt"));
         jogo.carregarCampanha(Path.of("campanha/sala-2/campanha.txt"));
         String texto = JogoTest.capturar(() -> jogo.batalha(30));

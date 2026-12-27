@@ -39,7 +39,7 @@ class PrimeiraSalaTest {
 
     @Test
     void primeiraSalaComSementeSete() throws Exception {
-        Jogo jogo = new Jogo(new Random(7));
+        Jogo jogo = new Jogo(new Sorteio(new Random(7)));
         jogo.carregarMapa(Path.of("campanha/sala-1/mapa.txt"));
         jogo.carregarCampanha(Path.of("campanha/sala-1/campanha.txt"));
         String texto = JogoTest.capturar(() -> jogo.batalha(30));

@@ -15,7 +15,7 @@ class RegrasTest {
     void enchaOCofre() { Jogo.ouro = 100; }
 
     static Jogo mesa(String... mapa) {
-        Jogo jogo = new Jogo(new Random(7));
+        Jogo jogo = new Jogo(new Sorteio(new Random(7)));
         for (String linha : mapa) jogo.mapa.add(new StringBuilder(linha));
         return jogo;
     }
