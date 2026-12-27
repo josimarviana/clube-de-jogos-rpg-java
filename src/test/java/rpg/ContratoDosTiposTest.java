@@ -58,4 +58,14 @@ class ContratoDosTiposTest {
         assertTrue(Tipos.de(nome).vidaCheia() > 0);
         assertTrue(Tipos.de(nome).passo() >= 0);
     }
+
+    /** Quem se divide precisa que as metades também estejam na lista. */
+    @ParameterizedTest
+    @MethodSource("nomes")
+    void sabeCair(String nome) {
+        Jogo jogo = RegrasTest.mesa("#####", "#...#", "#####");
+        jogo.adicionar(nome, "X", 2, 1);
+        JogoTest.capturar(() -> jogo.tipoDe(0).aoCair(new QuedaNaMesa(jogo, 0)));
+        assertTrue(jogo.tipo.stream().allMatch(Tipos.TODOS::containsKey) || nome.equals("fidalga"), jogo.tipo.toString());
+    }
 }

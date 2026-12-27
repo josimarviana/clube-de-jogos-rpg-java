@@ -1,0 +1,8 @@
+# Crônicas do Córrego Rico, página 5: a galeria ao lado da porta. Escrito pela Carla, sem o Bruno.
+guerreiro;Ana;1;2
+maga;Carla;1;3
+cascalho;C1;7;1
+vespa;V1;11;2
+tatu;T1;9;3
+granito;G1;10;5
+> Sigam o barulho da água.

@@ -1,0 +1,112 @@
+RPG do clube, batalha de <quando>
+Sigam o barulho da água.
+##############  Ana [##########] verde
+#......C.....#  Carla [##########] verde
+#Af....~...V.#  C1 [##########] verde
+#C.....~.T#..#  V1 [##########] verde
+#..p...~.....#  T1 [##########] verde
+#......#..G..#  G1 [##########] verde
+##############
+-- rodada 1
+Ana acende a espada no braseiro
+Carla (maga) acerta C1 com magia: 8 de dano, vida 0
+C1 caiu!
+##############  Ana [##########] verde
+#......#.....#  Carla [##########] verde
+#..A...~V....#  V1 [##########] verde
+#..C...~T.#..#  T1 [##########] verde
+#..p...~.....#  G1 [##########] verde
+#......#.G...#
+##############
+vivos: 5, ouro: 100
+-- rodada 2
+Carla (maga) acerta T1 com magia: 8 de dano, vida 10
+V1 (vespa) acerta Ana com ferrão: 2 de dano, vida 28
+Ana está com veneno
+##############  Ana [#########.] verde
+#......#.....#  Carla [##########] verde
+#....AV~.....#  V1 [##########] verde
+#....C.T..#..#  T1 [#####.....] amarela
+#..p...~.....#  G1 [##########] verde
+#......#G....#
+##############
+vivos: 5, ouro: 99
+-- rodada 3
+Ana sofre com o veneno: 1 de dano, vida 27
+Ana (guerreiro) acerta V1 com espada de fogo: 10 de dano, vida 0
+V1 caiu!
+Carla (maga) acerta T1 com magia: 5 de dano, vida 5
+T1 (tatu) acerta Carla com rabada: 5 de dano, vida 13
+##############  Ana [#########.] verde
+#......#.....#  Carla [#######...] verde
+#....A.~.....#  T1 [##........] vermelha
+#.....CT..#..#  G1 [##########] verde
+#..p...~G....#
+#......#.....#
+##############
+vivos: 4, ouro: 98
+-- rodada 4
+Ana sofre com o veneno: 1 de dano, vida 26
+a água apaga a espada de Ana
+Ana (guerreiro) ataca T1 e nada acontece
+Carla (maga) acerta T1 com magia: 8 de dano, vida 0
+T1 caiu!
+##############  Ana [########..] verde
+#......#.....#  Carla [#######...] verde
+#......A.....#  G1 [##########] verde
+#.....C~..#..#
+#..p...G.....#
+#......#.....#
+##############
+vivos: 3, ouro: 100
+-- rodada 5
+Ana sofre com o veneno: 1 de dano, vida 25
+Ana (guerreiro) acerta G1 com espada: 2 de dano, vida 26
+Carla (maga) acerta G1 com magia: 7 de dano, vida 19
+G1 (granito) acerta Ana com punho: 4 de dano, vida 21
+##############  Ana [#######...] verde
+#......#.....#  Carla [#######...] verde
+#......~.....#  G1 [######....] verde
+#......C..#..#
+#..p...G.....#
+#......#.....#
+##############
+vivos: 3, ouro: 99
+-- rodada 6
+Ana (guerreiro) acerta G1 com espada: 2 de dano, vida 17
+Carla (maga) acerta G1 com magia: 3 de dano, vida 14
+G1 (granito) acerta Ana com punho: 5 de dano, vida 16
+##############  Ana [#####.....] amarela
+#......#.....#  Carla [#######...] verde
+#......~.....#  G1 [#####.....] amarela
+#......C..#..#
+#..p...G.....#
+#......#.....#
+##############
+vivos: 3, ouro: 98
+-- rodada 7
+Ana (guerreiro) acerta G1 com espada: 2 de dano, vida 12
+Carla (maga) acerta G1 com magia: 8 de dano, vida 4
+G1 (granito) acerta Ana com punho: 7 de dano, vida 9
+Ana perde o equilíbrio
+##############  Ana [###.......] vermelha
+#......#.....#  Carla [#######...] verde
+#......~.....#  G1 [#.........] vermelha
+#......C..#..#
+#..p...G.....#
+#......#.....#
+##############
+vivos: 3, ouro: 97
+-- rodada 8
+Ana está sem equilíbrio e perde a vez
+Carla (maga) acerta G1 com magia: 8 de dano, vida 0
+G1 caiu!
+##############  Ana [###.......] vermelha
+#......#.....#  Carla [#######...] verde
+#......~.....#
+#......C..#..#
+#..p...~.....#
+#......#.....#
+##############
+vivos: 2, ouro: 108
+== fim: Ana=9 Carla=13 C1=0 V1=0 T1=0 G1=0

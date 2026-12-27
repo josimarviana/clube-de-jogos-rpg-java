@@ -8,3 +8,45 @@ barro;barro;14;1;lama;2;4;0
 barrinho;comum;5;1;lama;1;1;0
 pedra;pedra;20;1;punho;3;7;10
 ferro;ferro;24;0;marreta;4;8;0
+
+# Página 5 do caderno: o que rola pelo chão da mina
+cascalho;comum;8;1;pedrada;1;3;1
+seixo;comum;7;2;pedrada;1;3;1
+lasca;comum;5;2;corte;2;4;1
+areia;comum;10;1;sopro;1;2;0
+poeira;comum;4;2;sopro;1;1;0
+lodo;comum;13;1;lama;1;4;0
+carvão;comum;9;1;brasa;2;5;2
+# o que cresceu no escuro
+musgo;comum;11;1;abraço;1;3;0
+raiz;comum;16;0;laço;2;5;0
+cipó;comum;9;1;laço;1;4;0
+# as ferramentas esquecidas
+lanterna;comum;8;1;brasa;2;4;3
+balde;comum;10;1;tranco;1;4;1
+corrente;comum;14;1;laço;2;5;2
+cadeado;comum;18;0;tranco;1;3;4
+picareta;comum;12;1;ponta;3;6;3
+carrinho;comum;17;2;tranco;2;6;4
+sino;comum;15;0;badalada;3;5;5
+# os de metal mole
+estanho;comum;11;1;punho;2;4;2
+chumbo;comum;22;1;punho;2;5;3
+latão;comum;16;1;punho;2;5;3
+bronze;comum;20;1;punho;3;6;5
+# os de osso de bicho antigo
+tatu;esqueleto;18;1;rabada;2;5;3
+preguiça;esqueleto;24;1;garra;3;6;5
+mastodonte;esqueleto;30;1;presa;4;7;8
+# os que voam
+mariposa;morcego;4;2;pó;1;1;0
+besouro;morcego;9;2;pinça;1;3;0
+vespa;morcego;5;3;ferrão;1;2;0
+# os de pedra dura
+ardósia;pedra;14;1;punho;2;6;4
+quartzo;pedra;18;1;punho;3;6;7
+granito;pedra;28;1;punho;4;8;12
+# os que não arredam o pé
+trilho;ferro;20;0;tranco;3;6;0
+bigorna;ferro;30;0;tranco;5;8;0
+argila;barro;12;1;lama;2;3;0
