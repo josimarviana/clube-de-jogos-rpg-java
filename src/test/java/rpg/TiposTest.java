@@ -29,7 +29,7 @@ class TiposTest {
     void osNumerosVemDaLinha() {
         Tipo picareta = um("picareta;comum;12;1;ponta;3;6;3");
         assertEquals(12, picareta.vidaCheia());
-        assertEquals(new Golpe("ponta", 6), picareta.golpe(new DadoCombinado(6), "", true));
+        assertEquals(new Golpe("ponta", 6), picareta.golpe(new DadoCombinado(6), "", 1));
     }
 
     @Test
@@ -50,7 +50,7 @@ class TiposTest {
     @Test
     void quemTiraSempreOMesmoNaoJogaODado() {
         Tipo poeira = um("poeira;comum;4;2;sopro;1;1;0");
-        assertEquals(new Golpe("sopro", 1), poeira.golpe(new DadoCombinado(), "", true));
+        assertEquals(new Golpe("sopro", 1), poeira.golpe(new DadoCombinado(), "", 1));
     }
 
     @Test

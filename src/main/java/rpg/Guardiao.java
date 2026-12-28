@@ -10,8 +10,8 @@ class Guardiao extends Tipo {
 
     @Override int passo() { return ficha.passo(); }
 
-    @Override Golpe golpe(Dado dado, String item, boolean perto) {
-        if (!perto || ficha.arma().equals(Ficha.SEM_ARMA)) return Golpe.NENHUM;
+    @Override Golpe golpe(Dado dado, String item, int distancia) {
+        if (distancia > 1 || ficha.arma().equals(Ficha.SEM_ARMA)) return Golpe.NENHUM;
         // quem tira sempre o mesmo não joga o dado
         if (ficha.menor() == ficha.maior()) return new Golpe(ficha.arma(), ficha.menor());
         return new Golpe(ficha.arma(), dado.entre(ficha.menor(), ficha.maior()));

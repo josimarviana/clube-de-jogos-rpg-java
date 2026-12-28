@@ -89,19 +89,19 @@ class RegrasTest {
     @Test
     void aRaivaSomaAntesDeAPedraDividir() {
         Golpe golpe = new Golpe("espada", 5);
-        assertEquals(2, Regras.dano(golpe, false, "pedra"));
-        assertEquals(3, Regras.dano(golpe, true, "pedra"));
+        assertEquals(2, Regras.dano(golpe, false, Tipos.de("pedra")));
+        assertEquals(3, Regras.dano(golpe, true, Tipos.de("pedra")));
     }
 
     @Test
     void quemNaoAcertouNaoGanhaRaiva() {
-        assertEquals(0, Regras.dano(new Golpe("", 0), true, "goblin"));
+        assertEquals(0, Regras.dano(new Golpe("", 0), true, Tipos.de("goblin")));
     }
 
     @Test
     void oEsqueletoSoSenteAMagia() {
-        assertEquals(0, Regras.dano(new Golpe("espada", 9), true, "esqueleto"));
-        assertEquals(9, Regras.dano(new Golpe("magia", 9), false, "esqueleto"));
+        assertEquals(0, Regras.dano(new Golpe("espada", 9), true, Tipos.de("esqueleto")));
+        assertEquals(9, Regras.dano(new Golpe("magia", 9), false, Tipos.de("esqueleto")));
     }
 
     // ---- casos estranhos: o que o jogo faz hoje, mesmo que pareça errado

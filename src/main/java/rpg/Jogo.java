@@ -14,6 +14,7 @@ public class Jogo {
 
     // cada personagem é uma linha em várias listas paralelas
     List<String> tipo = new ArrayList<>();
+    List<Tipo> regra = new ArrayList<>();   // o que o personagem sabe de si
     List<String> nome = new ArrayList<>();
     List<Integer> vida = new ArrayList<>();
     List<Integer> vidaCheia = new ArrayList<>();
@@ -37,17 +38,20 @@ public class Jogo {
 
     // ------------------------------------------------------------ montar a mesa
 
-    void adicionar(String t, String n, int px, int py) {
-        int cheia = Regras.vidaCheia(t);   // tipo desconhecido para aqui, antes de mexer nas listas
+    /** Pelo nome do tipo. O desconhecido para em Tipos.de, antes de mexer nas listas. */
+    void adicionar(String t, String n, int px, int py) { adicionar(t, Tipos.de(t), n, px, py); }
+
+    private void adicionar(String t, Tipo r, String n, int px, int py) {
         tipo.add(t);
+        regra.add(r);
         nome.add(n);
         x.add(px);
         y.add(py);
         veneno.add(0);
         tonto.add(0);
         item.add("");
-        vida.add(cheia);
-        vidaCheia.add(cheia);
+        vida.add(r.vidaCheia());
+        vidaCheia.add(r.vidaCheia());
     }
 
     void carregarMapa(Path arquivo) throws IOException {
@@ -81,9 +85,9 @@ public class Jogo {
 
     // ------------------------------------------------------------ perguntas
 
-    Tipo tipoDe(int i) { return Tipos.de(tipo.get(i)); }
+    Tipo tipoDe(int i) { return regra.get(i); }
 
-    boolean heroi(int i) { return Regras.heroi(tipo.get(i)); }
+    boolean heroi(int i) { return tipoDe(i).heroi(); }
 
     boolean malFerido(int i) { return Regras.malFerido(vida.get(i), vidaCheia.get(i)); }
 
@@ -253,9 +257,9 @@ public class Jogo {
     }
 
     void atacar(int i, int alvo) {
-        boolean perto = distancia(i, alvo) <= 1;
-        Golpe golpe = tipoDe(i).golpe(dado, item.get(i), perto);
-        int dano = Regras.dano(golpe, malFerido(i), tipo.get(alvo));
+        int distancia = distancia(i, alvo);
+        Golpe golpe = tipoDe(i).golpe(dado, item.get(i), distancia);
+        int dano = Regras.dano(golpe, malFerido(i), tipoDe(alvo));
         // água apaga o fogo
         if (golpe.arma().equals("espada de fogo") && chao.em(x.get(i), y.get(i)) == '~') {
             item.set(i, "");
@@ -266,7 +270,7 @@ public class Jogo {
             ferir(alvo, dano, quem + " acerta " + nome.get(alvo) + " com " + golpe.arma());
             if (vida.get(alvo) > 0) tipoDe(i).aoAcertar(new AlvoNaMesa(this, i, alvo), dano);
             else tipoDe(alvo).aoCair(new QuedaNaMesa(this, alvo));
-        } else if (perto) {
+        } else if (distancia <= 1) {
             diario.dizer(quem + " ataca " + nome.get(alvo) + " e nada acontece");
         }
     }

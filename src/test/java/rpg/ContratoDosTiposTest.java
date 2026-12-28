@@ -21,7 +21,7 @@ class ContratoDosTiposTest {
     void sempreDevolveUmGolpeQueNaoCura(String nome) {
         Sorteio sorteio = new Sorteio(new Random(7));
         for (int k = 0; k < 200; k++) {
-            Golpe golpe = Tipos.de(nome).golpe(sorteio, "", k % 2 == 0);
+            Golpe golpe = Tipos.de(nome).golpe(sorteio, "", 1 + k % 2);
             assertNotNull(golpe);
             assertTrue(golpe.dano() >= 0);
         }
@@ -31,7 +31,7 @@ class ContratoDosTiposTest {
     @MethodSource("nomes")
     void golpeQueNaoSaiNaoGastaODado(String nome) {
         Sorteio um = new Sorteio(new Random(7)), outro = new Sorteio(new Random(7));
-        Golpe golpe = Tipos.de(nome).golpe(um, "", false);
+        Golpe golpe = Tipos.de(nome).golpe(um, "", 2);
         if (golpe.equals(Golpe.NENHUM)) assertEquals(outro.entre(1, 1000), um.entre(1, 1000));
     }
 
