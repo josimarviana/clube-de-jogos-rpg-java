@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 // A batalha: quem joga, quando e contra quem. Antes de mexer, rode os testes. -- B.
-public class Jogo {
+public class Jogo implements Cloneable {
 
     // o cofre do arraial: é um só, todo mundo usa
     static int ouro = 100;
@@ -35,6 +35,15 @@ public class Jogo {
     private final Dado dado;
 
     Jogo(Dado dado) { this.dado = dado; }
+
+    /** O jogo guardado, para voltar a ele. O Java já sabe copiar. -- B. */
+    Jogo copia() {
+        try {
+            return (Jogo) super.clone();
+        } catch (CloneNotSupportedException e) {
+            throw new AssertionError(e);   // não acontece: a classe diz que é Cloneable
+        }
+    }
 
     // ------------------------------------------------------------ montar a mesa
 
@@ -110,6 +119,13 @@ public class Jogo {
         return !herois || !monstros;
     }
 
+    /** A batalha acabou, e quem ficou de pé foi um herói. */
+    boolean venceram() {
+        if (!acabou()) return false;
+        for (int i = 0; i < tipo.size(); i++) if (vida.get(i) > 0 && heroi(i)) return true;
+        return false;
+    }
+
     /** Ana (guerreiro). Quem se chama pelo ofício não se repete. */
     String apresentar(int i) {
         return nome.get(i).equalsIgnoreCase(tipo.get(i)) ? nome.get(i) : nome.get(i) + " (" + tipo.get(i) + ")";
@@ -175,7 +191,9 @@ public class Jogo {
     }
 
     void gastarLamparinas() {
-        if (ouro > 0) ouro = ouro - 1;
+        if (ouro == 0) return;
+        ouro = ouro - 1;
+        if (ouro == 0) diario.dizer("o cofre está vazio: todas as lamparinas se apagam");
     }
 
     /** Tira vida e conta o que houve. O golpe, o veneno e a armadilha passam por aqui. */
