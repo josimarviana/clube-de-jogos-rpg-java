@@ -10,7 +10,7 @@ class QuedaNaMesa implements Queda {
         this.quem = quem;
     }
 
-    @Override public void deixarOuro(int quanto) { Jogo.ouro += quanto; }
+    @Override public void deixarOuro(int quanto) { mesa.cofre.guardar(quanto); }
 
     @Override public void dividirEm(String tipo) {
         String nome = mesa.nome.get(quem);

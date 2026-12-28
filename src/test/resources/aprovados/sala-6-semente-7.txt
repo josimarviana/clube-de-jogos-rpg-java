@@ -1,0 +1,281 @@
+RPG do clube, batalha de <quando>
+Se der errado, voltem para o giz.
+##############  Vaqueira [##########] verde
+#V...#B..#F..#  Tropeiro [##########] verde
+#.p.....L....#  Faiscadora [##########] verde
+#T...#..L#...#  Raizeira [##########] verde
+#F.^....L....#  B1 [##########] verde
+#R...#B..#F..#  B2 [##########] verde
+##############  F1 [##########] verde
+F2 [##########] verde
+L1 [##########] verde
+L2 [##########] verde
+L3 [##########] verde
+-- rodada 1
+Vaqueira acerta B1 com laço: 4 de dano, vida 26
+Faiscadora pisa na armadilha: 3 de dano, vida 17
+##############  Vaqueira [##########] verde
+#...V#B..#F..#  Tropeiro [##########] verde
+#.p....L.....#  Faiscadora [########..] verde
+#..T.#.L.#...#  Raizeira [##########] verde
+#..F...L.....#  B1 [########..] verde
+#..R.#B..#F..#  B2 [##########] verde
+##############  F1 [##########] verde
+F2 [##########] verde
+L1 [##########] verde
+L2 [##########] verde
+L3 [##########] verde
+vivos: 11, ouro: 99
+-- rodada 2
+Vaqueira acerta B1 com laço: 7 de dano, vida 19
+B1 (bigorna) acerta Vaqueira com tranco: 7 de dano, vida 19
+L1 (lodo) acerta Vaqueira com lama: 1 de dano, vida 18
+L2 (lodo) acerta Faiscadora com lama: 2 de dano, vida 15
+L3 (barro) acerta Vaqueira com lama: 3 de dano, vida 15
+##############  Vaqueira [#####.....] amarela
+#....#B..#F..#  Tropeiro [##########] verde
+#.p...VL.....#  Faiscadora [#######...] verde
+#....#L..#...#  Raizeira [##########] verde
+#...RFL......#  B1 [######....] amarela
+#....#B..#F..#  B2 [##########] verde
+##############  F1 [##########] verde
+F2 [##########] verde
+L1 [##########] verde
+L2 [##########] verde
+L3 [##########] verde
+vivos: 11, ouro: 98
+-- rodada 3
+Vaqueira acerta B1 com laço: 6 de dano, vida 13
+Tropeiro acerta L2 com facão: 8 de dano, vida 5
+Faiscadora acerta L2 com bateia: 5 de dano, vida 0
+L2 caiu!
+Raizeira acerta B2 com cajado: 4 de dano, vida 26
+B1 (bigorna) acerta Vaqueira com tranco: 6 de dano, vida 9
+B2 (bigorna) acerta Raizeira com tranco: 8 de dano, vida 12
+L1 (lodo) acerta Vaqueira com lama: 1 de dano, vida 8
+L3 (barro) acerta Vaqueira com lama: 3 de dano, vida 5
+##############  Vaqueira [#.........] vermelha
+#....#B..#F..#  Tropeiro [##########] verde
+#.p...VL.....#  Faiscadora [#######...] verde
+#....#L..#...#  Raizeira [######....] amarela
+#....FR......#  B1 [####......] vermelha
+#....#B..#F..#  B2 [########..] verde
+##############  F1 [##########] verde
+F2 [##########] verde
+L1 [##########] verde
+L3 [##########] verde
+vivos: 10, ouro: 97
+-- rodada 4
+Vaqueira acerta B1 com laço: 5 de dano, vida 8
+Tropeiro acerta B2 com facão: 6 de dano, vida 20
+Faiscadora acerta B2 com bateia: 3 de dano, vida 17
+Raizeira cuida de Vaqueira: vida 11
+B1 (bigorna) acerta Vaqueira com tranco: 9 de dano, vida 2
+B2 (bigorna) acerta Tropeiro com tranco: 8 de dano, vida 20
+L1 (lodo) acerta Vaqueira com lama: 1 de dano, vida 1
+L3 (barro) acerta Vaqueira com lama: 3 de dano, vida 0
+Vaqueira caiu!
+##############  Tropeiro [#######...] verde
+#....#B..#F..#  Faiscadora [#######...] verde
+#.p....L.....#  Raizeira [######....] amarela
+#....#L..#...#  B1 [##........] vermelha
+#.....R......#  B2 [#####.....] amarela
+#....#B..#F..#  F1 [##########] verde
+##############  F2 [##########] verde
+L1 [##########] verde
+L3 [##########] verde
+vivos: 9, ouro: 96
+-- rodada 5
+Tropeiro acerta B2 com facão: 8 de dano, vida 9
+Faiscadora acerta B2 com bateia: 6 de dano, vida 3
+Raizeira acerta B2 com cajado: 4 de dano, vida 0
+B2 caiu!
+o morro treme
+Raizeira leva uma pedra do teto: 2 de dano, vida 10
+L3 (barro) acerta Tropeiro com lama: 4 de dano, vida 16
+##############  Tropeiro [#####.....] amarela
+#....#B..#F..#  Faiscadora [#######...] verde
+#.p...L......#  Raizeira [#####.....] amarela
+#....#L..#...#  B1 [##........] vermelha
+#....!R!.....#  F1 [##########] verde
+#....#!!.#F..#  F2 [##########] verde
+##############  L1 [##########] verde
+L3 [##########] verde
+vivos: 8, ouro: 95
+-- rodada 6
+Tropeiro acerta L3 com facão: 8 de dano, vida 6
+Tropeiro leva uma pedra do teto: 2 de dano, vida 14
+Faiscadora acerta L3 com bateia: 4 de dano, vida 2
+Faiscadora leva uma pedra do teto: 2 de dano, vida 13
+Raizeira acerta L3 com cajado: 4 de dano, vida 0
+L3 caiu!
+L3 se divide em dois
+Raizeira leva uma pedra do teto: 2 de dano, vida 8
+L1 (lodo) acerta Tropeiro com lama: 2 de dano, vida 12
+L3a (barrinho) acerta Tropeiro com lama: 1 de dano, vida 11
+L3b (barrinho) acerta Tropeiro com lama: 1 de dano, vida 10
+##############  Tropeiro [###.......] vermelha
+#....#B..#F..#  Faiscadora [######....] amarela
+#.p..........#  Raizeira [####......] vermelha
+#....#L..#...#  B1 [##........] vermelha
+#....!R!.....#  F1 [##########] verde
+#....#!!.#F..#  F2 [##########] verde
+##############  L1 [##########] verde
+L3a [##########] verde
+L3b [##########] verde
+vivos: 9, ouro: 94
+-- rodada 7
+Tropeiro acerta L1 com facão: 5 de dano, vida 8
+Tropeiro leva uma pedra do teto: 2 de dano, vida 8
+Faiscadora acerta L1 com bateia: 4 de dano, vida 4
+Faiscadora leva uma pedra do teto: 2 de dano, vida 11
+Raizeira cuida de Tropeiro: vida 14
+Raizeira leva uma pedra do teto: 2 de dano, vida 6
+L1 (lodo) acerta Tropeiro com lama: 5 de dano, vida 9
+L3a (barrinho) acerta Tropeiro com lama: 1 de dano, vida 8
+L3b (barrinho) acerta Tropeiro com lama: 1 de dano, vida 7
+##############  Tropeiro [##........] vermelha
+#....#B..#F..#  Faiscadora [#####.....] amarela
+#.p..........#  Raizeira [###.......] vermelha
+#....#L..#...#  B1 [##........] vermelha
+#....!R!.....#  F1 [##########] verde
+#....#!!.#F..#  F2 [##########] verde
+##############  L1 [###.......] vermelha
+L3a [##########] verde
+L3b [##########] verde
+vivos: 9, ouro: 93
+-- rodada 8
+Tropeiro bebe a poção: vida 15
+Tropeiro leva uma pedra do teto: 2 de dano, vida 13
+Faiscadora acerta L1 com bateia: 6 de dano, vida 0
+L1 caiu!
+Faiscadora leva uma pedra do teto: 2 de dano, vida 9
+Raizeira cuida de Raizeira: vida 12
+Raizeira leva uma pedra do teto: 2 de dano, vida 10
+L3a (barrinho) acerta Tropeiro com lama: 1 de dano, vida 12
+L3b (barrinho) acerta Tropeiro com lama: 1 de dano, vida 11
+##############  Tropeiro [###.......] vermelha
+#....#B..#F..#  Faiscadora [####......] vermelha
+#.p..........#  Raizeira [#####.....] amarela
+#....#L..#...#  B1 [##........] vermelha
+#....!R!.....#  F1 [##########] verde
+#....#!!.#F..#  F2 [##########] verde
+##############  L3a [##########] verde
+L3b [##########] verde
+vivos: 8, ouro: 92
+-- rodada 9
+Tropeiro acerta L3a com facão: 5 de dano, vida 0
+L3a caiu!
+Tropeiro leva uma pedra do teto: 2 de dano, vida 9
+Faiscadora acerta L3b com bateia: 3 de dano, vida 2
+Faiscadora leva uma pedra do teto: 2 de dano, vida 7
+Raizeira cuida de Tropeiro: vida 15
+Raizeira leva uma pedra do teto: 2 de dano, vida 8
+L3b (barrinho) acerta Tropeiro com lama: 1 de dano, vida 14
+##############  Tropeiro [#####.....] amarela
+#....#B..#F..#  Faiscadora [###.......] vermelha
+#.p..........#  Raizeira [####......] vermelha
+#....#L..#...#  B1 [##........] vermelha
+#....!R!.....#  F1 [##########] verde
+#....#!!.#F..#  F2 [##########] verde
+##############  L3b [####......] vermelha
+vivos: 7, ouro: 91
+-- rodada 10
+Tropeiro acerta L3b com facão: 6 de dano, vida 0
+L3b caiu!
+Tropeiro leva uma pedra do teto: 2 de dano, vida 12
+Faiscadora acerta B1 com bateia: 4 de dano, vida 4
+Raizeira acerta B1 com cajado: 5 de dano, vida 0
+B1 caiu!
+o morro treme
+Raizeira leva uma pedra do teto: 2 de dano, vida 6
+##############  Tropeiro [####......] vermelha
+#....#!!.#F..#  Faiscadora [###.......] vermelha
+#.p..!R!.....#  Raizeira [###.......] vermelha
+#....#...#...#  F1 [##########] verde
+#....!T!.....#  F2 [##########] verde
+#....#!!.#F..#
+##############
+vivos: 5, ouro: 90
+-- rodada 11
+Raizeira cuida de Raizeira: vida 12
+Raizeira leva uma pedra do teto: 2 de dano, vida 10
+##############  Tropeiro [####......] vermelha
+#....#!!.#F..#  Faiscadora [###.......] vermelha
+#.p..!R!F....#  Raizeira [#####.....] amarela
+#....#...#...#  F1 [##########] verde
+#....!!!T....#  F2 [##########] verde
+#....#!!.#F..#
+##############
+vivos: 5, ouro: 89
+-- rodada 12
+Tropeiro acerta F2 com facão: 5 de dano, vida 19
+Faiscadora acerta F1 com bateia: 5 de dano, vida 19
+F1 (ferro) acerta Faiscadora com marreta: 4 de dano, vida 3
+F2 (ferro) acerta Tropeiro com marreta: 4 de dano, vida 8
+##############  Tropeiro [##........] vermelha
+#....#!!.#F..#  Faiscadora [#.........] vermelha
+#.p..!!!R.F..#  Raizeira [#####.....] amarela
+#....#...#...#  F1 [#######...] verde
+#....!!!..T..#  F2 [#######...] verde
+#....#!!.#F..#
+##############
+vivos: 5, ouro: 88
+-- rodada 13
+Tropeiro acerta F2 com facão: 9 de dano, vida 10
+Faiscadora acerta F1 com bateia: 6 de dano, vida 13
+Raizeira cuida de Faiscadora: vida 9
+F1 (ferro) acerta Faiscadora com marreta: 7 de dano, vida 2
+F2 (ferro) acerta Tropeiro com marreta: 4 de dano, vida 4
+##############  Tropeiro [#.........] vermelha
+#....#!!.#F..#  Faiscadora [#.........] vermelha
+#.p..!!!R.F..#  Raizeira [#####.....] amarela
+#....#...#...#  F1 [#####.....] amarela
+#....!!!..T..#  F2 [####......] vermelha
+#....#!!.#F..#
+##############
+vivos: 5, ouro: 87
+-- rodada 14
+Tropeiro acerta F2 com facão: 8 de dano, vida 2
+Faiscadora acerta F1 com bateia: 8 de dano, vida 5
+Raizeira cuida de Faiscadora: vida 8
+F1 (ferro) acerta Faiscadora com marreta: 7 de dano, vida 1
+F2 (ferro) acerta Tropeiro com marreta: 8 de dano, vida 0
+Tropeiro caiu!
+##############  Faiscadora [..........] vermelha
+#....#!!.#F..#  Raizeira [#####.....] amarela
+#.p..!!!R.F..#  F1 [##........] vermelha
+#....#...#...#  F2 [..........] vermelha
+#....!!!.....#
+#....#!!.#F..#
+##############
+vivos: 4, ouro: 86
+-- rodada 15
+Faiscadora acerta F1 com bateia: 7 de dano, vida 0
+F1 caiu!
+o morro treme
+Faiscadora leva uma pedra do teto: 2 de dano, vida 0
+Faiscadora caiu!
+Raizeira leva uma pedra do teto: 2 de dano, vida 8
+##############  Raizeira [####......] vermelha
+#....#!!.#!!.#  F2 [..........] vermelha
+#.p..!!!.!R!.#
+#....#...#...#
+#....!!!.....#
+#....#!!.#F..#
+##############
+vivos: 2, ouro: 85
+-- rodada 16
+Raizeira acerta F2 com cajado: 2 de dano, vida 0
+F2 caiu!
+o morro treme
+Raizeira leva uma pedra do teto: 2 de dano, vida 6
+##############  Raizeira [###.......] vermelha
+#....#!!.#!!.#
+#.p..!!!.!!!.#
+#....#...#...#
+#....!!!.!R!.#
+#....#!!.#!!.#
+##############
+vivos: 1, ouro: 84
+== fim: Vaqueira=0 Tropeiro=0 Faiscadora=0 Raizeira=6 B1=0 B2=0 F1=0 F2=0 L1=0 L2=0 L3=0 L3a=0 L3b=0

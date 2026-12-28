@@ -3,14 +3,10 @@ package rpg;
 
 import java.nio.file.Path;
 import java.util.Random;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 /** A quinta sala, a galeria alagada, com quatro dos cinco ofícios. */
 class QuintaSalaTest {
-
-    @BeforeEach
-    void enchaOCofre() { Jogo.ouro = 100; }
 
     @Test
     void quintaSalaComSementeSete() throws Exception {

@@ -7,14 +7,10 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Random;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 /** A terceira sala: uma porta fechada, com um guardião de ferro de cada lado. */
 class TerceiraSalaTest {
-
-    @BeforeEach
-    void enchaOCofre() { Jogo.ouro = 100; }
 
     static Jogo sala(Dado dado) throws Exception {
         Jogo jogo = new Jogo(dado);

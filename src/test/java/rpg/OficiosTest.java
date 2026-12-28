@@ -4,15 +4,11 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 /** Os cinco ofícios da página 6. Cada teste monta só o que a pergunta pede. */
 class OficiosTest {
     static final Dado SEMPRE_O_MENOR = (menor, maior) -> menor;
-
-    @BeforeEach
-    void enchaOCofre() { Jogo.ouro = 100; }
 
     static Jogo mesa(String chao) {
         Jogo jogo = new Jogo(SEMPRE_O_MENOR);

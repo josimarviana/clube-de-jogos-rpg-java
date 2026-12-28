@@ -57,6 +57,14 @@ class CopiaTest {
         assertEquals(antes, retrato(copia));
     }
 
+    @Test
+    void aCopiaJogaAMesmaBatalha() throws Exception {
+        Jogo original = BatalhaInteiraTest.campanha(7);
+        Jogo copia = BatalhaInteiraTest.campanha(7).copia();
+        assertEquals(Aprovacao.semRelogio(JogoTest.capturar(() -> original.batalha(30))),
+                Aprovacao.semRelogio(JogoTest.capturar(() -> copia.batalha(30))));
+    }
+
     // ---- casos de limite
     @Test
     void aPocaoPegaNumaTentativaEstaLaNaOutra() {

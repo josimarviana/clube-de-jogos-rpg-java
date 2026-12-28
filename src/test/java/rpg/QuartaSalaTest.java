@@ -2,14 +2,10 @@ package rpg;
 
 import java.nio.file.Path;
 import java.util.Random;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 /** A quarta sala, que a Carla montou só com arquivos de texto. */
 class QuartaSalaTest {
-
-    @BeforeEach
-    void enchaOCofre() { Jogo.ouro = 100; }
 
     @Test
     void quartaSalaComSementeSete() throws Exception {

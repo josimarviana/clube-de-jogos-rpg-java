@@ -6,14 +6,10 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.nio.file.Path;
 import java.util.Random;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 /** A primeira sala da mina, com o teto solto: quem termina a vez embaixo dele leva 2. */
 class PrimeiraSalaTest {
-
-    @BeforeEach
-    void enchaOCofre() { Jogo.ouro = 100; }
 
     /** A Ana e um goblin longe dela, num corredor com teto solto. */
     static Jogo corredor(String meio) {

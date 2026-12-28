@@ -6,14 +6,10 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.nio.file.Path;
 import java.util.Random;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 /** O guardião de ferro, da página 3 do caderno. */
 class FerroTest {
-
-    @BeforeEach
-    void enchaOCofre() { Jogo.ouro = 100; }
 
     // ---- casos normais
     @Test

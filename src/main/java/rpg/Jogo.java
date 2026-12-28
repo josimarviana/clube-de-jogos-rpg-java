@@ -9,9 +9,6 @@ import java.util.List;
 // A batalha: quem joga, quando e contra quem. Antes de mexer, rode os testes. -- B.
 public class Jogo {
 
-    // o cofre do arraial: é um só, todo mundo usa
-    static int ouro = 100;
-
     // cada personagem é uma linha em várias listas paralelas
     List<String> tipo = new ArrayList<>();
     List<Tipo> regra = new ArrayList<>();   // o que o personagem sabe de si
@@ -33,14 +30,23 @@ public class Jogo {
     String fala = "";
     int rodada = 0;
     private final Dado dado;
+    final Cofre cofre;
 
-    Jogo(Dado dado) { this.dado = dado; }
+    /** Uma mesa com um cofre só dela. */
+    Jogo(Dado dado) { this(dado, new Cofre(Cofre.CHEIO)); }
+
+    /** Para dividir o cofre entre duas mesas, entregue o mesmo às duas. */
+    Jogo(Dado dado, Cofre cofre) {
+        this.dado = dado;
+        this.cofre = cofre;
+    }
 
     /** Outro jogo igual a este. O que acontecer num não aparece no outro. */
     Jogo copia() { return new Jogo(this); }
 
     private Jogo(Jogo outro) {
         dado = outro.dado;              // o mesmo, de propósito: a nova tentativa tem outra sorte
+        cofre = outro.cofre.copia();
         regra.addAll(outro.regra);      // os tipos não mudam: dá para dividir
         tipo.addAll(outro.tipo);
         nome.addAll(outro.nome);
@@ -178,7 +184,7 @@ public class Jogo {
             diario.dizer("-- rodada " + (rodada + 1));
             turno();
             diario.dizer(tela.desenho());
-            diario.dizer("vivos: " + vivos() + ", ouro: " + ouro);
+            diario.dizer("vivos: " + vivos() + ", ouro: " + cofre.ouro());
         }
         if (!acabou()) diario.dizer("ninguém venceu em " + maximo + " rodadas");
         diario.dizer(resumo());
@@ -203,9 +209,7 @@ public class Jogo {
     }
 
     void gastarLamparinas() {
-        if (ouro == 0) return;
-        ouro = ouro - 1;
-        if (ouro == 0) diario.dizer("o cofre está vazio: todas as lamparinas se apagam");
+        if (cofre.acenderLamparinas()) diario.dizer("o cofre está vazio: todas as lamparinas se apagam");
     }
 
     /** Tira vida e conta o que houve. O golpe, o veneno e a armadilha passam por aqui. */

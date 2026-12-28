@@ -5,14 +5,10 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.Random;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 /** As regras que a batalha inteira nunca usa, uma por teste. O que elas fazem hoje, certo ou errado. */
 class RegrasTest {
-
-    @BeforeEach
-    void enchaOCofre() { Jogo.ouro = 100; }
 
     static Jogo mesa(String... mapa) {
         Jogo jogo = new Jogo(new Sorteio(new Random(7)));
@@ -141,12 +137,13 @@ class RegrasTest {
         assertEquals(30, jogo.vida.get(2));
     }
 
+    /** Até a aula 8, o ouro passava de um jogo para o outro. Desde a aula 9, cada mesa tem o seu cofre. */
     @Test
-    void oCofrePassaDeUmJogoParaOOutro() {
+    void oCofreNaoPassaDeUmJogoParaOOutro() {
         Jogo primeiro = mesa();
         primeiro.adicionar("guerreiro", "Ana", 1, 1);
         turno(primeiro);
-        mesa();   // outro jogo, novo em folha
-        assertEquals(99, Jogo.ouro);
+        assertEquals(99, primeiro.cofre.ouro());
+        assertEquals(100, mesa().cofre.ouro());
     }
 }
