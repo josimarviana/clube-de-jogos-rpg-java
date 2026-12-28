@@ -8,13 +8,14 @@ Aqui você recebe um jogo **pronto e mal arrumado**: o protótipo do Bruno, um R
 
 | Pasta | O que é |
 |---|---|
-| `src/main/java/rpg/` | o jogo: `Jogo` conduz a batalha; `Regras` faz as contas, `Tela` desenha, `Diario` registra e `Chao` cuida do mapa (aula 4). Cada tipo de personagem é uma classe que estende `Tipo`, e `Tipos` tem a lista (aula 5). `Dado`, `Alvo` e `Queda` são interfaces pequenas: o jogo só conhece o pedido, e `Sorteio`, `AlvoNaMesa` e `QuedaNaMesa` o cumprem (aula 6). `Ficha` guarda os números de um guardião, e `Fabrica` escolhe a classe dele (aula 7) |
+| `src/main/java/rpg/` | o jogo: `Jogo` conduz a batalha; `Regras` faz as contas, `Tela` desenha, `Diario` registra e `Chao` cuida do mapa (aula 4). Cada tipo de personagem é uma classe que estende `Tipo`, e `Tipos` tem a lista (aula 5). `Dado`, `Alvo` e `Queda` são interfaces pequenas: o jogo só conhece o pedido, e `Sorteio`, `AlvoNaMesa` e `QuedaNaMesa` o cumprem (aula 6). `Ficha` guarda os números de um guardião, e `Fabrica` escolhe a classe dele (aula 7). `Heroi` é um herói pronto, `Heroi.Montagem` o monta, e `Oficios` tem as sete receitas (aula 8) |
 | `campanha/` | o mapa e os personagens da entrada da mina, a primeira página das *Crônicas do Córrego Rico* |
 | `campanha/tipos.txt` | os guardiões, uma linha para cada tipo (aula 7) |
 | `campanha/sala-1/` | a primeira sala, com o teto solto (aula 3) |
 | `campanha/sala-2/` | a segunda sala, com o guardião de ferro (aula 5) |
 | `campanha/sala-3/` | a terceira sala, com a porta (aula 6) |
 | `campanha/sala-4/` | a quarta sala, a galeria ao lado da porta (aula 7) |
+| `campanha/sala-5/` | a quinta sala, a galeria alagada, com os ofícios (aula 8) |
 | `src/test/java/rpg/` | os testes de cada aula |
 | `src/test/resources/aprovados/` | os textos aprovados (aula 2) |
 
@@ -29,6 +30,7 @@ java -cp target/classes rpg.Main sala-1    # a primeira sala
 java -cp target/classes rpg.Main sala-2    # a segunda
 java -cp target/classes rpg.Main sala-3    # a terceira
 java -cp target/classes rpg.Main sala-4    # a quarta
+java -cp target/classes rpg.Main sala-5    # a quinta
 java -cp target/classes rpg.Main sala-3 7  # a terceira, com a semente 7: sempre a mesma batalha
 ```
 
@@ -47,6 +49,7 @@ A batalha inteira fica gravada em `batalha.txt`.
 ./mvnw test -Dtest='ContratoDosTiposTest,FerroTest'               # aula 5
 ./mvnw test -Dtest='GolpeEmCheioTest,TerceiraSalaTest'           # aula 6
 ./mvnw test -Dtest='TiposTest,QuartaSalaTest,ContratoDosTiposTest' # aula 7
+./mvnw test -Dtest='MontagemTest,OficiosTest,QuintaSalaTest'      # aula 8
 ```
 
 Quando um texto aprovado muda, o teste falha e deixa um arquivo `.recebido.txt` ao lado do aprovado. Leia a diferença. Se a mudança foi de propósito, troque o aprovado pelo recebido. Se não foi, desfaça o que mudou.
@@ -59,7 +62,7 @@ Cada aula tem uma etiqueta (`aula-01`, `aula-02`...), com o código **no fim** d
 git switch -c minha-aula-02 aula-01
 ```
 
-Nas aulas 3 a 7, cada passo da refatoração é um commit. Veja-os em ordem:
+Nas aulas 3 a 8, cada passo da refatoração é um commit. Veja-os em ordem:
 
 ```bash
 git log --oneline --reverse aula-02..aula-03
@@ -67,6 +70,7 @@ git log --oneline --reverse aula-03..aula-04
 git log --oneline --reverse aula-04..aula-05
 git log --oneline --reverse aula-05..aula-06
 git log --oneline --reverse aula-06..aula-07
+git log --oneline --reverse aula-07..aula-08
 ```
 
 O jogo tem defeitos conhecidos, e alguns testes os registram de propósito. Não corrija antes de a aula pedir.

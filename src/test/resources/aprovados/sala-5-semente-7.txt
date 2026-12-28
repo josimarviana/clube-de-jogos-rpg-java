@@ -1,0 +1,174 @@
+RPG do clube, batalha de <quando>
+A água não estava aqui na semana passada.
+##############  Vaqueira [##########] verde
+#V..~~~B.#...#  Tropeiro [##########] verde
+#.T.~~~L.#..Q#  Faiscadora [##########] verde
+#...~~~.B....#  Raizeira [##########] verde
+#.Fp~~~L.#.^.#  B1 [##########] verde
+#R..~~~B.#...#  B2 [##########] verde
+##############  B3 [##########] verde
+Q1 [##########] verde
+L1 [##########] verde
+L2 [##########] verde
+-- rodada 1
+Vaqueira acerta B1 com laço: 4 de dano, vida 16
+o laço puxa B1
+Faiscadora pega uma poção
+B1 (bronze) acerta Vaqueira com punho: 5 de dano, vida 21
+##############  Vaqueira [########..] verde
+#...VB~..#...#  Tropeiro [##########] verde
+#...T~L..#.Q.#  Faiscadora [##########] verde
+#...~~~B.....#  Raizeira [##########] verde
+#...F~L..#.^.#  B1 [########..] verde
+#..R~~B..#...#  B2 [##########] verde
+##############  B3 [##########] verde
+Q1 [##########] verde
+L1 [##########] verde
+L2 [##########] verde
+vivos: 10, ouro: 99
+-- rodada 2
+Vaqueira acerta B1 com laço: 3 de dano, vida 13
+Tropeiro acerta B1 com facão: 8 de dano, vida 5
+a correnteza ajuda Faiscadora
+Faiscadora acerta L2 com bateia: 8 de dano, vida 5
+Raizeira acerta B2 com cajado: 3 de dano, vida 17
+B1 (bronze) acerta Vaqueira com punho: 8 de dano, vida 13
+B2 (bronze) acerta Faiscadora com punho: 5 de dano, vida 15
+L1 (lodo) acerta Tropeiro com lama: 3 de dano, vida 25
+L2 (lodo) acerta Faiscadora com lama: 3 de dano, vida 12
+##############  Vaqueira [#####.....] amarela
+#...VB~..#...#  Tropeiro [########..] verde
+#...~TL..#Q..#  Faiscadora [######....] amarela
+#...~~B......#  Raizeira [##########] verde
+#...~FL..#.^.#  B1 [##........] vermelha
+#...RB~..#...#  B2 [########..] verde
+##############  B3 [##########] verde
+Q1 [##########] verde
+L1 [##########] verde
+L2 [###.......] vermelha
+vivos: 10, ouro: 98
+-- rodada 3
+Vaqueira acerta B1 com laço: 3 de dano, vida 2
+Tropeiro acerta B1 com facão: 6 de dano, vida 0
+B1 caiu!
+a correnteza ajuda Faiscadora
+Faiscadora acerta B2 com bateia: 7 de dano, vida 10
+Raizeira acerta B2 com cajado: 3 de dano, vida 7
+B2 (bronze) acerta Faiscadora com punho: 6 de dano, vida 6
+B3 (bronze) acerta Tropeiro com punho: 5 de dano, vida 20
+L1 (lodo) acerta Tropeiro com lama: 1 de dano, vida 19
+L2 (lodo) acerta Faiscadora com lama: 3 de dano, vida 3
+##############  Vaqueira [#####.....] amarela
+#...V~~..#...#  Tropeiro [######....] verde
+#...~TL..#...#  Faiscadora [#.........] vermelha
+#...~B~...Q..#  Raizeira [##########] verde
+#...~FL..#.^.#  B2 [###.......] vermelha
+#...RB~..#...#  B3 [##########] verde
+##############  Q1 [##########] verde
+L1 [##########] verde
+L2 [###.......] vermelha
+vivos: 9, ouro: 102
+-- rodada 4
+Vaqueira acerta B3 com laço: 5 de dano, vida 15
+Tropeiro acerta B3 com facão: 8 de dano, vida 7
+Faiscadora bebe a poção: vida 11
+Raizeira acerta B2 com cajado: 4 de dano, vida 3
+B2 (bronze) acerta Faiscadora com punho: 5 de dano, vida 6
+B3 (bronze) acerta Vaqueira com punho: 6 de dano, vida 7
+L1 (lodo) acerta Vaqueira com lama: 3 de dano, vida 4
+L2 (lodo) acerta Faiscadora com lama: 3 de dano, vida 3
+##############  Vaqueira [#.........] vermelha
+#...~~~..#...#  Tropeiro [######....] verde
+#...~TL..#...#  Faiscadora [#.........] vermelha
+#...~B~..Q...#  Raizeira [##########] verde
+#...~FL..#.^.#  B2 [#.........] vermelha
+#...RB~..#...#  B3 [###.......] vermelha
+##############  Q1 [##########] verde
+L1 [##########] verde
+L2 [###.......] vermelha
+vivos: 9, ouro: 101
+-- rodada 5
+Vaqueira acerta B3 com laço: 9 de dano, vida 0
+B3 caiu!
+Tropeiro acerta L1 com facão: 8 de dano, vida 5
+a correnteza ajuda Faiscadora
+Faiscadora acerta B2 com bateia: 11 de dano, vida 0
+B2 caiu!
+Raizeira cuida de Faiscadora: vida 9
+L1 (lodo) acerta Vaqueira com lama: 2 de dano, vida 2
+L2 (lodo) acerta Faiscadora com lama: 3 de dano, vida 6
+##############  Vaqueira [..........] vermelha
+#...~~~..#...#  Tropeiro [######....] verde
+#...~TL..#...#  Faiscadora [###.......] vermelha
+#...~~~.Q....#  Raizeira [##########] verde
+#...~FL..#.^.#  Q1 [##########] verde
+#...R~~..#...#  L1 [###.......] vermelha
+##############  L2 [###.......] vermelha
+vivos: 7, ouro: 110
+-- rodada 6
+Vaqueira acerta L1 com laço: 8 de dano, vida 0
+L1 caiu!
+a correnteza ajuda Faiscadora
+Faiscadora acerta L2 com bateia: 11 de dano, vida 0
+L2 caiu!
+Raizeira cuida de Faiscadora: vida 12
+##############  Vaqueira [..........] vermelha
+#...~~~..#...#  Tropeiro [######....] verde
+#...~VT..#...#  Faiscadora [######....] amarela
+#...~~~Q.....#  Raizeira [##########] verde
+#...~F~..#.^.#  Q1 [##########] verde
+#...R~~..#...#
+##############
+vivos: 5, ouro: 109
+-- rodada 7
+Vaqueira acerta Q1 com laço: 4 de dano, vida 14
+Tropeiro acerta Q1 com facão: 2 de dano, vida 12
+Q1 (quartzo) acerta Vaqueira com punho: 3 de dano, vida 0
+Vaqueira caiu!
+##############  Tropeiro [######....] verde
+#...~~~..#...#  Faiscadora [######....] amarela
+#...~~~T.#...#  Raizeira [##########] verde
+#...~~~Q.....#  Q1 [######....] verde
+#...~~F..#.^.#
+#...~R~..#...#
+##############
+vivos: 4, ouro: 108
+-- rodada 8
+Tropeiro acerta Q1 com facão: 3 de dano, vida 9
+Faiscadora acerta Q1 com bateia: 2 de dano, vida 7
+Q1 (quartzo) acerta Tropeiro com punho: 6 de dano, vida 13
+Tropeiro perde o equilíbrio
+##############  Tropeiro [####......] vermelha
+#...~~~..#...#  Faiscadora [######....] amarela
+#...~~~T.#...#  Raizeira [##########] verde
+#...~~~Q.....#  Q1 [###.......] vermelha
+#...~~~F.#.^.#
+#...~~R..#...#
+##############
+vivos: 4, ouro: 107
+-- rodada 9
+Tropeiro está sem equilíbrio e perde a vez
+Faiscadora acerta Q1 com bateia: 3 de dano, vida 4
+Raizeira acerta Q1 com cajado: 2 de dano, vida 2
+Q1 (quartzo) acerta Tropeiro com punho: 5 de dano, vida 8
+##############  Tropeiro [##........] vermelha
+#...~~~..#...#  Faiscadora [######....] amarela
+#...~~~T.#...#  Raizeira [##########] verde
+#...~~~Q.....#  Q1 [#.........] vermelha
+#...~~~R.#.^.#
+#...~~~..#...#
+##############
+vivos: 4, ouro: 106
+-- rodada 10
+Tropeiro bebe a poção: vida 16
+Faiscadora acerta Q1 com bateia: 3 de dano, vida 0
+Q1 caiu!
+##############  Tropeiro [#####.....] amarela
+#...~~~..#...#  Faiscadora [######....] amarela
+#...~~~T.#...#  Raizeira [##########] verde
+#...~~~......#
+#...~~~R.#.^.#
+#...~~~..#...#
+##############
+vivos: 3, ouro: 112
+== fim: Vaqueira=0 Tropeiro=16 Faiscadora=12 Raizeira=20 B1=0 B2=0 B3=0 Q1=0 L1=0 L2=0
