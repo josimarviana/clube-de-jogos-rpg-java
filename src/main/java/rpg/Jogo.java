@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 // A batalha: quem joga, quando e contra quem. Antes de mexer, rode os testes. -- B.
-public class Jogo implements Cloneable {
+public class Jogo {
 
     // o cofre do arraial: é um só, todo mundo usa
     static int ouro = 100;
@@ -36,13 +36,25 @@ public class Jogo implements Cloneable {
 
     Jogo(Dado dado) { this.dado = dado; }
 
-    /** O jogo guardado, para voltar a ele. O Java já sabe copiar. -- B. */
-    Jogo copia() {
-        try {
-            return (Jogo) super.clone();
-        } catch (CloneNotSupportedException e) {
-            throw new AssertionError(e);   // não acontece: a classe diz que é Cloneable
-        }
+    /** Outro jogo igual a este. O que acontecer num não aparece no outro. */
+    Jogo copia() { return new Jogo(this); }
+
+    private Jogo(Jogo outro) {
+        dado = outro.dado;              // o mesmo, de propósito: a nova tentativa tem outra sorte
+        regra.addAll(outro.regra);      // os tipos não mudam: dá para dividir
+        tipo.addAll(outro.tipo);
+        nome.addAll(outro.nome);
+        vida.addAll(outro.vida);
+        vidaCheia.addAll(outro.vidaCheia);
+        x.addAll(outro.x);
+        y.addAll(outro.y);
+        veneno.addAll(outro.veneno);
+        tonto.addAll(outro.tonto);
+        item.addAll(outro.item);
+        for (StringBuilder linha : outro.mapa) mapa.add(new StringBuilder(linha));   // o StringBuilder muda
+        diario.linhas.addAll(outro.diario.linhas);
+        fala = outro.fala;
+        rodada = outro.rodada;
     }
 
     // ------------------------------------------------------------ montar a mesa
