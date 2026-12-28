@@ -1,19 +1,42 @@
 package rpg;
 
 import java.util.List;
+import java.util.stream.Stream;
 
-/** Os heróis das Crônicas, da página 6 do caderno da Carla. -- B. */
+/** Os heróis das Crônicas, da página 6 do caderno da Carla. Cada método começa uma montagem nova. */
 class Oficios {
     private Oficios() {}
 
+    static Heroi.Montagem guerreiro() {
+        return Heroi.montar("guerreiro").vida(30).arma("espada", 4, 9).empurraCom(9).comFogo(2);
+    }
+
+    static Heroi.Montagem maga() {
+        return Heroi.montar("maga").vida(18).arma("magia", 3, 10).alcance(Heroi.O_MAPA_INTEIRO);
+    }
+
+    static Heroi.Montagem vaqueira() {
+        return Heroi.montar("vaqueira").vida(26).passo(3).arma("laço", 3, 7).alcance(3).puxa();
+    }
+
+    static Heroi.Montagem tropeiro() {
+        return Heroi.montar("tropeiro").vida(28).arma("facão", 4, 8).traz("poção");
+    }
+
+    static Heroi.Montagem ferreira() {
+        return Heroi.montar("ferreira").vida(30).passo(1).arma("martelo", 5, 10).desarma();
+    }
+
+    static Heroi.Montagem faiscadora() {
+        return Heroi.montar("faiscadora").vida(20).arma("bateia", 3, 6).naAgua(4);
+    }
+
+    static Heroi.Montagem raizeira() {
+        return Heroi.montar("raizeira").vida(20).arma("cajado", 2, 5).alcance(2).cura(6);
+    }
+
     static List<Heroi> todos() {
-        return List.of(
-                new Heroi("guerreiro", 30, 2, "espada", 4, 9, 1, 0, 9, 2, 0, false, false, ""),
-                new Heroi("maga", 18, 2, "magia", 3, 10, 99, 0, 0, 0, 0, false, false, ""),
-                new Heroi("vaqueira", 26, 3, "laço", 3, 7, 3, 0, 0, 0, 0, true, false, ""),
-                new Heroi("tropeiro", 28, 2, "facão", 4, 8, 1, 0, 0, 0, 0, false, false, "poção"),
-                new Heroi("ferreira", 30, 1, "martelo", 5, 10, 1, 0, 0, 0, 0, false, true, ""),
-                new Heroi("faiscadora", 20, 2, "bateia", 3, 6, 1, 0, 0, 0, 4, false, false, ""),
-                new Heroi("raizeira", 20, 2, "cajado", 2, 5, 6, 2, 0, 0, 0, false, false, ""));
+        return Stream.of(guerreiro(), maga(), vaqueira(), tropeiro(), ferreira(), faiscadora(), raizeira())
+                .map(Heroi.Montagem::pronto).toList();
     }
 }

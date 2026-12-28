@@ -41,6 +41,9 @@ public class Jogo {
     /** Pelo nome do tipo. O desconhecido para em Tipos.de, antes de mexer nas listas. */
     void adicionar(String t, String n, int px, int py) { adicionar(t, Tipos.de(t), n, px, py); }
 
+    /** Um herói montado na hora, só para esta mesa. */
+    void adicionar(Heroi heroi, String n, int px, int py) { adicionar(heroi.oficio(), heroi, n, px, py); }
+
     private void adicionar(String t, Tipo r, String n, int px, int py) {
         tipo.add(t);
         regra.add(r);
