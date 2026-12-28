@@ -49,7 +49,7 @@ public class Jogo {
         y.add(py);
         veneno.add(0);
         tonto.add(0);
-        item.add("");
+        item.add(r.item());
         vida.add(r.vidaCheia());
         vidaCheia.add(r.vidaCheia());
     }
@@ -107,6 +107,11 @@ public class Jogo {
         return !herois || !monstros;
     }
 
+    /** Ana (guerreiro). Quem se chama pelo ofício não se repete. */
+    String apresentar(int i) {
+        return nome.get(i).equalsIgnoreCase(tipo.get(i)) ? nome.get(i) : nome.get(i) + " (" + tipo.get(i) + ")";
+    }
+
     String resumo() { return tela.resumo(); }
 
     int distancia(int i, int j) {
@@ -156,7 +161,7 @@ public class Jogo {
         for (int i = 0; i < tipo.size(); i++) {
             if (vida.get(i) <= 0 || x.get(i) < 0) continue;
             sofrerVeneno(i);
-            if (!perdeAVez(i) && !bebePocao(i)) {
+            if (!perdeAVez(i) && !bebePocao(i) && !socorre(i)) {
                 int alvo = alvoMaisPerto(i);
                 if (alvo == -1) return;   // a batalha acabou no meio da rodada
                 andar(i, alvo);
@@ -201,6 +206,21 @@ public class Jogo {
         return true;
     }
 
+    /** Quem sabe curar gasta a vez com o companheiro mal ferido que estiver a até duas casas. */
+    boolean socorre(int i) {
+        int cura = tipoDe(i).cura();
+        if (cura == 0) return false;
+        for (int j = 0; j < tipo.size(); j++) {
+            if (vida.get(j) <= 0 || x.get(j) < 0 || heroi(j) != heroi(i)) continue;
+            if (distancia(i, j) > 2 || !malFerido(j)) continue;
+            vida.set(j, Math.min(vidaCheia.get(j), vida.get(j) + cura));
+            veneno.set(j, 0);
+            diario.dizer(nome.get(i) + " cuida de " + nome.get(j) + ": vida " + vida.get(j));
+            return true;
+        }
+        return false;
+    }
+
     /** Anda até ficar do lado do alvo, ou até acabarem os passos do tipo. */
     void andar(int i, int alvo) {
         int passo = tipoDe(i).passo();
@@ -232,6 +252,11 @@ public class Jogo {
     /** O que há no chão age sobre quem chegou. Devolve false se a armadilha derrubou. */
     boolean pisar(int i) {
         int cx = x.get(i), cy = y.get(i);
+        if (chao.em(cx, cy) == '^' && tipoDe(i).desarma()) {
+            diario.dizer(nome.get(i) + " desmonta a armadilha");
+            chao.limpar(cx, cy);
+            return true;
+        }
         if (chao.em(cx, cy) == '^' && !tipoDe(i).voa()) {
             ferir(i, 3, nome.get(i) + " pisa na armadilha");
             chao.limpar(cx, cy);
@@ -256,16 +281,25 @@ public class Jogo {
         ferir(i, 2, nome.get(i) + " leva uma pedra do teto");
     }
 
+    /** Quem conhece a correnteza bate mais forte dentro dela. */
+    Golpe ajudaDaAgua(int i, Golpe golpe) {
+        int forca = tipoDe(i).naAgua();
+        if (forca == 0 || golpe.dano() == 0 || chao.em(x.get(i), y.get(i)) != '~') return golpe;
+        diario.dizer("a correnteza ajuda " + nome.get(i));
+        return new Golpe(golpe.arma(), golpe.dano() + forca);
+    }
+
     void atacar(int i, int alvo) {
         int distancia = distancia(i, alvo);
         Golpe golpe = tipoDe(i).golpe(dado, item.get(i), distancia);
+        golpe = ajudaDaAgua(i, golpe);
         int dano = Regras.dano(golpe, malFerido(i), tipoDe(alvo));
         // água apaga o fogo
         if (golpe.arma().equals("espada de fogo") && chao.em(x.get(i), y.get(i)) == '~') {
             item.set(i, "");
             diario.dizer("a água apaga a espada de " + nome.get(i));
         }
-        String quem = nome.get(i) + " (" + tipo.get(i) + ")";
+        String quem = apresentar(i);
         if (dano > 0) {
             ferir(alvo, dano, quem + " acerta " + nome.get(alvo) + " com " + golpe.arma());
             if (vida.get(alvo) > 0) tipoDe(i).aoAcertar(new AlvoNaMesa(this, i, alvo), dano);

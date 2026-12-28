@@ -10,7 +10,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -56,7 +55,8 @@ class TiposTest {
     @Test
     void linhaVaziaEComentarioNaoContam() {
         Map<String, Tipo> tipos = Tipos.ler(List.of("# nada", "", "seixo;comum;7;2;pedrada;1;3;1"));
-        assertEquals(Set.of("guerreiro", "maga", "seixo"), tipos.keySet());
+        assertTrue(tipos.containsKey("seixo"));
+        assertEquals(Oficios.todos().size() + 1, tipos.size());   // os heróis e o seixo
     }
 
     @Test

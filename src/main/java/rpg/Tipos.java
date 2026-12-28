@@ -32,8 +32,7 @@ class Tipos {
     /** Lê todas as linhas antes de o jogo começar: o defeito aparece agora, e com o número da linha. */
     static Map<String, Tipo> ler(List<String> linhas) {
         Map<String, Tipo> tipos = new TreeMap<>();
-        tipos.put("guerreiro", new Guerreiro());
-        tipos.put("maga", new Maga());
+        for (Heroi heroi : Oficios.todos()) tipos.put(heroi.oficio(), heroi);
         for (int n = 0; n < linhas.size(); n++) {
             String linha = linhas.get(n);
             if (linha.isBlank() || linha.startsWith("#")) continue;

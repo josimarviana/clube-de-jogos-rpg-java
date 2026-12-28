@@ -10,4 +10,7 @@ interface Alvo {
 
     /** Uma casa para trás, se ela existe, está livre e quem levou sai do lugar. */
     void empurrar();
+
+    /** Uma casa para perto de quem laçou, nas mesmas condições. */
+    void puxar();
 }

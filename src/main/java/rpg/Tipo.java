@@ -12,6 +12,18 @@ class Tipo {
     /** Quem voa não sente a água nem a armadilha. */
     boolean voa() { return false; }
 
+    /** Desmonta a armadilha em vez de pisar nela. */
+    boolean desarma() { return false; }
+
+    /** Quanto a correnteza soma ao golpe de quem está na água. */
+    int naAgua() { return 0; }
+
+    /** Quanto devolve a um companheiro mal ferido, a até duas casas. */
+    int cura() { return 0; }
+
+    /** O que já traz na mão quando entra. */
+    String item() { return ""; }
+
     /** O golpe da vez. Nunca null: quem não alcança devolve Golpe.NENHUM, sem gastar o dado. */
     Golpe golpe(Dado dado, String item, int distancia) { return Golpe.NENHUM; }
 

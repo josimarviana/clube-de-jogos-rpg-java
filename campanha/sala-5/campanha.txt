@@ -1,0 +1,13 @@
+# Crônicas do Córrego Rico, página 6: a galeria alagada. Escrito pela Carla.
+# na corda cabem quatro; a ferreira ficou, disse que tinha serviço na forja
+vaqueira;Vaqueira;1;1
+tropeiro;Tropeiro;2;2
+faiscadora;Faiscadora;2;4
+raizeira;Raizeira;1;5
+bronze;B1;7;1
+bronze;B2;7;5
+bronze;B3;8;3
+quartzo;Q1;12;2
+lodo;L1;7;2
+lodo;L2;7;4
+> A água não estava aqui na semana passada.

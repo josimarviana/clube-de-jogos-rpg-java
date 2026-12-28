@@ -26,10 +26,23 @@ class AlvoNaMesa implements Alvo {
     @Override public void empurrar() {
         int nx = 2 * mesa.x.get(alvo) - mesa.x.get(quem);   // a casa do outro lado
         int ny = 2 * mesa.y.get(alvo) - mesa.y.get(quem);
+        mover(nx, ny, "o golpe empurra ");
+    }
+
+    @Override public void puxar() {
+        int dx = mesa.x.get(quem) - mesa.x.get(alvo), dy = mesa.y.get(quem) - mesa.y.get(alvo);
+        boolean deLado = Math.abs(dx) >= Math.abs(dy);
+        int nx = mesa.x.get(alvo) + (deLado ? Integer.signum(dx) : 0);
+        int ny = mesa.y.get(alvo) + (deLado ? 0 : Integer.signum(dy));
+        mover(nx, ny, "o laço puxa ");
+    }
+
+    /** Quem não anda não arreda, e ninguém vai para uma casa ocupada ou fechada. */
+    private void mover(int nx, int ny, String oQueHouve) {
         if (mesa.tipoDe(alvo).passo() == 0 || !mesa.livre(nx, ny)) return;
         mesa.x.set(alvo, nx);
         mesa.y.set(alvo, ny);
-        mesa.diario.dizer("o golpe empurra " + mesa.nome.get(alvo));
+        mesa.diario.dizer(oQueHouve + mesa.nome.get(alvo));
         mesa.pisar(alvo);
     }
 }

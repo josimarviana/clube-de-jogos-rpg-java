@@ -96,9 +96,10 @@ class GolpeEmCheioTest {
             @Override public void envenenar(int rodadas) { pedidos.add("veneno " + rodadas); }
             @Override public void desequilibrar() { pedidos.add("tonto"); }
             @Override public void empurrar() { pedidos.add("empurrão"); }
+            @Override public void puxar() { pedidos.add("puxão"); }
         };
-        new Guerreiro().aoAcertar(anota, 8);
-        new Guerreiro().aoAcertar(anota, 9);
+        Tipos.de("guerreiro").aoAcertar(anota, 8);
+        Tipos.de("guerreiro").aoAcertar(anota, 9);
         Tipos.de("morcego").aoAcertar(anota, 1);
         Tipos.de("pedra").aoAcertar(anota, 6);
         assertEquals(List.of("empurrão", "veneno 3", "tonto"), pedidos);
@@ -108,7 +109,7 @@ class GolpeEmCheioTest {
     @Test
     void oDadoCombinadoNaoAceitaNumeroImpossivel() {
         Dado dado = new DadoCombinado(10);
-        assertThrows(AssertionError.class, () -> new Guerreiro().golpe(dado, "", 1));
+        assertThrows(AssertionError.class, () -> Tipos.de("guerreiro").golpe(dado, "", 1));
         assertThrows(AssertionError.class, () -> new DadoCombinado().entre(1, 6));
     }
 
