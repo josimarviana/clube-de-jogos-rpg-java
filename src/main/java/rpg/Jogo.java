@@ -84,6 +84,12 @@ public class Jogo {
         vidaCheia.add(r.vidaCheia());
     }
 
+    /** Põe itens por cima do personagem: "anel, bênção". */
+    void vestir(int i, String itens) {
+        regra.set(i, Itens.vestir(tipoDe(i), itens));
+        diario.anotar(nome.get(i) + " leva " + itens);
+    }
+
     void carregarMapa(Path arquivo) throws IOException {
         mapa.clear();
         for (String linha : Files.readAllLines(arquivo)) {
@@ -107,6 +113,7 @@ public class Jogo {
                 int px = campos[2].equals("-") ? -1 : Integer.parseInt(campos[2]);
                 int py = campos[3].equals("-") ? -1 : Integer.parseInt(campos[3]);
                 adicionar(campos[0], campos[1], px, py);
+                if (campos.length > 4) vestir(nome.size() - 1, campos[4]);
             } catch (IllegalArgumentException e) {
                 throw new IllegalArgumentException(arquivo.getFileName() + ", linha " + (n + 1) + ": " + e.getMessage(), e);
             }

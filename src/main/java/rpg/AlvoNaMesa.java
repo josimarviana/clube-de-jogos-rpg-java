@@ -13,7 +13,7 @@ class AlvoNaMesa implements Alvo {
     }
 
     @Override public void envenenar(int rodadas) {
-        if (mesa.veneno.get(alvo) > 0) return;
+        if (mesa.veneno.get(alvo) > 0 || mesa.vida.get(alvo) <= 0) return;   // o empurrão pode ter derrubado
         mesa.veneno.set(alvo, rodadas);
         mesa.diario.dizer(mesa.nome.get(alvo) + " está com veneno");
     }
