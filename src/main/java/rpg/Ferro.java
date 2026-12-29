@@ -7,7 +7,7 @@ class Ferro extends Guardiao {
     @Override int sofre(Golpe golpe, int dano) {
         return switch (golpe.arma()) {
             case "magia" -> dano / 2;
-            case "espada de fogo" -> dano * 2;
+            case "espada de fogo", "óleo aceso" -> dano * 2;
             default -> dano;
         };
     }

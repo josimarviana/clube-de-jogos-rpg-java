@@ -21,7 +21,7 @@ public class Jogo {
     List<Integer> tonto = new ArrayList<>();
     List<String> item = new ArrayList<>();
 
-    // o mapa: # parede, . chão, ~ água, p poção, f fogo, ^ armadilha, ! teto solto, | porta
+    // o mapa: # parede, . chão, ~ água, p poção, f fogo, ^ armadilha, ! teto solto, | porta, o óleo
     List<StringBuilder> mapa = new ArrayList<>();
     Chao chao = new Chao(mapa);
     Tela tela = new Tela(this);
@@ -143,7 +143,7 @@ public class Jogo {
 
     boolean heroi(int i) { return tipoDe(i).heroi(); }
 
-    /** Cabe uma coisa só: a poção ou a arma acesa. */
+    /** Cabe uma coisa só: a poção, o óleo ou a arma acesa. */
     boolean maoLivre(int i) { return item.get(i).equals("") && !tipoDe(i).leva(item -> item instanceof ComFogo); }
 
     boolean malFerido(int i) { return Regras.malFerido(vida.get(i), vidaCheia.get(i)); }
@@ -233,8 +233,10 @@ public class Jogo {
             if (!perdeAVez(i) && !bebePocao(i) && !socorre(i)) {
                 int alvo = alvoMaisPerto(i);
                 if (alvo == -1) return;   // a batalha acabou no meio da rodada
-                andar(i, alvo);
-                atacar(i, alvo);
+                if (!jogaOleo(i, alvo)) {
+                    andar(i, alvo);
+                    atacar(i, alvo);
+                }
             }
             cairPedra(i);
         }
@@ -299,6 +301,28 @@ public class Jogo {
         return false;
     }
 
+    /** Quem tem o óleo gasta a vez e a jarra com o adversário que estiver a até três casas. */
+    boolean jogaOleo(int i, int alvo) {
+        if (!item.get(i).equals("óleo") || distancia(i, alvo) > 3) return false;
+        item.set(i, "");
+        Parte esquadrao = esquadraoDe(alvo);
+        diario.dizer(apresentar(i) + " joga o óleo aceso, e o fogo corre: " + esquadrao.nome());
+        Golpe fogo = new Golpe("óleo aceso", dado.entre(4, 8));   // um número só, para todos
+        esquadrao.cada(j -> queimar(j, fogo));
+        return true;
+    }
+
+    void queimar(int j, Golpe fogo) {
+        if (vida.get(j) <= 0 || x.get(j) < 0) return;
+        int dano = Regras.dano(fogo, false, tipoDe(j));
+        if (dano == 0) {
+            diario.dizer("o fogo não pega em " + nome.get(j));
+            return;
+        }
+        ferir(j, dano, "o fogo queima " + nome.get(j));
+        if (vida.get(j) <= 0) tipoDe(j).aoCair(new QuedaNaMesa(this, j));
+    }
+
     /** Anda até ficar do lado do alvo, ou até acabarem os passos do tipo. */
     void andar(int i, int alvo) {
         int passo = tipoDe(i).passo();
@@ -343,6 +367,11 @@ public class Jogo {
         if (chao.em(cx, cy) == 'p' && heroi(i) && maoLivre(i)) {
             item.set(i, "poção");
             diario.dizer(nome.get(i) + " pega uma poção");
+            chao.limpar(cx, cy);
+        }
+        if (chao.em(cx, cy) == 'o' && heroi(i) && maoLivre(i)) {
+            item.set(i, "óleo");
+            diario.dizer(nome.get(i) + " pega a jarra de óleo");
             chao.limpar(cx, cy);
         }
         if (chao.em(cx, cy) == 'f' && heroi(i) && maoLivre(i)) {
