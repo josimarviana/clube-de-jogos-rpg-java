@@ -12,7 +12,7 @@ public class Main {
         Random acaso = args.length < 2 ? new Random() : new Random(Long.parseLong(args[1]));
         int tentativas = args.length < 3 ? 1 : Integer.parseInt(args[2]);
         Jogo jogo = new Jogo(new Sorteio(acaso));
-        jogo.carregarMapa(pasta.resolve("mapa.txt"));
+        jogo.chao = Mapas.daSala(pasta);
         jogo.carregarCampanha(pasta.resolve("campanha.txt"));
         Marca giz = new Marca(jogo);
         jogo.batalha(30);

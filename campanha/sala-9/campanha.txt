@@ -1,0 +1,15 @@
+# Crônicas do Córrego Rico, página 10: o campo de cima. Escrito pela Carla.
+# o mapa desta página é o mapa-antigo.txt, no tabuleiro do livro 1, do jeito que chegou
+cofre;12
+guerreiro;Ana;2;2;anel, bênção
+vaqueira;Vaqueira;1;4
+tropeiro;Tropeiro;1;2
+faiscadora;Faiscadora;1;3
+lodo;L1;5;3
+lodo;L2;6;2
+lodo;L3;6;3
+granito;G1;7;2
+granito;G2;8;3
+mariposa;M1;8;1
+grupo;Brejo;L1, L2, L3
+> Aqui passava gente antes de passar ouro.

@@ -1,0 +1,136 @@
+RPG do clube, batalha de <quando>
+Ana leva anel, bênção
+Aqui passava gente antes de passar ouro.
+##########  Ana [##########] verde
+#..##..pM#  Vaqueira [##########] verde
+#TA...LG.#  Tropeiro [##########] verde
+#F..~LL.G#  Faiscadora [##########] verde
+#Vo#~~#..#  L1 [##########] verde
+##########  L2 [##########] verde
+L3 [##########] verde
+G1 [##########] verde
+G2 [##########] verde
+M1 [##########] verde
+Brejo: 3 de pé, vida 39
+  L1: 1 de pé, vida 13
+  L2: 1 de pé, vida 13
+  L3: 1 de pé, vida 13
+-- rodada 1
+Vaqueira pega a jarra de óleo
+Vaqueira acerta L1 com laço: 4 de dano, vida 9
+o laço puxa L1
+Faiscadora acerta L1 com bateia: 5 de dano, vida 4
+L1 (lodo) acerta Ana com lama: 5 de dano, vida 25
+L2 (lodo) acerta Ana com lama: 1 de dano, vida 24
+##########  Ana [########..] verde
+#..##.Mp.#  Vaqueira [##########] verde
+#..TALG..#  Tropeiro [##########] verde
+#..FLL.G.#  Faiscadora [##########] verde
+#..#~~#..#  L1 [###.......] vermelha
+##########  L2 [##########] verde
+L3 [##########] verde
+G1 [##########] verde
+G2 [##########] verde
+M1 [##########] verde
+Brejo: 3 de pé, vida 30
+vivos: 10, ouro: 11
+-- rodada 2
+Ana (guerreiro) acerta L1 com espada: 16 de dano, vida 0
+L1 caiu!
+Vaqueira joga o óleo aceso, e o fogo corre: Brejo
+o fogo queima L2: 8 de dano, vida 5
+o fogo queima L3: 8 de dano, vida 5
+Tropeiro acerta L2 com facão: 7 de dano, vida 0
+L2 caiu!
+a correnteza ajuda Faiscadora
+Faiscadora acerta L3 com bateia: 9 de dano, vida 0
+L3 caiu!
+G1 (granito) acerta Ana com punho: 4 de dano, vida 20
+M1 (mariposa) acerta Ana com pó: 1 de dano, vida 19
+Ana está com veneno
+##########  Ana [######....] amarela
+#..##..p.#  Vaqueira [##########] verde
+#...TM...#  Tropeiro [##########] verde
+#..VF~G..#  Faiscadora [##########] verde
+#..#~~#..#  G1 [##########] verde
+##########  G2 [##########] verde
+M1 [##########] verde
+Brejo: 0 de pé, vida 0
+vivos: 7, ouro: 10
+-- rodada 3
+Ana sofre com o veneno: 1 de dano, vida 18
+Ana (guerreiro) acerta G1 com espada: 4 de dano, vida 24
+G1 está com veneno
+Vaqueira acerta G1 com laço: 1 de dano, vida 23
+Tropeiro acerta G1 com facão: 3 de dano, vida 20
+a correnteza ajuda Faiscadora
+Faiscadora acerta G1 com bateia: 3 de dano, vida 17
+G1 sofre com o veneno: 1 de dano, vida 16
+G1 (granito) acerta Ana com punho: 5 de dano, vida 13
+G2 (granito) acerta Vaqueira com punho: 4 de dano, vida 22
+M1 (mariposa) acerta Ana com pó: 1 de dano, vida 12
+##########  Ana [####......] vermelha
+#..##..p.#  Vaqueira [########..] verde
+#...TM...#  Tropeiro [##########] verde
+#...~FG..#  Faiscadora [##########] verde
+#..#~~#..#  G1 [#####.....] amarela
+##########  G2 [##########] verde
+M1 [##########] verde
+Brejo: 0 de pé, vida 0
+vivos: 7, ouro: 9
+-- rodada 4
+Ana sofre com o veneno: 1 de dano, vida 11
+Ana (guerreiro) acerta G1 com espada: 8 de dano, vida 8
+Vaqueira acerta G1 com laço: 2 de dano, vida 6
+Tropeiro acerta G1 com facão: 3 de dano, vida 3
+a correnteza ajuda Faiscadora
+Faiscadora acerta G1 com bateia: 5 de dano, vida 0
+G1 caiu!
+G2 (granito) acerta Vaqueira com punho: 8 de dano, vida 14
+Vaqueira perde o equilíbrio
+M1 (mariposa) acerta Ana com pó: 1 de dano, vida 10
+##########  Ana [###.......] vermelha
+#..##..p.#  Vaqueira [#####.....] amarela
+#...TM...#  Tropeiro [##########] verde
+#...~FG..#  Faiscadora [##########] verde
+#..#~~#..#  G2 [##########] verde
+##########  M1 [##########] verde
+Brejo: 0 de pé, vida 0
+vivos: 6, ouro: 20
+-- rodada 5
+Ana sofre com o veneno: 1 de dano, vida 9
+Ana (guerreiro) acerta M1 com espada: 18 de dano, vida 0
+M1 caiu!
+Vaqueira está sem equilíbrio e perde a vez
+Tropeiro acerta G2 com facão: 4 de dano, vida 24
+a correnteza ajuda Faiscadora
+Faiscadora acerta G2 com bateia: 5 de dano, vida 19
+G2 (granito) acerta Vaqueira com punho: 5 de dano, vida 9
+##########  Ana [###.......] vermelha
+#..##..p.#  Vaqueira [###.......] vermelha
+#...A.T..#  Tropeiro [##########] verde
+#...~FG..#  Faiscadora [##########] verde
+#..#~~#..#  G2 [######....] verde
+##########
+Brejo: 0 de pé, vida 0
+vivos: 5, ouro: 19
+-- rodada 6
+Ana (guerreiro) acerta G2 com espada: 7 de dano, vida 12
+G2 está com veneno
+Vaqueira acerta G2 com laço: 3 de dano, vida 9
+Tropeiro acerta G2 com facão: 4 de dano, vida 5
+a correnteza ajuda Faiscadora
+Faiscadora acerta G2 com bateia: 4 de dano, vida 1
+G2 sofre com o veneno: 1 de dano, vida 0
+G2 caiu!
+G2 (granito) acerta Ana com punho: 7 de dano, vida 2
+Ana perde o equilíbrio
+##########  Ana [..........] vermelha
+#..##..p.#  Vaqueira [###.......] vermelha
+#.....T..#  Tropeiro [##########] verde
+#...~F...#  Faiscadora [##########] verde
+#..#~~#..#
+##########
+Brejo: 0 de pé, vida 0
+vivos: 4, ouro: 18
+== fim: Ana=2 Vaqueira=9 Tropeiro=28 Faiscadora=20 L1=0 L2=0 L3=0 G1=0 G2=0 M1=0
