@@ -8,6 +8,9 @@ abstract class Equipado extends Tipo {
 
     Equipado(Tipo dentro) { this.dentro = dentro; }
 
+    /** O nome do item, como a campanha o escreve. */
+    abstract String nome();
+
     /** O mesmo item, por cima de outro. */
     abstract Equipado sobre(Tipo outro);
 

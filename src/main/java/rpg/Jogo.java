@@ -25,7 +25,7 @@ public class Jogo {
     Tela tela = new Tela(this);
 
     Esquadroes esquadroes = new Esquadroes();
-    Diario diario = new Diario();
+    Diario diario;
     String fala = "";
     int rodada = 0;
     private final Dado dado;
@@ -35,9 +35,12 @@ public class Jogo {
     Jogo(Dado dado) { this(dado, new Cofre(Cofre.CHEIO)); }
 
     /** Para dividir o cofre entre duas mesas, entregue o mesmo às duas. */
-    Jogo(Dado dado, Cofre cofre) {
+    Jogo(Dado dado, Cofre cofre) { this(dado, cofre, new Diario()); }
+
+    Jogo(Dado dado, Cofre cofre, Diario diario) {
         this.dado = dado;
         this.cofre = cofre;
+        this.diario = diario;
     }
 
     /** Outro jogo igual a este. O que acontecer num não aparece no outro. */
@@ -58,7 +61,7 @@ public class Jogo {
         item.addAll(outro.item);
         chao = outro.chao.copia();      // o chão muda: a poção sai do lugar
         esquadroes = outro.esquadroes.copia();
-        diario.linhas.addAll(outro.diario.linhas);
+        diario = outro.diario.copia();
         fala = outro.fala;
         rodada = outro.rodada;
     }
@@ -387,14 +390,31 @@ public class Jogo {
     Golpe ajudaDaAgua(int i, Golpe golpe) {
         int forca = tipoDe(i).naAgua();
         if (forca == 0 || golpe.dano() == 0 || chao.em(x.get(i), y.get(i)) != '~') return golpe;
-        diario.dizer("a correnteza ajuda " + nome.get(i));
         return new Golpe(golpe.arma(), golpe.dano() + forca);
+    }
+
+    /** O golpe da vez, com o dado de quem perguntou. Não mexe em nada na mesa. */
+    Golpe golpeDaVez(int i, int alvo, Dado qual) {
+        return ajudaDaAgua(i, tipoDe(i).golpe(qual, distancia(i, alvo)));
+    }
+
+    /** Entre quanto e quanto sai o golpe, se ele sair agora. O dado da batalha não é jogado. */
+    Previsao prever(int i) {
+        int alvo = alvoMaisPerto(i);
+        if (vida.get(i) <= 0 || alvo == -1) return new Previsao(nome.get(i), "", "", 0, 0);
+        Golpe fraco = golpeDaVez(i, alvo, (menor, maior) -> menor);
+        Golpe forte = golpeDaVez(i, alvo, (menor, maior) -> maior);
+        boolean raiva = malFerido(i);
+        return new Previsao(nome.get(i), nome.get(alvo), forte.arma(),
+                Regras.dano(fraco, raiva, tipoDe(alvo)), Regras.dano(forte, raiva, tipoDe(alvo)));
     }
 
     void atacar(int i, int alvo) {
         int distancia = distancia(i, alvo);
-        Golpe golpe = tipoDe(i).golpe(dado, distancia);
-        golpe = ajudaDaAgua(i, golpe);
+        Golpe golpe = golpeDaVez(i, alvo, dado);
+        if (golpe.dano() > 0 && tipoDe(i).naAgua() > 0 && chao.em(x.get(i), y.get(i)) == '~') {
+            diario.dizer("a correnteza ajuda " + nome.get(i));
+        }
         int dano = Regras.dano(golpe, malFerido(i), tipoDe(alvo));
         // água apaga o fogo
         if (golpe.arma().equals("espada de fogo") && chao.em(x.get(i), y.get(i)) == '~') {

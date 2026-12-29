@@ -22,8 +22,8 @@ class Tela {
         return s.append("] ").append(cor(vida, cheia)).toString();
     }
 
-    /** O mapa, com a inicial de cada um, e as barras ao lado. */
-    String desenho() {
+    /** O mapa, com a inicial de cada um. */
+    List<String> mapa() {
         List<StringBuilder> d = new ArrayList<>();
         for (String linha : mesa.chao.linhas()) d.add(new StringBuilder(linha));
         for (int i = 0; i < mesa.nome.size(); i++) {
@@ -31,6 +31,13 @@ class Tela {
             if (mesa.vida.get(i) <= 0 || px < 0) continue;
             if (py < d.size() && px < d.get(py).length()) d.get(py).setCharAt(px, mesa.nome.get(i).charAt(0));
         }
+        return d.stream().map(StringBuilder::toString).toList();
+    }
+
+    /** O mapa, com as barras ao lado. */
+    String desenho() {
+        List<StringBuilder> d = new ArrayList<>();
+        for (String linha : mapa()) d.add(new StringBuilder(linha));
         for (int i = 0, linha = 0; i < mesa.nome.size(); i++) {
             if (mesa.vida.get(i) <= 0 || mesa.x.get(i) < 0) continue;
             String barra = mesa.nome.get(i) + " " + barra(mesa.vida.get(i), mesa.vidaCheia.get(i));

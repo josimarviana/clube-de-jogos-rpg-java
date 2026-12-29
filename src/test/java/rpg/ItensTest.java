@@ -118,4 +118,10 @@ class ItensTest {
         var erro = assertThrows(IllegalArgumentException.class, () -> RegrasTest.mesa().carregarCampanha(arquivo));
         assertEquals("campanha.txt, linha 2: item desconhecido: bêncao", erro.getMessage());
     }
+
+    @Test
+    void osNomesSaemDeForaParaDentro() {
+        assertEquals(List.of("bênção", "anel"), Itens.nomes(Itens.vestir(Tipos.de("guerreiro"), "anel, bênção")));
+        assertEquals(List.of(), Itens.nomes(Tipos.de("guerreiro")));
+    }
 }

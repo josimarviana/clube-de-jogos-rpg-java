@@ -4,6 +4,8 @@ package rpg;
 class ComFogo extends Equipado {
     ComFogo(Tipo dentro) { super(dentro); }
 
+    @Override String nome() { return "fogo"; }
+
     @Override ComFogo sobre(Tipo outro) { return new ComFogo(outro); }
 
     @Override Golpe golpe(Dado dado, int distancia) {

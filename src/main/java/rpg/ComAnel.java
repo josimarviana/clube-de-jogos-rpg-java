@@ -4,6 +4,8 @@ package rpg;
 class ComAnel extends Equipado {
     ComAnel(Tipo dentro) { super(dentro); }
 
+    @Override String nome() { return "anel"; }
+
     @Override ComAnel sobre(Tipo outro) { return new ComAnel(outro); }
 
     @Override boolean deOuro() { return true; }

@@ -20,6 +20,8 @@ class EquipadoTest {
     static class ComFita extends Equipado {
         ComFita(Tipo dentro) { super(dentro); }
 
+        @Override String nome() { return "fita"; }
+
         @Override ComFita sobre(Tipo outro) { return new ComFita(outro); }
     }
 

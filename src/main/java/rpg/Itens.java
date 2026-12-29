@@ -1,5 +1,7 @@
 package rpg;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import java.util.function.UnaryOperator;
 
@@ -11,6 +13,16 @@ class Itens {
             "bênção", ComBencao::new);
 
     private Itens() {}
+
+    /** O que o personagem leva por cima, de fora para dentro. */
+    static List<String> nomes(Tipo tipo) {
+        List<String> nomes = new ArrayList<>();
+        tipo.leva(item -> {
+            nomes.add(item.nome());
+            return false;   // não é este: siga até o fim da pilha
+        });
+        return nomes;
+    }
 
     /** Empilha os itens na ordem em que foram escritos: o primeiro fica junto do corpo. */
     static Tipo vestir(Tipo tipo, String itens) {

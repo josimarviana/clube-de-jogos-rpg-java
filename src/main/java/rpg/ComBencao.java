@@ -4,6 +4,8 @@ package rpg;
 class ComBencao extends Equipado {
     ComBencao(Tipo dentro) { super(dentro); }
 
+    @Override String nome() { return "bênção"; }
+
     @Override ComBencao sobre(Tipo outro) { return new ComBencao(outro); }
 
     @Override Golpe golpe(Dado dado, int distancia) {
