@@ -53,15 +53,15 @@ class Heroi extends Tipo {
 
     @Override int naAgua() { return naAgua; }
 
+    @Override int noFogo() { return fogo; }
+
     @Override boolean desarma() { return desarma; }
 
     @Override String item() { return item; }
 
-    @Override Golpe golpe(Dado dado, String naMao, int distancia) {
+    @Override Golpe golpe(Dado dado, int distancia) {
         if (distancia > alcance) return Golpe.NENHUM;
-        int dano = dado.entre(menor, maior);
-        if (fogo > 0 && naMao.equals("fogo")) return new Golpe(arma + " de fogo", dano + fogo);
-        return new Golpe(arma, dano);
+        return new Golpe(arma, dado.entre(menor, maior));
     }
 
     /** O golpe em cheio empurra; o laço puxa. */

@@ -119,6 +119,9 @@ public class Jogo {
 
     boolean heroi(int i) { return tipoDe(i).heroi(); }
 
+    /** Cabe uma coisa só: a poção ou a arma acesa. */
+    boolean maoLivre(int i) { return item.get(i).equals("") && !tipoDe(i).leva(item -> item instanceof ComFogo); }
+
     boolean malFerido(int i) { return Regras.malFerido(vida.get(i), vidaCheia.get(i)); }
 
     int vivos() {
@@ -299,13 +302,13 @@ public class Jogo {
             chao.limpar(cx, cy);
             return vida.get(i) > 0;
         }
-        if (chao.em(cx, cy) == 'p' && heroi(i) && item.get(i).equals("")) {
+        if (chao.em(cx, cy) == 'p' && heroi(i) && maoLivre(i)) {
             item.set(i, "poção");
             diario.dizer(nome.get(i) + " pega uma poção");
             chao.limpar(cx, cy);
         }
-        if (chao.em(cx, cy) == 'f' && heroi(i) && item.get(i).equals("")) {
-            item.set(i, "fogo");
+        if (chao.em(cx, cy) == 'f' && heroi(i) && maoLivre(i)) {
+            regra.set(i, new ComFogo(tipoDe(i)));
             diario.dizer(nome.get(i) + " acende a espada no braseiro");
             chao.limpar(cx, cy);
         }
@@ -328,12 +331,12 @@ public class Jogo {
 
     void atacar(int i, int alvo) {
         int distancia = distancia(i, alvo);
-        Golpe golpe = tipoDe(i).golpe(dado, item.get(i), distancia);
+        Golpe golpe = tipoDe(i).golpe(dado, distancia);
         golpe = ajudaDaAgua(i, golpe);
         int dano = Regras.dano(golpe, malFerido(i), tipoDe(alvo));
         // água apaga o fogo
         if (golpe.arma().equals("espada de fogo") && chao.em(x.get(i), y.get(i)) == '~') {
-            item.set(i, "");
+            regra.set(i, tipoDe(i).sem(item -> item instanceof ComFogo));
             diario.dizer("a água apaga a espada de " + nome.get(i));
         }
         String quem = apresentar(i);

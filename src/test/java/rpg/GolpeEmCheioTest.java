@@ -109,7 +109,7 @@ class GolpeEmCheioTest {
     @Test
     void oDadoCombinadoNaoAceitaNumeroImpossivel() {
         Dado dado = new DadoCombinado(10);
-        assertThrows(AssertionError.class, () -> Tipos.de("guerreiro").golpe(dado, "", 1));
+        assertThrows(AssertionError.class, () -> Tipos.de("guerreiro").golpe(dado, 1));
         assertThrows(AssertionError.class, () -> new DadoCombinado().entre(1, 6));
     }
 

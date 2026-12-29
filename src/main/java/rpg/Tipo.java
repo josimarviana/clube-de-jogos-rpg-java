@@ -1,5 +1,7 @@
 package rpg;
 
+import java.util.function.Predicate;
+
 /** O que um tipo de personagem sabe de si. Quem não diz nada nasce com 10 de vida e não ataca. */
 class Tipo {
     boolean heroi() { return false; }
@@ -18,6 +20,9 @@ class Tipo {
     /** Quanto a correnteza soma ao golpe de quem está na água. */
     int naAgua() { return 0; }
 
+    /** Quanto o fogo do braseiro soma à arma. */
+    int noFogo() { return 0; }
+
     /** Quanto devolve a um companheiro mal ferido, a até duas casas. */
     int cura() { return 0; }
 
@@ -25,7 +30,7 @@ class Tipo {
     String item() { return ""; }
 
     /** O golpe da vez. Nunca null: quem não alcança devolve Golpe.NENHUM, sem gastar o dado. */
-    Golpe golpe(Dado dado, String item, int distancia) { return Golpe.NENHUM; }
+    Golpe golpe(Dado dado, int distancia) { return Golpe.NENHUM; }
 
     /** Quanto tira deste tipo um golpe que chegaria com esse dano. Nunca menos de zero. */
     int sofre(Golpe golpe, int dano) { return dano; }
@@ -35,4 +40,10 @@ class Tipo {
 
     /** Depois de cair. */
     void aoCair(Queda queda) {}
+
+    /** Há na pilha um item assim? Sem nada por cima, não há. */
+    boolean leva(Predicate<Equipado> qual) { return false; }
+
+    /** O mesmo personagem sem os itens escolhidos. */
+    Tipo sem(Predicate<Equipado> qual) { return this; }
 }

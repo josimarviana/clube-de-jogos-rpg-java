@@ -26,7 +26,7 @@ class MontagemTest {
         assertEquals("", heroi.item());
         assertEquals(0, heroi.cura() + heroi.naAgua());
         assertFalse(heroi.desarma());
-        assertEquals(new Golpe("vara", 2), heroi.golpe(new DadoCombinado(2), "fogo", 1));   // sem traço de fogo
+        assertEquals(new Golpe("vara", 2), new ComFogo(heroi).golpe(new DadoCombinado(2), 1));   // sem traço de fogo
     }
 
     /** Todos os números diferentes: se dois trocarem de lugar no caminho, alguma linha reclama. */
@@ -37,9 +37,9 @@ class MontagemTest {
         assertEquals("faz-tudo", heroi.oficio());
         assertEquals(31, heroi.vidaCheia());
         assertEquals(3, heroi.passo());
-        assertEquals(new Golpe("enxada", 7), heroi.golpe((menor, maior) -> maior, "", 4));
-        assertEquals(new Golpe("enxada", 5), heroi.golpe((menor, maior) -> menor, "", 4));
-        assertEquals(new Golpe("enxada de fogo", 16), heroi.golpe((menor, maior) -> maior, "fogo", 1));
+        assertEquals(new Golpe("enxada", 7), heroi.golpe((menor, maior) -> maior, 4));
+        assertEquals(new Golpe("enxada", 5), heroi.golpe((menor, maior) -> menor, 4));
+        assertEquals(new Golpe("enxada de fogo", 16), new ComFogo(heroi).golpe((menor, maior) -> maior, 1));
         assertEquals(8, heroi.cura());
         assertEquals(6, heroi.naAgua());
         assertTrue(heroi.desarma());
@@ -50,8 +50,8 @@ class MontagemTest {
     @Test
     void oGolpeVaiAteOAlcanceENaoPassa() {
         Heroi heroi = qualquer().alcance(3).pronto();
-        assertEquals(new Golpe("vara", 1), heroi.golpe(new DadoCombinado(1), "", 3));
-        assertEquals(Golpe.NENHUM, heroi.golpe(new DadoCombinado(), "", 4));   // nem joga o dado
+        assertEquals(new Golpe("vara", 1), heroi.golpe(new DadoCombinado(1), 3));
+        assertEquals(Golpe.NENHUM, heroi.golpe(new DadoCombinado(), 4));   // nem joga o dado
     }
 
     @Test

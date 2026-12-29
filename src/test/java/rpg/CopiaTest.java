@@ -19,7 +19,8 @@ class CopiaTest {
         jogo.vida.set(0, 17);
         jogo.veneno.set(0, 2);
         jogo.tonto.set(1, 1);
-        jogo.item.set(0, "fogo");
+        jogo.regra.set(0, new ComFogo(jogo.tipoDe(0)));
+        jogo.item.set(1, "poção");
         jogo.diario.anotar("a porta range");
         jogo.fala = "Ainda dá tempo.";
         jogo.rodada = 4;
