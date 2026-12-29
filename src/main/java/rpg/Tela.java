@@ -41,6 +41,16 @@ class Tela {
         return String.join("\n", d);
     }
 
+    /** Vale para uma pessoa e para um grupo de qualquer tamanho. */
+    String linha(Parte parte) {
+        int dePe = parte.soma(i -> mesa.vida.get(i) > 0 ? 1 : 0);
+        int vida = parte.soma(i -> Math.max(0, mesa.vida.get(i)));
+        return parte.nome() + ": " + dePe + " de pé, vida " + vida;
+    }
+
+    /** O esquadrão com os seus andares. */
+    String arvore(Parte parte) { return String.join("\n", parte.linhas(this::linha)); }
+
     String resumo() {
         StringBuilder s = new StringBuilder("== fim:");
         for (int i = 0; i < mesa.nome.size(); i++) {

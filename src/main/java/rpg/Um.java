@@ -13,6 +13,8 @@ record Um(int quem, String nome) implements Parte {
 
     @Override public boolean tem(int outro) { return outro == quem; }
 
+    @Override public Parte achar(String outro) { return outro.equals(nome) ? this : null; }
+
     @Override public Parte trocar(int sai, Parte outra) { return sai == quem ? outra : this; }
 
     @Override public List<String> linhas(Function<Parte, String> texto) { return List.of(texto.apply(this)); }

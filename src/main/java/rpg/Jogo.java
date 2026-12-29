@@ -26,6 +26,7 @@ public class Jogo {
     Chao chao = new Chao(mapa);
     Tela tela = new Tela(this);
 
+    Esquadroes esquadroes = new Esquadroes();
     Diario diario = new Diario();
     String fala = "";
     int rodada = 0;
@@ -58,6 +59,7 @@ public class Jogo {
         tonto.addAll(outro.tonto);
         item.addAll(outro.item);
         for (StringBuilder linha : outro.mapa) mapa.add(new StringBuilder(linha));   // o StringBuilder muda
+        esquadroes = outro.esquadroes.copia();
         diario.linhas.addAll(outro.diario.linhas);
         fala = outro.fala;
         rodada = outro.rodada;
@@ -90,6 +92,13 @@ public class Jogo {
         diario.anotar(nome.get(i) + " leva " + itens);
     }
 
+    /** Junta quem já está na mesa: "L1, L2", ou grupos já formados. */
+    void formarGrupo(String n, String partes) {
+        Parte grupo = esquadroes.formar(n, partes, nome);
+        int herois = grupo.soma(i -> heroi(i) ? 1 : 0);
+        if (herois != 0 && herois != grupo.soma(i -> 1)) throw new IllegalArgumentException(n + " mistura heróis e guardiões");
+    }
+
     void carregarMapa(Path arquivo) throws IOException {
         mapa.clear();
         for (String linha : Files.readAllLines(arquivo)) {
@@ -114,6 +123,10 @@ public class Jogo {
                     cofre.deixarCom(Integer.parseInt(campos[1]));
                     continue;
                 }
+                if (campos[0].equals("grupo")) {
+                    formarGrupo(campos[1], campos.length > 2 ? campos[2] : "");
+                    continue;
+                }
                 int px = campos[2].equals("-") ? -1 : Integer.parseInt(campos[2]);
                 int py = campos[3].equals("-") ? -1 : Integer.parseInt(campos[3]);
                 adicionar(campos[0], campos[1], px, py);
@@ -134,6 +147,9 @@ public class Jogo {
     boolean maoLivre(int i) { return item.get(i).equals("") && !tipoDe(i).leva(item -> item instanceof ComFogo); }
 
     boolean malFerido(int i) { return Regras.malFerido(vida.get(i), vidaCheia.get(i)); }
+
+    /** O esquadrão inteiro de quem está nesse lugar da lista. Quem anda sozinho é um esquadrão de um. */
+    Parte esquadraoDe(int i) { return esquadroes.de(i, nome.get(i)); }
 
     int vivos() {
         int n = 0;
@@ -194,10 +210,12 @@ public class Jogo {
     void batalha(int maximo) {
         diario.abrir();
         diario.dizer(tela.desenho());
+        for (Parte esquadrao : esquadroes.todos()) diario.dizer(tela.arvore(esquadrao));
         while (rodada < maximo && !acabou()) {
             diario.dizer("-- rodada " + (rodada + 1));
             turno();
             diario.dizer(tela.desenho());
+            for (Parte esquadrao : esquadroes.todos()) diario.dizer(tela.linha(esquadrao));
             diario.dizer("vivos: " + vivos() + ", ouro: " + cofre.ouro());
         }
         if (!acabou()) diario.dizer("ninguém venceu em " + maximo + " rodadas");

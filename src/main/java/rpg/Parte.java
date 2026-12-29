@@ -17,6 +17,9 @@ interface Parte {
 
     boolean tem(int quem);
 
+    /** A parte com este nome, em qualquer andar, ou null. */
+    Parte achar(String nome);
+
     /** A mesma árvore com outra parte no lugar dessa pessoa. A antiga continua como era. */
     Parte trocar(int quem, Parte outra);
 

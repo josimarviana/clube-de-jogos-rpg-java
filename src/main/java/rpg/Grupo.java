@@ -28,6 +28,15 @@ record Grupo(String nome, List<Parte> partes) implements Parte {
         return false;
     }
 
+    @Override public Parte achar(String outro) {
+        if (outro.equals(nome)) return this;
+        for (Parte parte : partes) {
+            Parte achada = parte.achar(outro);
+            if (achada != null) return achada;
+        }
+        return null;
+    }
+
     @Override public Parte trocar(int quem, Parte outra) {
         if (!tem(quem)) return this;
         List<Parte> novas = new ArrayList<>();
