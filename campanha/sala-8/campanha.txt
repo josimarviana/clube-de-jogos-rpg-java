@@ -1,0 +1,19 @@
+# Crônicas do Córrego Rico, página 9: a sala das raízes. Escrito pela Carla.
+# grupo;nome;quem está nele. Um grupo pode entrar em outro, se já foi escrito mais acima
+cofre;12
+guerreiro;Ana;2;3;anel, bênção
+vaqueira;Vaqueira;1;2
+faiscadora;Faiscadora;2;4
+raizeira;Raizeira;1;4
+lasca;L1;8;2
+lasca;L2;8;4
+quartzo;Q1;11;2
+barro;B1;11;4
+raiz;R1;13;3
+bigorna;F1;9;3
+cascalho;C1;14;1
+grupo;Batedores;L1, L2
+grupo;Escoras;Q1, B1
+grupo;Guarda;Escoras, R1
+grupo;Esquadrão da Raiz;Batedores, Guarda, F1
+> Uma raiz só segura a sala inteira.

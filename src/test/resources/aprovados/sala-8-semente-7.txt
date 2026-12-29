@@ -1,0 +1,289 @@
+RPG do clube, batalha de <quando>
+Ana leva anel, bênção
+Uma raiz só segura a sala inteira.
+################  Ana [##########] verde
+#......#......C#  Vaqueira [##########] verde
+#V.....#L..Q...#  Faiscadora [##########] verde
+#.A.o....F...R.#  Raizeira [##########] verde
+#RF....#L..B...#  L1 [##########] verde
+#......#.......#  L2 [##########] verde
+################  Q1 [##########] verde
+B1 [##########] verde
+R1 [##########] verde
+F1 [##########] verde
+C1 [##########] verde
+Esquadrão da Raiz: 6 de pé, vida 88
+  Batedores: 2 de pé, vida 10
+    L1: 1 de pé, vida 5
+    L2: 1 de pé, vida 5
+  Guarda: 3 de pé, vida 48
+    Escoras: 2 de pé, vida 32
+      Q1: 1 de pé, vida 18
+      B1: 1 de pé, vida 14
+    R1: 1 de pé, vida 16
+  F1: 1 de pé, vida 30
+-- rodada 1
+Ana pega a jarra de óleo
+################  Ana [##########] verde
+#......#.....C.#  Vaqueira [##########] verde
+#...V..#..Q....#  Faiscadora [##########] verde
+#...A..L.F...R.#  Raizeira [##########] verde
+#..RF..#L.B....#  L1 [##########] verde
+#......#.......#  L2 [##########] verde
+################  Q1 [##########] verde
+B1 [##########] verde
+R1 [##########] verde
+F1 [##########] verde
+C1 [##########] verde
+Esquadrão da Raiz: 6 de pé, vida 88
+vivos: 11, ouro: 11
+-- rodada 2
+Ana (guerreiro) joga o óleo aceso, e o fogo corre: Esquadrão da Raiz
+o fogo queima L1: 5 de dano, vida 0
+L1 caiu!
+o fogo queima L2: 5 de dano, vida 0
+L2 caiu!
+o fogo queima Q1: 2 de dano, vida 16
+o fogo queima B1: 5 de dano, vida 9
+o fogo queima R1: 5 de dano, vida 11
+o fogo queima F1: 10 de dano, vida 20
+################  Ana [##########] verde
+#......#....C..#  Vaqueira [##########] verde
+#......#.Q.....#  Faiscadora [##########] verde
+#...A.V..F...R.#  Raizeira [##########] verde
+#....RF#.B.....#  Q1 [########..] verde
+#......#.......#  B1 [######....] amarela
+################  R1 [######....] verde
+F1 [######....] verde
+C1 [##########] verde
+Esquadrão da Raiz: 4 de pé, vida 56
+vivos: 9, ouro: 12
+-- rodada 3
+Vaqueira acerta F1 com laço: 7 de dano, vida 13
+Q1 (quartzo) acerta Vaqueira com punho: 5 de dano, vida 21
+B1 (barro) acerta Vaqueira com lama: 3 de dano, vida 18
+F1 (bigorna) acerta Vaqueira com tranco: 6 de dano, vida 12
+################  Ana [##########] verde
+#......#...C...#  Vaqueira [####......] vermelha
+#......#Q......#  Faiscadora [##########] verde
+#.....A.VF...R.#  Raizeira [##########] verde
+#.....F#B......#  Q1 [########..] verde
+#.....R#.......#  B1 [######....] amarela
+################  R1 [######....] verde
+F1 [####......] vermelha
+C1 [##########] verde
+Esquadrão da Raiz: 4 de pé, vida 49
+vivos: 9, ouro: 11
+-- rodada 4
+Ana (guerreiro) acerta Q1 com espada: 8 de dano, vida 8
+Q1 está com veneno
+Vaqueira acerta Q1 com laço: 3 de dano, vida 5
+Q1 sofre com o veneno: 1 de dano, vida 4
+Q1 (quartzo) acerta Ana com punho: 7 de dano, vida 23
+Ana perde o equilíbrio
+B1 (barro) acerta Ana com lama: 2 de dano, vida 21
+F1 (bigorna) acerta Ana com tranco: 7 de dano, vida 14
+################  Ana [####......] vermelha
+#......#..C....#  Vaqueira [####......] vermelha
+#......#Q......#  Faiscadora [##########] verde
+#.......VF...R.#  Raizeira [##########] verde
+#.....F#B......#  Q1 [##........] vermelha
+#.....R#.......#  B1 [######....] amarela
+################  R1 [######....] verde
+F1 [####......] vermelha
+C1 [##########] verde
+Esquadrão da Raiz: 4 de pé, vida 37
+vivos: 9, ouro: 10
+-- rodada 5
+Ana está sem equilíbrio e perde a vez
+Vaqueira acerta Q1 com laço: 1 de dano, vida 3
+Q1 sofre com o veneno: 1 de dano, vida 2
+Q1 (quartzo) acerta Ana com punho: 8 de dano, vida 6
+Ana perde o equilíbrio
+B1 (barro) acerta Ana com lama: 2 de dano, vida 4
+F1 (bigorna) acerta Ana com tranco: 6 de dano, vida 0
+Ana caiu!
+################  Vaqueira [####......] vermelha
+#......#.C.....#  Faiscadora [##########] verde
+#......#Q......#  Raizeira [##########] verde
+#.......VF...R.#  Q1 [#.........] vermelha
+#.....F#B......#  B1 [######....] amarela
+#.....R#.......#  R1 [######....] verde
+################  F1 [####......] vermelha
+C1 [##########] verde
+Esquadrão da Raiz: 4 de pé, vida 35
+vivos: 8, ouro: 9
+-- rodada 6
+Vaqueira acerta Q1 com laço: 1 de dano, vida 1
+Q1 sofre com o veneno: 1 de dano, vida 0
+Q1 caiu!
+Q1 (quartzo) acerta Vaqueira com punho: 7 de dano, vida 5
+Vaqueira perde o equilíbrio
+B1 (barro) acerta Vaqueira com lama: 2 de dano, vida 3
+F1 (bigorna) acerta Vaqueira com tranco: 7 de dano, vida 0
+Vaqueira caiu!
+################  Faiscadora [##########] verde
+#......#C......#  Raizeira [##########] verde
+#......#.......#  B1 [######....] amarela
+#........F...R.#  R1 [######....] verde
+#.....F#B......#  F1 [####......] vermelha
+#.....R#.......#  C1 [##########] verde
+################
+Esquadrão da Raiz: 3 de pé, vida 33
+vivos: 6, ouro: 8
+-- rodada 7
+################  Faiscadora [##########] verde
+#......#.......#  Raizeira [##########] verde
+#......#C......#  B1 [######....] amarela
+#........F...R.#  R1 [######....] verde
+#.....F#.......#  F1 [####......] vermelha
+#.....R#B......#  C1 [##########] verde
+################
+Esquadrão da Raiz: 3 de pé, vida 33
+vivos: 6, ouro: 7
+-- rodada 8
+Raizeira acerta B1 com cajado: 5 de dano, vida 4
+################  Faiscadora [##########] verde
+#......#.......#  Raizeira [##########] verde
+#......#.......#  B1 [##........] vermelha
+#.......CF...R.#  R1 [######....] verde
+#.....F#B......#  F1 [####......] vermelha
+#.....R#.......#  C1 [##########] verde
+################
+Esquadrão da Raiz: 3 de pé, vida 28
+vivos: 6, ouro: 6
+-- rodada 9
+################  Faiscadora [##########] verde
+#......#.......#  Raizeira [##########] verde
+#......#.......#  B1 [##........] vermelha
+#......C.F...R.#  R1 [######....] verde
+#.....F#.......#  F1 [####......] vermelha
+#.....R#B......#  C1 [##########] verde
+################
+Esquadrão da Raiz: 3 de pé, vida 28
+vivos: 6, ouro: 5
+-- rodada 10
+Faiscadora acerta C1 com bateia: 3 de dano, vida 5
+Raizeira acerta B1 com cajado: 4 de dano, vida 0
+B1 caiu!
+B1 se divide em dois
+C1 (cascalho) acerta Faiscadora com pedrada: 3 de dano, vida 17
+################  Faiscadora [########..] verde
+#......#.......#  Raizeira [##########] verde
+#......#.......#  R1 [######....] verde
+#.....FC.F...R.#  F1 [####......] vermelha
+#......#B......#  C1 [######....] amarela
+#.....R#.......#  B1a [##########] verde
+################  B1b [##########] verde
+Esquadrão da Raiz: 4 de pé, vida 34
+vivos: 7, ouro: 4
+-- rodada 11
+Faiscadora acerta C1 com bateia: 6 de dano, vida 0
+C1 caiu!
+################  Faiscadora [########..] verde
+#......#.......#  Raizeira [##########] verde
+#......#.......#  R1 [######....] verde
+#.....F.BF...R.#  F1 [####......] vermelha
+#......#.......#  B1a [##########] verde
+#.....R#.......#  B1b [##########] verde
+################
+Esquadrão da Raiz: 4 de pé, vida 34
+vivos: 6, ouro: 4
+-- rodada 12
+Faiscadora acerta B1a com bateia: 5 de dano, vida 0
+B1a caiu!
+Raizeira acerta B1b com cajado: 4 de dano, vida 1
+B1b (barrinho) acerta Faiscadora com lama: 3 de dano, vida 14
+################  Faiscadora [#######...] verde
+#......#.......#  Raizeira [##########] verde
+#......#.......#  R1 [######....] verde
+#.....RFBF...R.#  F1 [####......] vermelha
+#......#.......#  B1b [##........] vermelha
+#......#.......#
+################
+Esquadrão da Raiz: 3 de pé, vida 25
+vivos: 5, ouro: 3
+-- rodada 13
+Faiscadora acerta B1b com bateia: 5 de dano, vida 0
+B1b caiu!
+Raizeira acerta F1 com cajado: 3 de dano, vida 10
+F1 (bigorna) acerta Raizeira com tranco: 7 de dano, vida 13
+################  Faiscadora [#######...] verde
+#......#.......#  Raizeira [######....] amarela
+#......#.......#  R1 [######....] verde
+#......FRF...R.#  F1 [###.......] vermelha
+#......#.......#
+#......#.......#
+################
+Esquadrão da Raiz: 2 de pé, vida 21
+vivos: 4, ouro: 2
+-- rodada 14
+Faiscadora acerta F1 com bateia: 4 de dano, vida 6
+Raizeira acerta F1 com cajado: 4 de dano, vida 2
+F1 (bigorna) acerta Faiscadora com tranco: 8 de dano, vida 6
+################  Faiscadora [###.......] vermelha
+#......#.......#  Raizeira [######....] amarela
+#......#.......#  R1 [######....] verde
+#.......RF...R.#  F1 [..........] vermelha
+#......#.......#
+#......#.......#
+################
+Esquadrão da Raiz: 2 de pé, vida 13
+vivos: 4, ouro: 1
+-- rodada 15
+o cofre está vazio: todas as lamparinas se apagam
+o ouro de Ana perde a força
+Faiscadora acerta F1 com bateia: 7 de dano, vida 0
+F1 caiu!
+o morro treme
+Faiscadora leva uma pedra do teto: 2 de dano, vida 4
+Raizeira cuida de Faiscadora: vida 10
+Raizeira leva uma pedra do teto: 2 de dano, vida 11
+################  Faiscadora [#####.....] amarela
+#......#.......#  Raizeira [#####.....] amarela
+#......#!!!....#  R1 [######....] verde
+#.......R!!..R.#
+#......#!!!....#
+#......#.......#
+################
+Esquadrão da Raiz: 1 de pé, vida 11
+vivos: 3, ouro: 0
+-- rodada 16
+Faiscadora leva uma pedra do teto: 2 de dano, vida 8
+Raizeira leva uma pedra do teto: 2 de dano, vida 9
+################  Faiscadora [####......] vermelha
+#......#.......#  Raizeira [####......] vermelha
+#......#!!!....#  R1 [######....] verde
+#.......!!R..R.#
+#......#!!!....#
+#......#.......#
+################
+Esquadrão da Raiz: 1 de pé, vida 11
+vivos: 3, ouro: 0
+-- rodada 17
+Faiscadora acerta R1 com bateia: 6 de dano, vida 5
+Raizeira acerta R1 com cajado: 4 de dano, vida 1
+R1 (raiz) acerta Faiscadora com laço: 4 de dano, vida 4
+################  Faiscadora [##........] vermelha
+#......#.......#  Raizeira [####......] vermelha
+#......#!!!....#  R1 [..........] vermelha
+#.......!!!.RR.#
+#......#!!!....#
+#......#.......#
+################
+Esquadrão da Raiz: 1 de pé, vida 1
+vivos: 3, ouro: 0
+-- rodada 18
+Faiscadora acerta R1 com bateia: 7 de dano, vida 0
+R1 caiu!
+Raizeira cuida de Faiscadora: vida 10
+################  Faiscadora [#####.....] amarela
+#......#.......#  Raizeira [####......] vermelha
+#......#!!!....#
+#.......!!!.R..#
+#......#!!!....#
+#......#.......#
+################
+Esquadrão da Raiz: 0 de pé, vida 0
+vivos: 2, ouro: 0
+== fim: Ana=0 Vaqueira=0 Faiscadora=10 Raizeira=9 L1=0 L2=0 Q1=0 B1=0 R1=0 F1=0 C1=0 B1a=0 B1b=0

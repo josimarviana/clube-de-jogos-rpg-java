@@ -16,6 +16,7 @@ class CopiaTest {
         Jogo jogo = RegrasTest.mesa("#######", "#.p.^.#", "#######");
         jogo.adicionar("guerreiro", "Ana", 1, 1);
         jogo.adicionar("goblin", "G1", 5, 1);
+        jogo.formarGrupo("Guarda", "G1");
         jogo.vida.set(0, 17);
         jogo.veneno.set(0, 2);
         jogo.tonto.set(1, 1);
@@ -30,7 +31,7 @@ class CopiaTest {
     static List<Object> retrato(Jogo j) {
         return List.of(j.tipo.toString(), j.regra.toString(), j.nome.toString(), j.vida.toString(), j.vidaCheia.toString(),
                 j.x.toString(), j.y.toString(), j.veneno.toString(), j.tonto.toString(), j.item.toString(),
-                j.mapa.toString(), j.diario.linhas.toString(), j.fala, j.rodada, j.tela.desenho());
+                j.mapa.toString(), j.esquadroes.todos().toString(), j.diario.linhas.toString(), j.fala, j.rodada, j.tela.desenho());
     }
 
     // ---- casos normais
