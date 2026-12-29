@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 class ChaoTest {
 
     static Chao chao(String... linhas) {
-        return new Chao(List.of(linhas).stream().map(StringBuilder::new).toList());
+        return new ChaoDeTexto(List.of(linhas));
     }
 
     @Test

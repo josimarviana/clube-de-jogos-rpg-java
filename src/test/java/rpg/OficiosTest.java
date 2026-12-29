@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.List;
 import org.junit.jupiter.api.Test;
 
 /** Os cinco ofícios da página 6. Cada teste monta só o que a pergunta pede. */
@@ -13,7 +14,7 @@ class OficiosTest {
     static Jogo mesa(String chao) {
         Jogo jogo = new Jogo(SEMPRE_O_MENOR);
         String parede = "#".repeat(chao.length());
-        for (String linha : new String[] {parede, chao, parede}) jogo.mapa.add(new StringBuilder(linha));
+        jogo.chao = new ChaoDeTexto(List.of(parede, chao, parede));
         return jogo;
     }
 
@@ -82,7 +83,7 @@ class OficiosTest {
         assertTrue(RegrasTest.turno(jogo).startsWith("Ferreira desmonta a armadilha\n"));
         assertEquals(30, jogo.vida.get(0));
         assertEquals(2, jogo.x.get(0));                         // o martelo pesa: uma casa por vez
-        assertEquals("#......#", jogo.mapa.get(1).toString());
+        assertEquals("#......#", jogo.chao.linhas().get(1));
     }
 
     @Test

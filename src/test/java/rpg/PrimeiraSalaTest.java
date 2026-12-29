@@ -30,7 +30,7 @@ class PrimeiraSalaTest {
     void oTetoContinuaSolto() {
         Jogo jogo = corredor("#..!......#");
         RegrasTest.turno(jogo);
-        assertEquals("#..!......#", jogo.mapa.get(1).toString());
+        assertEquals("#..!......#", jogo.chao.linhas().get(1));
     }
 
     @Test

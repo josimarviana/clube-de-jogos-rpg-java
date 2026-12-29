@@ -27,7 +27,7 @@ class FerroTest {
         jogo.vida.set(1, 1);
         String log = RegrasTest.turno(jogo);
         assertTrue(log.contains("F1 caiu!\no morro treme\nAna leva uma pedra do teto: 2 de dano"), log);
-        assertEquals("#!!!.#", jogo.mapa.get(1).toString());
+        assertEquals("#!!!.#", jogo.chao.linhas().get(1));
     }
 
     @Test
@@ -54,8 +54,8 @@ class FerroTest {
     void oTetoSoltoNaoEstragaAPocaoNemAParede() {
         Jogo jogo = RegrasTest.mesa("#p.", "#..", "#..");
         jogo.chao.soltarTeto(1, 1);
-        assertEquals("#p!", jogo.mapa.get(0).toString());
-        assertEquals("#!!", jogo.mapa.get(1).toString());
+        assertEquals("#p!", jogo.chao.linhas().get(0));
+        assertEquals("#!!", jogo.chao.linhas().get(1));
     }
 
     // ---- caso estranho

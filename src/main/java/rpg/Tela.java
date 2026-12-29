@@ -25,7 +25,7 @@ class Tela {
     /** O mapa, com a inicial de cada um, e as barras ao lado. */
     String desenho() {
         List<StringBuilder> d = new ArrayList<>();
-        for (StringBuilder linha : mesa.mapa) d.add(new StringBuilder(linha));
+        for (String linha : mesa.chao.linhas()) d.add(new StringBuilder(linha));
         for (int i = 0; i < mesa.nome.size(); i++) {
             int px = mesa.x.get(i), py = mesa.y.get(i);
             if (mesa.vida.get(i) <= 0 || px < 0) continue;

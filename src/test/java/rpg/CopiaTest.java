@@ -31,7 +31,7 @@ class CopiaTest {
     static List<Object> retrato(Jogo j) {
         return List.of(j.tipo.toString(), j.regra.toString(), j.nome.toString(), j.vida.toString(), j.vidaCheia.toString(),
                 j.x.toString(), j.y.toString(), j.veneno.toString(), j.tonto.toString(), j.item.toString(),
-                j.mapa.toString(), j.esquadroes.todos().toString(), j.diario.linhas.toString(), j.fala, j.rodada, j.tela.desenho());
+                j.chao.linhas().toString(), j.esquadroes.todos().toString(), j.diario.linhas.toString(), j.fala, j.rodada, j.tela.desenho());
     }
 
     // ---- casos normais
@@ -75,8 +75,8 @@ class CopiaTest {
         jogo.adicionar("goblin", "G1", 5, 1);
         Marca giz = new Marca(jogo);
         RegrasTest.turno(jogo);
-        assertEquals("#.....#", jogo.mapa.get(1).toString());
-        assertEquals("#.p...#", giz.voltar().mapa.get(1).toString());
+        assertEquals("#.....#", jogo.chao.linhas().get(1));
+        assertEquals("#.p...#", giz.voltar().chao.linhas().get(1));
     }
 
     @Test

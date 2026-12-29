@@ -21,9 +21,7 @@ public class Jogo {
     List<Integer> tonto = new ArrayList<>();
     List<String> item = new ArrayList<>();
 
-    // o mapa: # parede, . chão, ~ água, p poção, f fogo, ^ armadilha, ! teto solto, | porta, o óleo
-    List<StringBuilder> mapa = new ArrayList<>();
-    Chao chao = new Chao(mapa);
+    Chao chao = new ChaoDeTexto(List.of());   // até alguém trazer o mapa
     Tela tela = new Tela(this);
 
     Esquadroes esquadroes = new Esquadroes();
@@ -58,7 +56,7 @@ public class Jogo {
         veneno.addAll(outro.veneno);
         tonto.addAll(outro.tonto);
         item.addAll(outro.item);
-        for (StringBuilder linha : outro.mapa) mapa.add(new StringBuilder(linha));   // o StringBuilder muda
+        chao = outro.chao.copia();      // o chão muda: a poção sai do lugar
         esquadroes = outro.esquadroes.copia();
         diario.linhas.addAll(outro.diario.linhas);
         fala = outro.fala;
@@ -100,10 +98,7 @@ public class Jogo {
     }
 
     void carregarMapa(Path arquivo) throws IOException {
-        mapa.clear();
-        for (String linha : Files.readAllLines(arquivo)) {
-            mapa.add(new StringBuilder(linha));
-        }
+        chao = new ChaoDeTexto(Files.readAllLines(arquivo));
     }
 
     void carregarCampanha(Path arquivo) throws IOException {

@@ -17,7 +17,7 @@ class GolpeEmCheioTest {
     /** A Ana numa casa e alguém na casa à direita dela. */
     static Jogo corredor(Dado dado, String chao, String tipo) {
         Jogo jogo = new Jogo(dado);
-        for (String linha : List.of("########", chao, "########")) jogo.mapa.add(new StringBuilder(linha));
+        jogo.chao = new ChaoDeTexto(List.of("########", chao, "########"));
         jogo.adicionar("guerreiro", "Ana", 2, 1);
         jogo.adicionar(tipo, "G1", 3, 1);
         return jogo;

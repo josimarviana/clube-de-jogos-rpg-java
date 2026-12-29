@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.List;
 import java.util.Random;
 import org.junit.jupiter.api.Test;
 
@@ -12,7 +13,7 @@ class RegrasTest {
 
     static Jogo mesa(String... mapa) {
         Jogo jogo = new Jogo(new Sorteio(new Random(7)));
-        for (String linha : mapa) jogo.mapa.add(new StringBuilder(linha));
+        jogo.chao = new ChaoDeTexto(List.of(mapa));
         return jogo;
     }
 
@@ -26,7 +27,7 @@ class RegrasTest {
         jogo.adicionar("goblin", "G1", 5, 1);
         assertTrue(turno(jogo).startsWith("Ana pega uma poção\n"));
         assertEquals("poção", jogo.item.get(0));
-        assertEquals("#.....#", jogo.mapa.get(1).toString());
+        assertEquals("#.....#", jogo.chao.linhas().get(1));
     }
 
     @Test
@@ -44,7 +45,7 @@ class RegrasTest {
         jogo.adicionar("guerreiro", "Ana", 1, 1);
         jogo.adicionar("goblin", "G1", 5, 1);
         assertTrue(turno(jogo).startsWith("Ana pisa na armadilha: 3 de dano, vida 27\n"));
-        assertEquals("#.....#", jogo.mapa.get(1).toString());
+        assertEquals("#.....#", jogo.chao.linhas().get(1));
     }
 
     // ---- casos de limite
@@ -78,7 +79,7 @@ class RegrasTest {
         jogo.tonto.set(0, 1);   // a Ana perde a vez, e o morcego vem
         turno(jogo);
         assertEquals(6, jogo.vida.get(1));
-        assertEquals("#...^.#", jogo.mapa.get(1).toString());
+        assertEquals("#...^.#", jogo.chao.linhas().get(1));
     }
 
     // ---- as contas da campanha, sem mesa e sem dado (aula 4)
