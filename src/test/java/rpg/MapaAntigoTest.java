@@ -89,8 +89,8 @@ class MapaAntigoTest {
     void aCeuAbertoOMorroTremeENadaCai() {
         Jogo jogo = new Jogo(OficiosTest.SEMPRE_O_MENOR);
         jogo.chao = mapa();
-        jogo.adicionar("guerreiro", "Ana", 5, 2);
-        jogo.adicionar("ferro", "F1", 6, 2);
+        jogo.adicionar("guerreiro", "Ana", 3, 4);
+        jogo.adicionar("ferro", "F1", 2, 4);   // em cima da vereda, que também não muda
         List<String> antes = jogo.chao.linhas();
         String log = JogoTest.capturar(() -> new QuedaNaMesa(jogo, 1).tremer());
         assertEquals("o morro treme\n", log);
