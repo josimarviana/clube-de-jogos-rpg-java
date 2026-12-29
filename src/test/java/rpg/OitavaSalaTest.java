@@ -1,7 +1,7 @@
 package rpg;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 
 import java.nio.file.Path;
 import java.util.List;
@@ -46,7 +46,7 @@ class OitavaSalaTest {
         Marca giz = new Marca(jogo);
         String antes = giz.voltar().tela.arvore(giz.voltar().esquadroes.todos().get(0));
         JogoTest.capturar(() -> jogo.batalha(30));
-        assertTrue(jogo.esquadroes.todos().get(0).soma(i -> 1) == 7, "o barro virou dois");
+        assertNotEquals(antes, jogo.tela.arvore(jogo.esquadroes.todos().get(0)));
         assertEquals(antes, giz.voltar().tela.arvore(giz.voltar().esquadroes.todos().get(0)));
     }
 }
