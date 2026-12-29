@@ -1,0 +1,75 @@
+package tela;
+
+import java.io.PrintStream;
+import java.util.List;
+import java.util.Random;
+import java.util.Scanner;
+import rpg.Partida;
+import rpg.Previsao;
+import rpg.Quadro;
+
+/** Joga uma rodada por vez, no terminal. Do motor, só conhece a porta e o que sai por ela. */
+public class Painel {
+    static final String AJUDA = "Enter: mais uma rodada · um nome: a ficha · giz · voltar · sair";
+    private final Partida partida;
+    private final PrintStream saida;
+
+    Painel(Partida partida, PrintStream saida) {
+        this.partida = partida;
+        this.saida = saida;
+    }
+
+    public static void main(String[] args) throws Exception {
+        String sala = args.length == 0 ? "" : args[0];
+        long semente = args.length < 2 ? new Random().nextLong() : Long.parseLong(args[1]);
+        new Painel(Partida.abrir(sala, semente), System.out).jogar(new Scanner(System.in));
+    }
+
+    void jogar(Scanner teclado) {
+        partida.diario().forEach(saida::println);
+        desenhar();
+        saida.println(AJUDA);
+        while (!partida.acabou() && teclado.hasNextLine()) {
+            String pedido = teclado.nextLine().strip();
+            if (pedido.equals("sair")) return;
+            atender(pedido);
+        }
+        if (partida.acabou()) saida.println(partida.venceram() ? "A sala é de vocês." : "O grupo caiu.");
+    }
+
+    private void atender(String pedido) {
+        switch (pedido) {
+            case "" -> { partida.rodada().forEach(saida::println); desenhar(); }
+            case "giz" -> { partida.riscarGiz(); saida.println("a porta está riscada"); }
+            case "voltar" -> { partida.voltarAoGiz(); desenhar(); }
+            default -> saida.println(ficha(pedido));
+        }
+    }
+
+    private void desenhar() {
+        Quadro quadro = partida.quadro();
+        saida.println("-- rodada " + quadro.rodada() + ", ouro " + quadro.ouro());
+        quadro.mapa().forEach(saida::println);
+        for (Quadro.Pessoa p : quadro.pessoas()) {
+            if (p.vida() > 0) saida.println(p.nome() + " " + p.vida() + "/" + p.vidaCheia());
+        }
+    }
+
+    private String ficha(String nome) {
+        List<Quadro.Pessoa> pessoas = partida.quadro().pessoas();
+        for (Quadro.Pessoa p : pessoas) if (p.nome().equalsIgnoreCase(nome)) return ficha(p);
+        return "ninguém aqui se chama " + nome;
+    }
+
+    private String ficha(Quadro.Pessoa p) {
+        StringBuilder s = new StringBuilder(p.nome() + ": vida " + p.vida() + " de " + p.vidaCheia());
+        if (!p.leva().isEmpty()) s.append(", leva ").append(String.join(" e ", p.leva()));
+        if (!p.naMao().isEmpty()) s.append(", na mão: ").append(p.naMao());
+        Previsao golpe = partida.previsao(p.nome());
+        if (golpe.alcanca()) {
+            String quanto = golpe.menor() == golpe.maior() ? "" + golpe.menor() : "de " + golpe.menor() + " a " + golpe.maior();
+            s.append("; ").append(golpe.arma()).append(" em ").append(golpe.alvo()).append(": ").append(quanto);
+        }
+        return s.toString();
+    }
+}

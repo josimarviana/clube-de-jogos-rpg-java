@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 // A batalha: quem joga, quando e contra quem. Antes de mexer, rode os testes. -- B.
-public class Jogo {
+class Jogo {
 
     // cada personagem é uma linha em várias listas paralelas
     List<String> tipo = new ArrayList<>();
