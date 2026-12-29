@@ -1,0 +1,13 @@
+# Crônicas do Córrego Rico, página 8: a sala do braseiro. Escrito pela Carla.
+# a quinta coluna são os itens, do corpo para fora
+# depois da noite do escuro, o arraial juntou quatro peças de ouro
+cofre;4
+guerreiro;Ana;3;3;anel, bênção
+vaqueira;Vaqueira;2;3
+faiscadora;Faiscadora;2;4
+raizeira;Raizeira;2;2
+granito;G1;8;3
+quartzo;Q1;8;2
+quartzo;Q2;10;4
+ferro;F1;12;3
+> O braseiro ainda está quente.

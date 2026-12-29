@@ -110,6 +110,10 @@ public class Jogo {
             }
             String[] campos = linha.split(";");
             try {
+                if (campos[0].equals("cofre")) {
+                    cofre.deixarCom(Integer.parseInt(campos[1]));
+                    continue;
+                }
                 int px = campos[2].equals("-") ? -1 : Integer.parseInt(campos[2]);
                 int py = campos[3].equals("-") ? -1 : Integer.parseInt(campos[3]);
                 adicionar(campos[0], campos[1], px, py);
@@ -219,7 +223,16 @@ public class Jogo {
     }
 
     void gastarLamparinas() {
-        if (cofre.acenderLamparinas()) diario.dizer("o cofre está vazio: todas as lamparinas se apagam");
+        if (!cofre.acenderLamparinas()) return;
+        diario.dizer("o cofre está vazio: todas as lamparinas se apagam");
+        for (int i = 0; i < tipo.size(); i++) perderOOuro(i);
+    }
+
+    /** Sai só a camada de ouro, esteja onde estiver na pilha. */
+    void perderOOuro(int i) {
+        if (!tipoDe(i).leva(Equipado::deOuro)) return;
+        regra.set(i, tipoDe(i).sem(Equipado::deOuro));
+        diario.dizer("o ouro de " + nome.get(i) + " perde a força");
     }
 
     /** Tira vida e conta o que houve. O golpe, o veneno e a armadilha passam por aqui. */

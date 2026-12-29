@@ -5,7 +5,10 @@ class Cofre {
     static final int CHEIO = 100;
     private int ouro;
 
-    Cofre(int ouro) {
+    Cofre(int ouro) { deixarCom(ouro); }
+
+    /** A página da campanha pode dizer quanto há no cofre quando a sala começa. */
+    final void deixarCom(int ouro) {
         if (ouro < 0) throw new IllegalArgumentException("cofre com ouro negativo: " + ouro);
         this.ouro = ouro;
     }
