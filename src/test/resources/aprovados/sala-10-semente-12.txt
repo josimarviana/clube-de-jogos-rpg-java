@@ -1,0 +1,236 @@
+RPG do clube, batalha de <quando>
+Ana leva anel, bênção
+Quem cavou aqui não queria ser visto.
+###############  Ana [##########] verde
+#......#......#  Vaqueira [##########] verde
+#V..~~..M.L...#  Faiscadora [##########] verde
+#Ap.~~~..^~GCR#  Raizeira [##########] verde
+#F..^~..M.L.P.#  M1 [##########] verde
+#R.....#......#  M2 [##########] verde
+###############  L1 [##########] verde
+L2 [##########] verde
+C1 [##########] verde
+R1 [##########] verde
+G1 [##########] verde
+P1 [##########] verde
+Brejo: 2 de pé, vida 26
+  L1: 1 de pé, vida 13
+  L2: 1 de pé, vida 13
+-- rodada 1
+Ana pega uma poção
+###############  Ana [##########] verde
+#......#......#  Vaqueira [##########] verde
+#...V~M..L~...#  Faiscadora [##########] verde
+#..A~~~..^GC.R#  Raizeira [##########] verde
+#..F^~M..L~P..#  M1 [##########] verde
+#..R...#......#  M2 [##########] verde
+###############  L1 [##########] verde
+L2 [##########] verde
+C1 [##########] verde
+R1 [##########] verde
+G1 [##########] verde
+P1 [##########] verde
+Brejo: 2 de pé, vida 26
+vivos: 12, ouro: 13
+-- rodada 2
+Vaqueira acerta M1 com laço: 4 de dano, vida 0
+M1 caiu!
+Faiscadora pisa na armadilha: 3 de dano, vida 17
+a correnteza ajuda Faiscadora
+Faiscadora acerta M2 com bateia: 7 de dano, vida 0
+M2 caiu!
+G1 pisa na armadilha: 3 de dano, vida 25
+###############  Ana [##########] verde
+#......#......#  Vaqueira [##########] verde
+#...~V..L.~...#  Faiscadora [########..] verde
+#...A~~..GC~.R#  Raizeira [##########] verde
+#....F..L.P...#  L1 [##########] verde
+#....R.#......#  L2 [##########] verde
+###############  C1 [##########] verde
+R1 [##########] verde
+G1 [########..] verde
+P1 [##########] verde
+Brejo: 2 de pé, vida 26
+vivos: 10, ouro: 12
+-- rodada 3
+Vaqueira acerta L1 com laço: 4 de dano, vida 9
+Faiscadora acerta L2 com bateia: 3 de dano, vida 10
+Raizeira acerta L2 com cajado: 3 de dano, vida 7
+L1 (lodo) acerta Vaqueira com lama: 1 de dano, vida 25
+L2 (lodo) acerta Faiscadora com lama: 4 de dano, vida 13
+###############  Ana [##########] verde
+#......#......#  Vaqueira [#########.] verde
+#...~~.VL.~...#  Faiscadora [######....] amarela
+#...~A~.GC~~.R#  Raizeira [##########] verde
+#....~RFLP~...#  L1 [######....] verde
+#......#......#  L2 [#####.....] amarela
+###############  C1 [##########] verde
+R1 [##########] verde
+G1 [########..] verde
+P1 [##########] verde
+Brejo: 2 de pé, vida 16
+vivos: 10, ouro: 11
+-- rodada 4
+Vaqueira acerta L1 com laço: 3 de dano, vida 6
+Faiscadora acerta L2 com bateia: 3 de dano, vida 4
+Raizeira acerta L2 com cajado: 5 de dano, vida 0
+L2 caiu!
+L1 (lodo) acerta Vaqueira com lama: 2 de dano, vida 23
+G1 (granito) acerta Ana com punho: 6 de dano, vida 24
+Ana perde o equilíbrio
+P1 (pedra) acerta Faiscadora com punho: 4 de dano, vida 9
+###############  Ana [########..] verde
+#......#......#  Vaqueira [########..] verde
+#...~~.VL.~...#  Faiscadora [####......] vermelha
+#...~~AGC.~~.R#  Raizeira [##########] verde
+#....~.RP.~...#  L1 [####......] vermelha
+#......#......#  C1 [##########] verde
+###############  R1 [##########] verde
+G1 [########..] verde
+P1 [##########] verde
+Brejo: 1 de pé, vida 6
+vivos: 9, ouro: 10
+-- rodada 5
+Ana está sem equilíbrio e perde a vez
+Vaqueira acerta L1 com laço: 5 de dano, vida 1
+Faiscadora acerta G1 com bateia: 2 de dano, vida 23
+Raizeira acerta G1 com cajado: 2 de dano, vida 21
+L1 (lodo) acerta Vaqueira com lama: 5 de dano, vida 18
+C1 (cipó) acerta Ana com laço: 3 de dano, vida 21
+G1 (granito) acerta Ana com punho: 4 de dano, vida 17
+P1 (pedra) acerta Faiscadora com punho: 6 de dano, vida 3
+Faiscadora perde o equilíbrio
+###############  Ana [#####.....] amarela
+#......#......#  Vaqueira [######....] verde
+#...~~.VL.~...#  Faiscadora [#.........] vermelha
+#...~~AG..~~.R#  Raizeira [##########] verde
+#....~.RP.~...#  L1 [..........] vermelha
+#......#......#  C1 [##########] verde
+###############  R1 [##########] verde
+G1 [#######...] verde
+P1 [##########] verde
+Brejo: 1 de pé, vida 1
+vivos: 9, ouro: 9
+-- rodada 6
+Ana (guerreiro) acerta C1 com espada: 16 de dano, vida 0
+C1 caiu!
+Vaqueira acerta L1 com laço: 5 de dano, vida 0
+L1 caiu!
+Faiscadora está sem equilíbrio e perde a vez
+Raizeira cuida de Faiscadora: vida 9
+G1 (granito) acerta Ana com punho: 5 de dano, vida 12
+P1 (pedra) acerta Faiscadora com punho: 5 de dano, vida 4
+###############  Ana [####......] vermelha
+#......#......#  Vaqueira [######....] verde
+#...~~.V..~...#  Faiscadora [##........] vermelha
+#...~~AG..~~.R#  Raizeira [##########] verde
+#....~.RP.~...#  R1 [##########] verde
+#......#......#  G1 [#######...] verde
+###############  P1 [##########] verde
+Brejo: 0 de pé, vida 0
+vivos: 7, ouro: 8
+-- rodada 7
+Ana (guerreiro) acerta G1 com espada: 8 de dano, vida 13
+G1 está com veneno
+Vaqueira acerta G1 com laço: 3 de dano, vida 10
+Faiscadora acerta G1 com bateia: 4 de dano, vida 6
+Raizeira cuida de Faiscadora: vida 10
+G1 sofre com o veneno: 1 de dano, vida 5
+G1 (granito) acerta Ana com punho: 9 de dano, vida 3
+Ana perde o equilíbrio
+P1 (pedra) acerta Faiscadora com punho: 5 de dano, vida 5
+###############  Ana [#.........] vermelha
+#......#......#  Vaqueira [######....] verde
+#...~~.V..~...#  Faiscadora [##........] vermelha
+#...~~AG..~~.R#  Raizeira [##########] verde
+#....~.RP.~...#  R1 [##########] verde
+#......#......#  G1 [#.........] vermelha
+###############  P1 [##########] verde
+Brejo: 0 de pé, vida 0
+vivos: 7, ouro: 7
+-- rodada 8
+Ana está sem equilíbrio e perde a vez
+Vaqueira acerta G1 com laço: 2 de dano, vida 3
+Faiscadora acerta G1 com bateia: 3 de dano, vida 0
+G1 caiu!
+Raizeira cuida de Ana: vida 9
+P1 (pedra) acerta Faiscadora com punho: 6 de dano, vida 0
+Faiscadora caiu!
+###############  Ana [###.......] vermelha
+#......#......#  Vaqueira [######....] verde
+#...~~.V..~...#  Raizeira [##########] verde
+#...~~A...~~.R#  R1 [##########] verde
+#....~.RP.~...#  P1 [##########] verde
+#......#......#
+###############
+Brejo: 0 de pé, vida 0
+vivos: 5, ouro: 18
+-- rodada 9
+Ana bebe a poção: vida 17
+Vaqueira acerta P1 com laço: 2 de dano, vida 18
+Raizeira acerta P1 com cajado: 2 de dano, vida 16
+P1 (pedra) acerta Vaqueira com punho: 7 de dano, vida 11
+Vaqueira perde o equilíbrio
+###############  Ana [#####.....] amarela
+#......#......#  Vaqueira [####......] vermelha
+#...~~....~...#  Raizeira [##########] verde
+#...~~A.V.~~.R#  R1 [##########] verde
+#....~.RP.~...#  P1 [########..] verde
+#......#......#
+###############
+Brejo: 0 de pé, vida 0
+vivos: 5, ouro: 17
+-- rodada 10
+Ana (guerreiro) acerta P1 com espada: 6 de dano, vida 10
+P1 está com veneno
+Vaqueira está sem equilíbrio e perde a vez
+Raizeira acerta P1 com cajado: 1 de dano, vida 9
+P1 sofre com o veneno: 1 de dano, vida 8
+P1 (pedra) acerta Ana com punho: 3 de dano, vida 14
+###############  Ana [####......] vermelha
+#......#......#  Vaqueira [####......] vermelha
+#...~~....~...#  Raizeira [##########] verde
+#...~~~.V.~~.R#  R1 [##########] verde
+#....~.RP.~...#  P1 [####......] vermelha
+#......#......#
+###############
+Brejo: 0 de pé, vida 0
+vivos: 5, ouro: 16
+-- rodada 11
+Ana (guerreiro) acerta P1 com espada: 9 de dano, vida 0
+P1 caiu!
+Vaqueira acerta R1 com laço: 6 de dano, vida 10
+###############  Ana [####......] vermelha
+#......#......#  Vaqueira [####......] vermelha
+#...~~....~...#  Raizeira [##########] verde
+#...~~~.A.V~.R#  R1 [######....] amarela
+#....~...R~...#
+#......#......#
+###############
+Brejo: 0 de pé, vida 0
+vivos: 4, ouro: 25
+-- rodada 12
+Vaqueira acerta R1 com laço: 3 de dano, vida 7
+R1 (raiz) acerta Vaqueira com laço: 5 de dano, vida 6
+###############  Ana [####......] vermelha
+#......#......#  Vaqueira [##........] vermelha
+#...~~....~...#  Raizeira [##########] verde
+#...~~~...A~VR#  R1 [####......] vermelha
+#....~....R...#
+#......#......#
+###############
+Brejo: 0 de pé, vida 0
+vivos: 4, ouro: 24
+-- rodada 13
+Vaqueira acerta R1 com laço: 9 de dano, vida 0
+R1 caiu!
+###############  Ana [####......] vermelha
+#......#......#  Vaqueira [##........] vermelha
+#...~~....~...#  Raizeira [##########] verde
+#...~~~...~AV.#
+#....~....R...#
+#......#......#
+###############
+Brejo: 0 de pé, vida 0
+vivos: 3, ouro: 23
+== fim: Ana=14 Vaqueira=6 Faiscadora=0 Raizeira=20 M1=0 M2=0 L1=0 L2=0 C1=0 R1=0 G1=0 P1=0
