@@ -87,6 +87,12 @@ class EquipadoTest {
     }
 
     @Test
+    void tirarLevaTodasAsQueCombinam() {
+        Tipo pilha = new ComFita(new ComFogo(new ComFita(Tipos.de("guerreiro"))));
+        assertSame(Tipos.de("guerreiro"), ((Equipado) pilha.sem(item -> item instanceof ComFita)).dentro);
+    }
+
+    @Test
     void quemNaoLevaOItemContinuaOMesmoObjeto() {
         Tipo pilha = new ComFita(Tipos.de("guerreiro"));
         assertSame(pilha, pilha.sem(item -> item instanceof ComFogo));
