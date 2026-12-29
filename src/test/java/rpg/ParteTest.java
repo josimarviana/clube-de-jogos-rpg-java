@@ -2,6 +2,7 @@ package rpg;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -41,6 +42,14 @@ class ParteTest {
     void cadaAndarGanhaDoisEspacos() {
         assertEquals(List.of("Esquadrão", "  Batedores", "    L1", "    L2", "  Guarda", "    Escoras",
                 "      Q1", "      B1", "    R1", "  T1"), ESQUADRAO.linhas(Parte::nome));
+    }
+
+    @Test
+    void achaPeloNomeEmQualquerAndar() {
+        for (String nome : List.of("Esquadrão", "Batedores", "L2", "Guarda", "Escoras", "B1", "R1", "T1")) {
+            assertEquals(nome, ESQUADRAO.achar(nome).nome());
+        }
+        assertNull(ESQUADRAO.achar("C1"));
     }
 
     // ---- casos de limite

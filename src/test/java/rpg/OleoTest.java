@@ -121,6 +121,15 @@ class OleoTest {
     }
 
     @Test
+    void quemTemAPocaoNaoLevaAJarra() {
+        Jogo jogo = RegrasTest.mesa("######", "#.o..#", "######");
+        jogo.adicionar("tropeiro", "Tropeiro", 2, 1);
+        JogoTest.capturar(() -> jogo.pisar(0));
+        assertEquals("poção", jogo.item.get(0));
+        assertEquals('o', jogo.chao.em(2, 1));
+    }
+
+    @Test
     void guardiaoNaoPegaAJarra() {
         Jogo jogo = RegrasTest.mesa("######", "#.o..#", "######");
         jogo.adicionar("lasca", "L1", 2, 1);

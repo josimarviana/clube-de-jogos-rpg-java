@@ -25,20 +25,17 @@ class Esquadroes {
     }
 
     private Parte achar(String nome, List<String> pessoas) {
-        Parte grupo = comEsteNome(nome);
-        if (grupo != null) {
-            if (raizes.contains(grupo)) return grupo;
+        Parte parte = comEsteNome(nome);
+        if (parte != null) {
+            if (raizes.contains(parte)) return parte;
             throw new IllegalArgumentException(nome + " já está em outro grupo");
         }
         int quem = pessoas.indexOf(nome);
         if (quem == -1) throw new IllegalArgumentException("ninguém se chama " + nome);
-        for (Parte raiz : raizes) {
-            if (raiz.tem(quem)) throw new IllegalArgumentException(nome + " já está em outro grupo");
-        }
         return new Um(quem, nome);
     }
 
-    /** O grupo com este nome, em qualquer andar, ou null. */
+    /** A pessoa ou o grupo com este nome, já numa árvore, em qualquer andar, ou null. */
     private Parte comEsteNome(String nome) {
         for (Parte raiz : raizes) {
             Parte achado = raiz.achar(nome);
