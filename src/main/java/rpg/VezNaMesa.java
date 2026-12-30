@@ -4,11 +4,15 @@ package rpg;
 class VezNaMesa implements Vez {
     private final Jogo mesa;
     private final int quem;
+    private final Dado dado;   // o da jogada: o de verdade, ou o que repete os números anotados
     private boolean parou;   // não sobrou adversário: a batalha acabou no meio da rodada
 
-    VezNaMesa(Jogo mesa, int quem) {
+    VezNaMesa(Jogo mesa, int quem) { this(mesa, quem, mesa::jogarDado); }
+
+    VezNaMesa(Jogo mesa, int quem, Dado dado) {
         this.mesa = mesa;
         this.quem = quem;
+        this.dado = dado;
     }
 
     boolean parou() { return parou; }
@@ -16,9 +20,9 @@ class VezNaMesa implements Vez {
     @Override public void agir() {
         if (mesa.bebePocao(quem) || mesa.socorre(quem)) return;
         int alvo = alvo();
-        if (alvo != -1 && !mesa.jogaOleo(quem, alvo)) {
+        if (alvo != -1 && !mesa.jogaOleo(quem, alvo, dado)) {
             mesa.andar(quem, alvo);
-            mesa.atacar(quem, alvo);
+            mesa.atacar(quem, alvo, dado);
         }
     }
 
@@ -30,8 +34,8 @@ class VezNaMesa implements Vez {
     @Override public void saltar() {
         int alvo = alvo();
         mesa.diario.dizer(mesa.nome.get(quem) + " sai da tocaia");
-        mesa.atacar(quem, alvo);
-        if (mesa.vida.get(alvo) > 0) mesa.atacar(quem, alvo);
+        mesa.atacar(quem, alvo, dado);
+        if (mesa.vida.get(alvo) > 0) mesa.atacar(quem, alvo, dado);
     }
 
     @Override public void perder() {

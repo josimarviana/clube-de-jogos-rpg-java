@@ -28,6 +28,7 @@ class Jogo {
     Diario diario;
     String fala = "";
     int rodada = 0;
+    int proxima = 0;   // o lugar na lista de quem joga a próxima vez; 0 entre uma rodada e outra
     private final Dado dado;
     final Cofre cofre;
 
@@ -64,6 +65,7 @@ class Jogo {
         diario = outro.diario.copia();
         fala = outro.fala;
         rodada = outro.rodada;
+        proxima = outro.proxima;
     }
 
     // ------------------------------------------------------------ montar a mesa
@@ -237,19 +239,47 @@ class Jogo {
         diario.dizer(resumo());
     }
 
+    /** O dado da mesa, para quem não trouxe outro. */
+    int jogarDado(int menor, int maior) { return dado.entre(menor, maior); }
+
     void gravar(Path arquivo) throws IOException { diario.gravar(arquivo, fala); }
 
+    /** Uma rodada inteira: a vez de cada um, na ordem da lista. */
     void turno() {
-        rodada++;
-        gastarLamparinas();
-        for (int i = 0; i < tipo.size(); i++) {
-            if (vida.get(i) <= 0 || x.get(i) < 0) continue;
-            sofrerVeneno(i);
-            VezNaMesa vez = new VezNaMesa(this, i);
-            estado.set(i, estado.get(i).vez(vez));   // o estado joga e diz qual vem depois
-            if (vez.parou()) return;                 // a batalha acabou no meio da rodada
-            cairPedra(i);
+        do vezSeguinte(dado); while (proxima != 0);
+    }
+
+    /**
+     * A vez de quem vem depois na lista, jogada com o dado que se entregar. A primeira vez de cada rodada
+     * gasta as lamparinas. Devolve o nome de quem jogou, ou "" se ninguém podia jogar.
+     */
+    String vezSeguinte(Dado dado) {
+        if (proxima == 0) {
+            rodada++;
+            gastarLamparinas();
         }
+        pularQuemNaoJoga();
+        if (proxima == tipo.size()) {
+            proxima = 0;
+            return "";
+        }
+        int i = proxima++;
+        sofrerVeneno(i);
+        VezNaMesa vez = new VezNaMesa(this, i, dado);
+        estado.set(i, estado.get(i).vez(vez));   // o estado joga e diz qual vem depois
+        if (vez.parou()) {
+            proxima = 0;                         // a batalha acabou no meio da rodada
+            return nome.get(i);
+        }
+        cairPedra(i);
+        pularQuemNaoJoga();
+        if (proxima == tipo.size()) proxima = 0;   // não sobrou ninguém para jogar nesta rodada
+        return nome.get(i);
+    }
+
+    /** Quem caiu ou ainda não entrou no mapa não joga. */
+    private void pularQuemNaoJoga() {
+        while (proxima < tipo.size() && (vida.get(proxima) <= 0 || x.get(proxima) < 0)) proxima++;
     }
 
     void gastarLamparinas() {
@@ -310,7 +340,9 @@ class Jogo {
     }
 
     /** Quem tem o óleo gasta a vez e a jarra com o adversário que estiver a até três casas. */
-    boolean jogaOleo(int i, int alvo) {
+    boolean jogaOleo(int i, int alvo) { return jogaOleo(i, alvo, dado); }
+
+    boolean jogaOleo(int i, int alvo, Dado dado) {
         if (!item.get(i).equals("óleo") || distancia(i, alvo) > 3) return false;
         item.set(i, "");
         Parte esquadrao = esquadraoDe(alvo);
@@ -419,7 +451,9 @@ class Jogo {
                 Regras.dano(fraco, raiva, tipoDe(alvo)), Regras.dano(forte, raiva, tipoDe(alvo)));
     }
 
-    void atacar(int i, int alvo) {
+    void atacar(int i, int alvo) { atacar(i, alvo, dado); }
+
+    void atacar(int i, int alvo, Dado dado) {
         int distancia = distancia(i, alvo);
         Golpe golpe = golpeDaVez(i, alvo, dado);
         if (golpe.dano() > 0 && tipoDe(i).naAgua() > 0 && chao.em(x.get(i), y.get(i)) == '~') {

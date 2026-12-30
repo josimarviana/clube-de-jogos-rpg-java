@@ -12,10 +12,14 @@ import java.util.Random;
 public final class Partida {
     private Jogo jogo;
     private Marca giz;
-    private final Deque<Marca> rodadas = new ArrayDeque<>();   // um giz antes de cada rodada, para desfazer -- B.
+    private int feitasNoGiz;   // quantas jogadas já estavam feitas quando o giz foi riscado
+    private final Dado sorte;
+    private final Deque<Jogada> feitas = new ArrayDeque<>();      // a última feita fica no topo
+    private final Deque<Jogada> desfeitas = new ArrayDeque<>();   // a última desfeita fica no topo
 
-    private Partida(Jogo jogo) {
+    private Partida(Jogo jogo, Dado sorte) {
         this.jogo = jogo;
+        this.sorte = sorte;
         this.giz = new Marca(jogo);   // a porta da sala já vem riscada
     }
 
@@ -23,19 +27,52 @@ public final class Partida {
     public static Partida abrir(String sala, long semente) throws IOException {
         Path pasta = Path.of("campanha").resolve(sala);
         Diario calado = new Diario(linha -> { });   // quem mostra é a tela
-        Jogo jogo = new Jogo(new Sorteio(new Random(semente)), new Cofre(Cofre.CHEIO), calado);
+        Dado sorte = new Sorteio(new Random(semente));
+        Jogo jogo = new Jogo(sorte, new Cofre(Cofre.CHEIO), calado);
         jogo.chao = Mapas.daSala(pasta);
         jogo.carregarCampanha(pasta.resolve("campanha.txt"));
-        return new Partida(jogo);
+        return new Partida(jogo, sorte);
     }
 
-    /** Joga uma rodada e devolve o que aconteceu nela. Depois do fim, não acontece nada. */
+    /** Joga até o fim da rodada e devolve o que aconteceu. Depois do fim da batalha, não acontece nada. */
     public List<String> rodada() {
         int antes = jogo.diario.linhas.size();
-        if (!jogo.acabou()) {
-            rodadas.push(new Marca(jogo));
-            jogo.turno();
+        do {
+            if (!umaVez()) break;
+        } while (jogo.proxima != 0);
+        return novas(antes);
+    }
+
+    /** Joga uma vez só, a de quem vem depois, e devolve o que aconteceu nela. */
+    public List<String> vez() {
+        int antes = jogo.diario.linhas.size();
+        umaVez();
+        return novas(antes);
+    }
+
+    /** Volta uma vez. Devolve false se não há o que desfazer. */
+    public boolean desfazer() {
+        if (feitas.size() == feitasNoGiz) return false;
+        Jogada ultima = feitas.pop();
+        jogo = ultima.desfazer();
+        desfeitas.push(ultima);
+        return true;
+    }
+
+    /** Depois de desfazer, seguir é rever: a vez desfeita volta igual. Sem nenhuma, joga uma nova. */
+    private boolean umaVez() {
+        if (jogo.acabou()) return false;
+        if (!desfeitas.isEmpty()) {
+            Jogada jogada = desfeitas.pop();
+            jogada.fazer(jogo);
+            feitas.push(jogada);
+            return true;
         }
+        feitas.push(Jogada.nova(jogo, sorte));
+        return true;
+    }
+
+    private List<String> novas(int antes) {
         return List.copyOf(jogo.diario.linhas.subList(antes, jogo.diario.linhas.size()));
     }
 
@@ -60,16 +97,18 @@ public final class Partida {
         return jogo.prever(i);
     }
 
-    /** Volta uma rodada. Devolve false se não há o que desfazer. */
-    public boolean desfazer() {
-        if (rodadas.isEmpty()) return false;
-        jogo = rodadas.pop().voltar();
-        return true;
+    /** Uma nova tentativa a partir daqui. As jogadas de antes do giz não se desfazem mais. */
+    public void riscarGiz() {
+        giz = new Marca(jogo);
+        feitasNoGiz = feitas.size();
     }
 
-    public void riscarGiz() { giz = new Marca(jogo); }
-
-    public void voltarAoGiz() { jogo = giz.voltar(); }
+    /** Volta para o giz, com outra sorte: o que foi jogado depois dele sai da história. */
+    public void voltarAoGiz() {
+        jogo = giz.voltar();
+        while (feitas.size() > feitasNoGiz) feitas.pop();
+        desfeitas.clear();
+    }
 
     public boolean acabou() { return jogo.acabou(); }
 

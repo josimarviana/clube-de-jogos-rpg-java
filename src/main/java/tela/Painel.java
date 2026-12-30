@@ -10,7 +10,7 @@ import rpg.Quadro;
 
 /** Joga uma rodada por vez, no terminal. Do motor, só conhece a porta e o que sai por ela. */
 public class Painel {
-    static final String AJUDA = "Enter: mais uma rodada · um nome: a ficha · desfazer · giz · voltar · sair";
+    static final String AJUDA = "Enter: mais uma rodada · vez: só a próxima vez · desfazer · um nome: a ficha · giz · voltar · sair";
     private final Partida partida;
     private final PrintStream saida;
 
@@ -40,6 +40,7 @@ public class Painel {
     private void atender(String pedido) {
         switch (pedido) {
             case "" -> { partida.rodada().forEach(saida::println); desenhar(); }
+            case "vez" -> { partida.vez().forEach(saida::println); desenhar(); }
             case "desfazer" -> { if (partida.desfazer()) desenhar(); else saida.println("não há o que desfazer"); }
             case "giz" -> { partida.riscarGiz(); saida.println("a porta está riscada"); }
             case "voltar" -> { partida.voltarAoGiz(); desenhar(); }
