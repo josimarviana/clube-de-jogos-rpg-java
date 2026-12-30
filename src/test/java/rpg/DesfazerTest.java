@@ -94,6 +94,22 @@ class DesfazerTest {
     }
 
     @Test
+    void voltarAoGizComecaUmaHistoriaNova(@org.junit.jupiter.api.io.TempDir java.nio.file.Path pasta) throws Exception {
+        Partida partida = abrir();
+        ateARodada(partida, 7);
+        partida.riscarGiz();
+        partida.rodada();
+        partida.desfazer();
+        partida.voltarAoGiz();   // a tentativa abandonada sai inteira, feitas e desfeitas
+        ateOFim(partida);
+        java.nio.file.Path arquivo = pasta.resolve("giz.jogadas");
+        partida.gravar(arquivo);
+        Partida revista = Partida.rever("sala-11", arquivo);
+        ateOFim(revista);
+        assertEquals(partida.diario(), revista.diario());
+    }
+
+    @Test
     void oGizAindaTentaComOutraSorte() throws Exception {
         Partida partida = abrir();
         ateARodada(partida, 7);

@@ -52,6 +52,16 @@ class GravacaoTest {
         assertEquals(List.of(), Jogada.daLinha("E1;").numeros());
     }
 
+    @Test
+    void oOleoTambemVaiNaGravacao() throws Exception {
+        Partida jogada = Partida.abrir("sala-8", 7);
+        DesfazerTest.ateOFim(jogada);
+        assertTrue(jogada.diario().stream().anyMatch(l -> l.contains("joga o óleo aceso")));
+        Partida revista = Partida.rever("sala-8", gravarTudo("sala-8", 7));
+        DesfazerTest.ateOFim(revista);
+        assertEquals(jogada.diario(), revista.diario());
+    }
+
     // ---- casos de limite
     @Test
     void naRevistaDaParaDesfazerERever() throws Exception {
