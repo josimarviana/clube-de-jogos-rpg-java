@@ -36,12 +36,15 @@ public class Painel {
         partida.diario().forEach(saida::println);
         desenhar();
         saida.println(AJUDA);
-        while (!partida.acabou() && teclado.hasNextLine()) {
+        boolean avisou = false;
+        while (teclado.hasNextLine()) {
             String pedido = teclado.nextLine().strip();
             if (pedido.equals("sair")) return;
+            if (pedido.isEmpty() && partida.acabou()) continue;   // depois do fim, o Enter não joga nada
             atender(pedido);
+            if (partida.acabou() && !avisou) saida.println(partida.venceram() ? "A sala é de vocês." : "O grupo caiu.");
+            avisou = partida.acabou();   // quem desfaz depois do fim ouve o aviso de novo
         }
-        if (partida.acabou()) saida.println(partida.venceram() ? "A sala é de vocês." : "O grupo caiu.");
     }
 
     private void atender(String pedido) {

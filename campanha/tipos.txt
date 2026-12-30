@@ -2,6 +2,7 @@
 # molde: o que ele decide (comum, esqueleto, morcego, barro, pedra, ferro); arma "-": não ataca
 # tipo;molde;vida;passo;arma;menor dano;maior dano;ouro que deixa
 goblin;comum;12;1;adaga;2;5;5
+# o esqueleto não ataca: era defeito, e ficou. Ele segura a coluna. -- C.
 esqueleto;esqueleto;15;1;-;0;0;3
 morcego;morcego;6;3;mordida;1;3;0
 barro;barro;14;1;lama;2;4;0

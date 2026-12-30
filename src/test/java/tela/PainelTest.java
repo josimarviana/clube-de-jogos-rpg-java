@@ -62,6 +62,19 @@ class PainelTest {
         assertEquals(desenho, saida.substring(segunda));
     }
 
+    @Test
+    void depoisDoFimAindaDaParaGravar(@org.junit.jupiter.api.io.TempDir Path pasta) throws Exception {
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        PrintStream saida = new PrintStream(bytes, true, StandardCharsets.UTF_8);
+        Partida partida = Partida.abrir("sala-10", 12);
+        new Painel(partida, saida).jogar(new Scanner(ATE_O_FIM + "desfazer\n\n"));
+        String texto = bytes.toString(StandardCharsets.UTF_8);
+        assertEquals(2, texto.split("A sala é de vocês.", -1).length - 1, texto);   // o fim, e o fim revisto
+        Path arquivo = pasta.resolve("vereda.jogadas");
+        partida.gravar(arquivo);
+        assertTrue(Files.readAllLines(arquivo).size() > 30);
+    }
+
     // ---- casos de limite
     @Test
     void oTecladoPodeAcabarAntesDaBatalha() throws Exception {

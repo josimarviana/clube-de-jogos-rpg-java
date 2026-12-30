@@ -65,7 +65,7 @@ class JogoTest {
 
     // ---- casos estranhos: o comportamento de hoje, mesmo que pareça errado
     @Test
-    void esqueletoNuncaAtaca() {   // BUG conhecido: falta o ramo do esqueleto no turno()
+    void esqueletoNuncaAtaca() {   // era defeito (aula 1); desde a aula 15, é da campanha: ele segura a coluna
         Jogo jogo = mesaDoCapitulo();
         String log = capturar(jogo::turno);
         assertTrue(log.contains("E1 (esqueleto) ataca Carla e nada acontece"), log);
