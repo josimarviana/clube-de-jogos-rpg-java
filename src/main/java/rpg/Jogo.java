@@ -19,6 +19,7 @@ class Jogo {
     List<Integer> y = new ArrayList<>();
     List<Integer> veneno = new ArrayList<>();
     List<Integer> tonto = new ArrayList<>();
+    List<Boolean> escondido = new ArrayList<>();   // de tocaia
     List<String> item = new ArrayList<>();
 
     Chao chao = new ChaoDeTexto(List.of());   // até alguém trazer o mapa
@@ -58,6 +59,7 @@ class Jogo {
         y.addAll(outro.y);
         veneno.addAll(outro.veneno);
         tonto.addAll(outro.tonto);
+        escondido.addAll(outro.escondido);
         item.addAll(outro.item);
         chao = outro.chao.copia();      // o chão muda: a poção sai do lugar
         esquadroes = outro.esquadroes.copia();
@@ -82,6 +84,7 @@ class Jogo {
         y.add(py);
         veneno.add(0);
         tonto.add(0);
+        escondido.add(false);
         item.add(r.item());
         vida.add(r.vidaCheia());
         vidaCheia.add(r.vidaCheia());
@@ -121,6 +124,10 @@ class Jogo {
                     cofre.deixarCom(Integer.parseInt(campos[1]));
                     continue;
                 }
+                if (campos[0].equals("tocaia")) {
+                    for (String quemSe : campos[1].split(",\\s*")) escondido.set(quem(quemSe), true);
+                    continue;
+                }
                 if (campos[0].equals("grupo")) {
                     formarGrupo(campos[1], campos.length > 2 ? campos[2] : "");
                     continue;
@@ -138,6 +145,13 @@ class Jogo {
     // ------------------------------------------------------------ perguntas
 
     Tipo tipoDe(int i) { return regra.get(i); }
+
+    /** O lugar na lista de quem tem esse nome. */
+    int quem(String n) {
+        int i = nome.indexOf(n);
+        if (i == -1) throw new IllegalArgumentException("ninguém se chama " + n);
+        return i;
+    }
 
     boolean heroi(int i) { return tipoDe(i).heroi(); }
 
@@ -192,12 +206,18 @@ class Jogo {
         return true;
     }
 
-    /** O adversário mais perto, ou -1 se não há nenhum de pé. */
+    /** O adversário mais perto, ou -1 se não há nenhum de pé. Quem está de tocaia só é visto de perto. */
     int alvoMaisPerto(int i) {
+        int alvo = alvoMaisPerto(i, true);
+        return alvo != -1 ? alvo : alvoMaisPerto(i, false);   // só sobrou quem se esconde: vai assim mesmo
+    }
+
+    private int alvoMaisPerto(int i, boolean soOsVistos) {
         int alvo = -1, menor = 999;
         for (int j = 0; j < tipo.size(); j++) {
             if (vida.get(j) <= 0 || x.get(j) < 0 || heroi(j) == heroi(i)) continue;
             int d = distancia(i, j);
+            if (soOsVistos && escondido.get(j) && d > 1) continue;
             if (d < menor) { menor = d; alvo = j; }
         }
         return alvo;
@@ -228,7 +248,17 @@ class Jogo {
         for (int i = 0; i < tipo.size(); i++) {
             if (vida.get(i) <= 0 || x.get(i) < 0) continue;
             sofrerVeneno(i);
-            if (!perdeAVez(i) && !bebePocao(i) && !socorre(i)) {
+            if (escondido.get(i)) {
+                // de tocaia: espera parado; quando um guardião chega do lado, dois golpes -- B.
+                int alvo = alvoMaisPerto(i);
+                if (alvo == -1) return;
+                if (distancia(i, alvo) <= 1) {
+                    escondido.set(i, false);
+                    diario.dizer(nome.get(i) + " sai da tocaia");
+                    atacar(i, alvo);
+                    if (vida.get(alvo) > 0) atacar(i, alvo);
+                }
+            } else if (!perdeAVez(i) && !bebePocao(i) && !socorre(i)) {
                 int alvo = alvoMaisPerto(i);
                 if (alvo == -1) return;   // a batalha acabou no meio da rodada
                 if (!jogaOleo(i, alvo)) {

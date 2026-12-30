@@ -1,12 +1,12 @@
 # Crônicas do Córrego Rico, página 12: a tocaia, na boca da mina, antes de clarear. Escrito pela Carla.
-# no mapa, : é sombra de esteio, onde cabe gente agachada
+# no mapa, : é um vão entre os esteios, onde cabe uma pessoa agachada
 cofre;12
-guerreiro;Ana;3;3;anel
-vaqueira;Vaqueira;4;1
-tropeiro;Tropeiro;4;5
+vaqueira;Vaqueira;3;2
+tropeiro;Tropeiro;3;4
+guerreiro;Ana;2;3;anel
 raizeira;Raizeira;1;3
-pedra;P1;11;2
-pedra;P2;11;4
-morcego;M1;12;3
-goblin;G1;10;1
+pedra;P1;12;3
+pedra;P2;13;3
+pedra;P3;11;3
+tocaia;Vaqueira, Tropeiro, Ana, Raizeira
 > Quem sai de madrugada volta antes do sol.
