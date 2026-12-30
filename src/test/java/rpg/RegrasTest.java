@@ -102,15 +102,18 @@ class RegrasTest {
     }
 
     // ---- casos estranhos: o que o jogo faz hoje, mesmo que pareça errado
+    /** Até a aula 13, quem caía pelo veneno ainda atacava. Desde a 14, quem cai fica Caido, e não joga mais. */
     @Test
-    void quemCaiPeloVenenoAindaAtaca() {
+    void quemCaiPeloVenenoNaoAtacaMais() {
         Jogo jogo = mesa();
         jogo.adicionar("goblin", "G1", 1, 1);
         jogo.adicionar("guerreiro", "Ana", 2, 1);
         jogo.vida.set(0, 1);
         jogo.veneno.set(0, 1);
         String log = turno(jogo);
-        assertTrue(log.contains("G1 caiu!\nG1 (goblin) acerta Ana"), log);
+        assertTrue(log.contains("G1 caiu!"), log);
+        assertFalse(log.contains("G1 (goblin) acerta Ana"), log);
+        assertEquals(new Caido(), jogo.estado.get(0));
     }
 
     @Test

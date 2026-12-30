@@ -269,7 +269,9 @@ class Jogo {
     void ferir(int i, int dano, String oQueHouve) {
         vida.set(i, vida.get(i) - dano);
         diario.dizer(oQueHouve + ": " + dano + " de dano, vida " + Math.max(0, vida.get(i)));
-        if (vida.get(i) <= 0) diario.dizer(nome.get(i) + " caiu!");
+        if (vida.get(i) > 0) return;
+        diario.dizer(nome.get(i) + " caiu!");
+        estado.set(i, new Caido());   // de qualquer estado: o veneno, o golpe e a pedra também derrubam
     }
 
     void sofrerVeneno(int i) {

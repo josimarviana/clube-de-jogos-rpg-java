@@ -123,9 +123,7 @@ a correnteza ajuda Faiscadora
 Faiscadora acerta G2 com bateia: 4 de dano, vida 1
 G2 sofre com o veneno: 1 de dano, vida 0
 G2 caiu!
-G2 (granito) acerta Ana com punho: 7 de dano, vida 2
-Ana perde o equilíbrio
-##########  Ana [..........] vermelha
+##########  Ana [###.......] vermelha
 #..##..p.#  Vaqueira [###.......] vermelha
 #.....T..#  Tropeiro [##########] verde
 #...~F...#  Faiscadora [##########] verde
@@ -133,4 +131,4 @@ Ana perde o equilíbrio
 ##########
 Brejo: 0 de pé, vida 0
 vivos: 4, ouro: 18
-== fim: Ana=2 Vaqueira=9 Tropeiro=28 Faiscadora=20 L1=0 L2=0 L3=0 G1=0 G2=0 M1=0
+== fim: Ana=9 Vaqueira=9 Tropeiro=28 Faiscadora=20 L1=0 L2=0 L3=0 G1=0 G2=0 M1=0
