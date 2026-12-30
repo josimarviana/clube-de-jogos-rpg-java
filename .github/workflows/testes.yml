@@ -16,4 +16,5 @@ jobs:
         run: |
           java -cp target/classes rpg.Main > /dev/null && tail -2 batalha.txt
           java -cp target/classes rpg.Main sala-1 > /dev/null && tail -2 batalha.txt
+          java -cp target/classes rpg.Main sala-11 9 | grep -q 'Vaqueira está sem equilíbrio e perde a vez'
           { echo; echo Ana; yes '' | head -40; } | java -cp target/classes tela.Painel sala-10 12 | tail -1 | grep 'A sala é de vocês.'
