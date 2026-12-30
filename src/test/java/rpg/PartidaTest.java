@@ -112,6 +112,27 @@ class PartidaTest {
         }
     }
 
+    // ---- desfazer
+    @Test
+    void desfazerVoltaUmaRodada() throws Exception {
+        Partida partida = abrir();
+        for (int r = 0; r < 3; r++) partida.rodada();
+        Quadro terceira = partida.quadro();
+        List<String> diario = partida.diario();
+        partida.rodada();
+        assertTrue(partida.desfazer());
+        assertEquals(terceira, partida.quadro());
+        assertEquals(diario, partida.diario());
+    }
+
+    @Test
+    void naPortaNaoHaOQueDesfazer() throws Exception {
+        Partida partida = abrir();
+        Quadro porta = partida.quadro();
+        assertFalse(partida.desfazer());
+        assertEquals(porta, partida.quadro());
+    }
+
     // ---- casos de limite
     @Test
     void depoisDoFimNaoAconteceNada() throws Exception {

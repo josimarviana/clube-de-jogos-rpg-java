@@ -2,7 +2,9 @@ package rpg;
 
 import java.io.IOException;
 import java.nio.file.Path;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Deque;
 import java.util.List;
 import java.util.Random;
 
@@ -10,6 +12,7 @@ import java.util.Random;
 public final class Partida {
     private Jogo jogo;
     private Marca giz;
+    private final Deque<Marca> rodadas = new ArrayDeque<>();   // um giz antes de cada rodada, para desfazer -- B.
 
     private Partida(Jogo jogo) {
         this.jogo = jogo;
@@ -29,7 +32,10 @@ public final class Partida {
     /** Joga uma rodada e devolve o que aconteceu nela. Depois do fim, não acontece nada. */
     public List<String> rodada() {
         int antes = jogo.diario.linhas.size();
-        if (!jogo.acabou()) jogo.turno();
+        if (!jogo.acabou()) {
+            rodadas.push(new Marca(jogo));
+            jogo.turno();
+        }
         return List.copyOf(jogo.diario.linhas.subList(antes, jogo.diario.linhas.size()));
     }
 
@@ -52,6 +58,13 @@ public final class Partida {
         int i = jogo.nome.indexOf(nome);
         if (i == -1) throw new IllegalArgumentException("ninguém se chama " + nome);
         return jogo.prever(i);
+    }
+
+    /** Volta uma rodada. Devolve false se não há o que desfazer. */
+    public boolean desfazer() {
+        if (rodadas.isEmpty()) return false;
+        jogo = rodadas.pop().voltar();
+        return true;
     }
 
     public void riscarGiz() { giz = new Marca(jogo); }
