@@ -23,6 +23,7 @@ Aqui você recebe um jogo **pronto e mal arrumado**: o protótipo do Bruno, um R
 | `campanha/sala-8/` | a oitava sala, a das raízes, com o esquadrão e a jarra de óleo (aula 11) |
 | `campanha/sala-9/` | o campo de cima, com o mapa antigo, no formato do tabuleiro das damas (aula 12) |
 | `campanha/sala-10/` | a vereda, de noite (aula 13) |
+| `campanha/sala-11/` | a boca da mina, antes de clarear, onde o grupo arma a tocaia (aula 14) |
 | `src/test/java/` | os testes de cada aula |
 | `src/test/resources/aprovados/` | os textos aprovados (aula 2) |
 
@@ -43,6 +44,7 @@ java -cp target/classes rpg.Main sala-7    # a sétima
 java -cp target/classes rpg.Main sala-8    # a oitava
 java -cp target/classes rpg.Main sala-9    # a nona, no mapa antigo
 java -cp target/classes rpg.Main sala-10   # a décima, a vereda de noite
+java -cp target/classes rpg.Main sala-11   # a décima primeira, a tocaia
 java -cp target/classes rpg.Main sala-3 7  # a terceira, com a semente 7: sempre a mesma batalha
 java -cp target/classes rpg.Main sala-6 14 10  # a sexta, semente 14, com até dez tentativas
 ```
