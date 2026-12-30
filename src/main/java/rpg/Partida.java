@@ -1,6 +1,7 @@
 package rpg;
 
 import java.io.IOException;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -13,7 +14,7 @@ public final class Partida {
     private Jogo jogo;
     private Marca giz;
     private int feitasNoGiz;   // quantas jogadas já estavam feitas quando o giz foi riscado
-    private final Dado sorte;
+    private final Dado sorte;   // null na partida que só revê
     private final Deque<Jogada> feitas = new ArrayDeque<>();      // a última feita fica no topo
     private final Deque<Jogada> desfeitas = new ArrayDeque<>();   // a última desfeita fica no topo
 
@@ -25,13 +26,52 @@ public final class Partida {
 
     /** Abre uma sala da campanha. A mesma semente dá sempre a mesma batalha. */
     public static Partida abrir(String sala, long semente) throws IOException {
+        Dado sorte = new Sorteio(new Random(semente));
+        return new Partida(mesa(sala, sorte), sorte);
+    }
+
+    /**
+     * Revê uma batalha gravada, uma vez de cada vez. Não precisa da semente: os números estão na gravação.
+     * A gravação inteira é conferida antes, e a que não bate com a sala para aqui, com a linha.
+     */
+    public static Partida rever(String sala, Path gravacao) throws IOException {
+        Dado semSorte = (menor, maior) -> {
+            throw new IllegalStateException("a gravação acabou: daqui em diante, só desfazer e rever");
+        };
+        Partida partida = new Partida(mesa(sala, semSorte), null);   // sem sorte: só revê
+        List<String> linhas = Files.readAllLines(gravacao);
+        List<Jogada> jogadas = new ArrayList<>();
+        Jogo prova = partida.jogo.copia();
+        for (int n = 0; n < linhas.size(); n++) {
+            String linha = linhas.get(n);
+            if (linha.isBlank() || linha.startsWith("#")) continue;
+            try {
+                if (prova.acabou()) throw new IllegalStateException("a batalha já tinha acabado");
+                Jogada jogada = Jogada.daLinha(linha);
+                jogada.fazer(prova);
+                jogadas.add(jogada);
+            } catch (IllegalArgumentException | IllegalStateException e) {
+                throw new IllegalArgumentException(gravacao.getFileName() + ", linha " + (n + 1) + ": " + e.getMessage(), e);
+            }
+        }
+        for (int n = jogadas.size() - 1; n >= 0; n--) partida.desfeitas.push(jogadas.get(n));
+        return partida;
+    }
+
+    private static Jogo mesa(String sala, Dado dado) throws IOException {
         Path pasta = Path.of("campanha").resolve(sala);
         Diario calado = new Diario(linha -> { });   // quem mostra é a tela
-        Dado sorte = new Sorteio(new Random(semente));
-        Jogo jogo = new Jogo(sorte, new Cofre(Cofre.CHEIO), calado);
+        Jogo jogo = new Jogo(dado, new Cofre(Cofre.CHEIO), calado);
         jogo.chao = Mapas.daSala(pasta);
         jogo.carregarCampanha(pasta.resolve("campanha.txt"));
-        return new Partida(jogo, sorte);
+        return jogo;
+    }
+
+    /** Grava as jogadas feitas, da porta até aqui, uma por linha. As desfeitas não entram. */
+    public void gravar(Path arquivo) throws IOException {
+        List<String> linhas = new ArrayList<>();
+        feitas.descendingIterator().forEachRemaining(jogada -> linhas.add(jogada.linha()));
+        Files.write(arquivo, linhas);
     }
 
     /** Joga até o fim da rodada e devolve o que aconteceu. Depois do fim da batalha, não acontece nada. */
@@ -62,6 +102,7 @@ public final class Partida {
     /** Depois de desfazer, seguir é rever: a vez desfeita volta igual. Sem nenhuma, joga uma nova. */
     private boolean umaVez() {
         if (jogo.acabou()) return false;
+        if (desfeitas.isEmpty() && sorte == null) return false;   // a gravação acabou aqui
         if (!desfeitas.isEmpty()) {
             Jogada jogada = desfeitas.pop();
             jogada.fazer(jogo);

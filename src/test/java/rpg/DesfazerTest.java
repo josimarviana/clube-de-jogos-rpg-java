@@ -12,8 +12,13 @@ import org.junit.jupiter.api.Test;
 class DesfazerTest {
     static Partida abrir() throws Exception { return Partida.abrir("sala-11", 9); }
 
+    /** Joga rodadas até chegar lá, até a batalha acabar ou até a gravação parar de andar. */
     static void ateARodada(Partida partida, int rodada) {
-        while (!partida.acabou() && partida.quadro().rodada() < rodada) partida.rodada();
+        while (!partida.acabou() && partida.quadro().rodada() < rodada) {
+            Quadro antes = partida.quadro();
+            partida.rodada();
+            if (antes.equals(partida.quadro())) return;   // não andou: a gravação acabou
+        }
     }
 
     static void ateOFim(Partida partida) { ateARodada(partida, 30); }

@@ -53,6 +53,15 @@ class PainelTest {
         assertEquals(1, saida.split("-- rodada 2,", -1).length - 1);
     }
 
+    @Test
+    void desfazerUmaVezEVerDeNovo() throws Exception {
+        String saida = jogar(CINCO_RODADAS + "vez\ndesfazer\nvez\nsair\n");
+        int primeira = saida.indexOf("-- rodada 6,"), segunda = saida.lastIndexOf("-- rodada 6,");
+        assertTrue(primeira < segunda, saida);
+        String desenho = saida.substring(primeira, saida.indexOf("-- rodada 5,", primeira));   // até o desfazer
+        assertEquals(desenho, saida.substring(segunda));
+    }
+
     // ---- casos de limite
     @Test
     void oTecladoPodeAcabarAntesDaBatalha() throws Exception {

@@ -1,6 +1,8 @@
 package tela;
 
+import java.io.IOException;
 import java.io.PrintStream;
+import java.nio.file.Path;
 import java.util.List;
 import java.util.Random;
 import java.util.Scanner;
@@ -10,7 +12,7 @@ import rpg.Quadro;
 
 /** Joga uma rodada por vez, no terminal. Do motor, só conhece a porta e o que sai por ela. */
 public class Painel {
-    static final String AJUDA = "Enter: mais uma rodada · vez: só a próxima vez · desfazer · um nome: a ficha · giz · voltar · sair";
+    static final String AJUDA = "Enter: mais uma rodada · vez: só a próxima · desfazer · gravar · um nome: a ficha · giz · voltar · sair";
     private final Partida partida;
     private final PrintStream saida;
 
@@ -20,6 +22,11 @@ public class Painel {
     }
 
     public static void main(String[] args) throws Exception {
+        // para rever uma gravação: java tela.Painel rever sala-11 batalha.jogadas
+        if (args.length == 3 && args[0].equals("rever")) {
+            new Painel(Partida.rever(args[1], Path.of(args[2])), System.out).jogar(new Scanner(System.in));
+            return;
+        }
         String sala = args.length == 0 ? "" : args[0];
         long semente = args.length < 2 ? new Random().nextLong() : Long.parseLong(args[1]);
         new Painel(Partida.abrir(sala, semente), System.out).jogar(new Scanner(System.in));
@@ -42,9 +49,19 @@ public class Painel {
             case "" -> { partida.rodada().forEach(saida::println); desenhar(); }
             case "vez" -> { partida.vez().forEach(saida::println); desenhar(); }
             case "desfazer" -> { if (partida.desfazer()) desenhar(); else saida.println("não há o que desfazer"); }
+            case "gravar" -> gravar(Path.of("batalha.jogadas"));
             case "giz" -> { partida.riscarGiz(); saida.println("a porta está riscada"); }
             case "voltar" -> { partida.voltarAoGiz(); desenhar(); }
             default -> saida.println(ficha(pedido));
+        }
+    }
+
+    private void gravar(Path arquivo) {
+        try {
+            partida.gravar(arquivo);
+            saida.println("as jogadas ficaram gravadas em " + arquivo);
+        } catch (IOException e) {
+            saida.println("não deu para gravar: " + e.getMessage());
         }
     }
 

@@ -55,6 +55,27 @@ final class Jogada {
         return antes.copia();
     }
 
+    /** Uma linha para o arquivo: quem jogou e os números, como "Vaqueira;3,1". Quem não jogou o dado fica com "Vaqueira;". */
+    String linha() {
+        StringBuilder s = new StringBuilder(quem).append(';');
+        for (int n = 0; n < numeros.size(); n++) s.append(n == 0 ? "" : ",").append(numeros.get(n));
+        return s.toString();
+    }
+
+    /** O contrário de linha(). */
+    static Jogada daLinha(String linha) {
+        int ponto = linha.indexOf(';');
+        if (ponto <= 0) throw new IllegalArgumentException("a jogada precisa de quem e dos números: " + linha);
+        List<Integer> numeros = new ArrayList<>();
+        String resto = linha.substring(ponto + 1).strip();
+        try {
+            if (!resto.isEmpty()) for (String n : resto.split(",")) numeros.add(Integer.parseInt(n.strip()));
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("número que não é número: " + resto);
+        }
+        return new Jogada(linha.substring(0, ponto).strip(), numeros);
+    }
+
     String quem() { return quem; }
 
     List<Integer> numeros() { return numeros; }
