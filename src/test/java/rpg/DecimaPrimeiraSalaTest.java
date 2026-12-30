@@ -73,6 +73,18 @@ class DecimaPrimeiraSalaTest {
     }
 
     @Test
+    void quemSaltaNaoBateEmQuemJaCaiu() {
+        Jogo jogo = RegrasTest.mesa();
+        jogo.adicionar("guerreiro", "Ana", 1, 1);
+        jogo.adicionar("goblin", "G1", 2, 1);
+        jogo.adicionar("goblin", "G2", 9, 1);   // ainda há adversário: a batalha não acaba
+        jogo.vida.set(1, 1);
+        jogo.estado.set(0, new DeTocaia());
+        String log = JogoTest.capturar(() -> new VezNaMesa(jogo, 0).saltar());
+        assertEquals(1, log.split("Ana \\(guerreiro\\) acerta G1", -1).length - 1, log);
+    }
+
+    @Test
     void quemCaiNaoJogaMais() {
         Jogo jogo = RegrasTest.mesa();
         jogo.adicionar("guerreiro", "Ana", 1, 1);
