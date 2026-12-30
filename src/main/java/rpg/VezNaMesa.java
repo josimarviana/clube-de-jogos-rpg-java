@@ -1,0 +1,46 @@
+package rpg;
+
+/** A vez de verdade: mexe nas listas da mesa e conta no diário. */
+class VezNaMesa implements Vez {
+    private final Jogo mesa;
+    private final int quem;
+    private boolean parou;   // não sobrou adversário: a batalha acabou no meio da rodada
+
+    VezNaMesa(Jogo mesa, int quem) {
+        this.mesa = mesa;
+        this.quem = quem;
+    }
+
+    boolean parou() { return parou; }
+
+    @Override public void agir() {
+        if (mesa.bebePocao(quem) || mesa.socorre(quem)) return;
+        int alvo = alvo();
+        if (alvo != -1 && !mesa.jogaOleo(quem, alvo)) {
+            mesa.andar(quem, alvo);
+            mesa.atacar(quem, alvo);
+        }
+    }
+
+    @Override public boolean alguemDoLado() {
+        int alvo = alvo();
+        return alvo != -1 && mesa.distancia(quem, alvo) <= 1;
+    }
+
+    @Override public void saltar() {
+        int alvo = alvo();
+        mesa.diario.dizer(mesa.nome.get(quem) + " sai da tocaia");
+        mesa.atacar(quem, alvo);
+        if (mesa.vida.get(alvo) > 0) mesa.atacar(quem, alvo);
+    }
+
+    @Override public void perder() {
+        mesa.diario.dizer(mesa.nome.get(quem) + " está sem equilíbrio e perde a vez");
+    }
+
+    private int alvo() {
+        int alvo = mesa.alvoMaisPerto(quem);
+        if (alvo == -1) parou = true;
+        return alvo;
+    }
+}

@@ -19,7 +19,7 @@ class CopiaTest {
         jogo.formarGrupo("Guarda", "G1");
         jogo.vida.set(0, 17);
         jogo.veneno.set(0, 2);
-        jogo.tonto.set(1, 1);
+        jogo.atordoar(1);
         jogo.regra.set(0, new ComFogo(jogo.tipoDe(0)));
         jogo.item.set(1, "poção");
         jogo.diario.anotar("a porta range");
@@ -30,7 +30,7 @@ class CopiaTest {
 
     static List<Object> retrato(Jogo j) {
         return List.of(j.tipo.toString(), j.regra.toString(), j.nome.toString(), j.vida.toString(), j.vidaCheia.toString(),
-                j.x.toString(), j.y.toString(), j.veneno.toString(), j.tonto.toString(), j.item.toString(),
+                j.x.toString(), j.y.toString(), j.veneno.toString(), j.estado.toString(), j.item.toString(),
                 j.chao.linhas().toString(), j.esquadroes.todos().toString(), j.diario.linhas.toString(), j.fala, j.rodada, j.tela.desenho());
     }
 

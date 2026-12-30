@@ -76,7 +76,7 @@ class RegrasTest {
         Jogo jogo = mesa("#######", "#...^.#", "#######");
         jogo.adicionar("guerreiro", "Ana", 1, 1);
         jogo.adicionar("morcego", "M1", 5, 1);
-        jogo.tonto.set(0, 1);   // a Ana perde a vez, e o morcego vem
+        jogo.atordoar(0);   // a Ana perde a vez, e o morcego vem
         turno(jogo);
         assertEquals(6, jogo.vida.get(1));
         assertEquals("#...^.#", jogo.chao.linhas().get(1));

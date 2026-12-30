@@ -51,7 +51,7 @@ class OficiosTest {
         Jogo jogo = mesa("#.......#");
         jogo.adicionar(Oficios.vaqueira().passo(0).pronto(), "Vaqueira", 1, 1);
         jogo.adicionar(tipo, "G1", 4, 1);
-        jogo.tonto.set(1, 1);                                   // o guardião perde a vez
+        jogo.atordoar(1);                                   // o guardião perde a vez
         return jogo;
     }
 

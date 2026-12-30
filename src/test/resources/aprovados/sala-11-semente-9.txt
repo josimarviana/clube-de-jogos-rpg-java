@@ -1,0 +1,197 @@
+RPG do clube, batalha de <quando>
+Ana leva anel
+Quem sai de madrugada volta antes do sol.
+###############  Vaqueira [##########] verde
+#..############  Tropeiro [##########] verde
+#..V###########  Ana [##########] verde
+#RA.....!..PPP#  Raizeira [##########] verde
+#..T###########  P1 [##########] verde
+#..############  P2 [##########] verde
+###############  P3 [##########] verde
+-- rodada 1
+###############  Vaqueira [##########] verde
+#..############  Tropeiro [##########] verde
+#..V###########  Ana [##########] verde
+#RA.....!.PPP.#  Raizeira [##########] verde
+#..T###########  P1 [##########] verde
+#..############  P2 [##########] verde
+###############  P3 [##########] verde
+vivos: 7, ouro: 11
+-- rodada 2
+###############  Vaqueira [##########] verde
+#..############  Tropeiro [##########] verde
+#..V###########  Ana [##########] verde
+#RA.....!PPP..#  Raizeira [##########] verde
+#..T###########  P1 [##########] verde
+#..############  P2 [##########] verde
+###############  P3 [##########] verde
+vivos: 7, ouro: 10
+-- rodada 3
+P3 leva uma pedra do teto: 2 de dano, vida 18
+###############  Vaqueira [##########] verde
+#..############  Tropeiro [##########] verde
+#..V###########  Ana [##########] verde
+#RA.....PPP...#  Raizeira [##########] verde
+#..T###########  P1 [##########] verde
+#..############  P2 [##########] verde
+###############  P3 [#########.] verde
+vivos: 7, ouro: 9
+-- rodada 4
+P1 leva uma pedra do teto: 2 de dano, vida 18
+###############  Vaqueira [##########] verde
+#..############  Tropeiro [##########] verde
+#..V###########  Ana [##########] verde
+#RA....PPP....#  Raizeira [##########] verde
+#..T###########  P1 [#########.] verde
+#..############  P2 [##########] verde
+###############  P3 [#########.] verde
+vivos: 7, ouro: 8
+-- rodada 5
+P2 leva uma pedra do teto: 2 de dano, vida 18
+###############  Vaqueira [##########] verde
+#..############  Tropeiro [##########] verde
+#..V###########  Ana [##########] verde
+#RA...PPP.....#  Raizeira [##########] verde
+#..T###########  P1 [#########.] verde
+#..############  P2 [#########.] verde
+###############  P3 [#########.] verde
+vivos: 7, ouro: 7
+-- rodada 6
+###############  Vaqueira [##########] verde
+#..############  Tropeiro [##########] verde
+#..V###########  Ana [##########] verde
+#RA..PPP!.....#  Raizeira [##########] verde
+#..T###########  P1 [#########.] verde
+#..############  P2 [#########.] verde
+###############  P3 [#########.] verde
+vivos: 7, ouro: 6
+-- rodada 7
+###############  Vaqueira [##########] verde
+#..############  Tropeiro [##########] verde
+#..V###########  Ana [##########] verde
+#RA.PPP.!.....#  Raizeira [##########] verde
+#..T###########  P1 [#########.] verde
+#..############  P2 [#########.] verde
+###############  P3 [#########.] verde
+vivos: 7, ouro: 5
+-- rodada 8
+P3 (pedra) acerta Vaqueira com punho: 7 de dano, vida 19
+Vaqueira perde o equilíbrio
+###############  Vaqueira [#######...] verde
+#..############  Tropeiro [##########] verde
+#..V###########  Ana [##########] verde
+#RAPPP..!.....#  Raizeira [##########] verde
+#..T###########  P1 [#########.] verde
+#..############  P2 [#########.] verde
+###############  P3 [#########.] verde
+vivos: 7, ouro: 4
+-- rodada 9
+Vaqueira está sem equilíbrio e perde a vez
+Tropeiro sai da tocaia
+Tropeiro acerta P3 com facão: 2 de dano, vida 16
+Tropeiro acerta P3 com facão: 3 de dano, vida 13
+Ana sai da tocaia
+Ana (guerreiro) acerta P3 com espada: 2 de dano, vida 11
+P3 está com veneno
+Ana (guerreiro) acerta P3 com espada: 4 de dano, vida 7
+P1 (pedra) acerta Tropeiro com punho: 5 de dano, vida 23
+P3 sofre com o veneno: 1 de dano, vida 6
+P3 (pedra) acerta Vaqueira com punho: 8 de dano, vida 11
+Vaqueira perde o equilíbrio
+###############  Vaqueira [####......] vermelha
+#..############  Tropeiro [########..] verde
+#..V###########  Ana [##########] verde
+#RAPP...!.....#  Raizeira [##########] verde
+#..T###########  P1 [#########.] verde
+#..############  P2 [#########.] verde
+###############  P3 [###.......] vermelha
+vivos: 7, ouro: 3
+-- rodada 10
+Vaqueira está sem equilíbrio e perde a vez
+Tropeiro acerta P1 com facão: 2 de dano, vida 16
+Ana (guerreiro) acerta P1 com espada: 2 de dano, vida 14
+P1 está com veneno
+P1 sofre com o veneno: 1 de dano, vida 13
+P1 (pedra) acerta Vaqueira com punho: 6 de dano, vida 5
+Vaqueira perde o equilíbrio
+P2 (pedra) acerta Tropeiro com punho: 4 de dano, vida 19
+P3 sofre com o veneno: 1 de dano, vida 5
+P3 (pedra) acerta Vaqueira com punho: 6 de dano, vida 0
+Vaqueira caiu!
+###############  Tropeiro [######....] verde
+#..############  Ana [##########] verde
+#..:###########  Raizeira [##########] verde
+#RAP....!.....#  P1 [######....] amarela
+#..T###########  P2 [#########.] verde
+#..############  P3 [##........] vermelha
+###############
+vivos: 6, ouro: 2
+-- rodada 11
+Tropeiro acerta P1 com facão: 2 de dano, vida 11
+Ana (guerreiro) acerta P1 com espada: 4 de dano, vida 7
+P1 sofre com o veneno: 1 de dano, vida 6
+P1 (pedra) acerta Tropeiro com punho: 5 de dano, vida 14
+P2 (pedra) acerta Tropeiro com punho: 6 de dano, vida 8
+Tropeiro perde o equilíbrio
+P3 sofre com o veneno: 1 de dano, vida 4
+P3 (pedra) acerta Tropeiro com punho: 6 de dano, vida 2
+Tropeiro perde o equilíbrio
+###############  Tropeiro [..........] vermelha
+#..############  Ana [##########] verde
+#..:###########  Raizeira [##########] verde
+#RAP....!.....#  P1 [###.......] vermelha
+#..T###########  P2 [#########.] verde
+#..############  P3 [##........] vermelha
+###############
+vivos: 6, ouro: 1
+-- rodada 12
+o cofre está vazio: todas as lamparinas se apagam
+o ouro de Ana perde a força
+Tropeiro está sem equilíbrio e perde a vez
+Ana (guerreiro) acerta P1 com espada: 3 de dano, vida 3
+P1 sofre com o veneno: 1 de dano, vida 2
+P1 (pedra) acerta Tropeiro com punho: 9 de dano, vida 0
+Tropeiro caiu!
+P2 (pedra) acerta Ana com punho: 7 de dano, vida 23
+Ana perde o equilíbrio
+P3 (pedra) acerta Ana com punho: 6 de dano, vida 17
+Ana perde o equilíbrio
+###############  Ana [#####.....] amarela
+#..############  Raizeira [##########] verde
+#..:###########  P1 [#.........] vermelha
+#RAP....!.....#  P2 [#########.] verde
+#..:###########  P3 [##........] vermelha
+#..############
+###############
+vivos: 5, ouro: 0
+-- rodada 13
+Ana está sem equilíbrio e perde a vez
+P1 (pedra) acerta Ana com punho: 6 de dano, vida 11
+Ana perde o equilíbrio
+P2 (pedra) acerta Ana com punho: 4 de dano, vida 7
+P3 (pedra) acerta Ana com punho: 7 de dano, vida 0
+Ana caiu!
+###############  Raizeira [##########] verde
+#..############  P1 [#.........] vermelha
+#..:###########  P2 [#########.] verde
+#R.P....!.....#  P3 [##........] vermelha
+#..:###########
+#..############
+###############
+vivos: 4, ouro: 0
+-- rodada 14
+P1 (pedra) acerta Raizeira com punho: 6 de dano, vida 14
+Raizeira perde o equilíbrio
+P2 (pedra) acerta Raizeira com punho: 7 de dano, vida 7
+Raizeira perde o equilíbrio
+P3 (pedra) acerta Raizeira com punho: 7 de dano, vida 0
+Raizeira caiu!
+###############  P1 [#.........] vermelha
+#..############  P2 [#########.] verde
+#..:###########  P3 [##........] vermelha
+#.P.....!.....#
+#..:###########
+#..############
+###############
+vivos: 3, ouro: 0
+== fim: Vaqueira=0 Tropeiro=0 Ana=0 Raizeira=0 P1=2 P2=18 P3=4

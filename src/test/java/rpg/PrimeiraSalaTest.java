@@ -51,7 +51,7 @@ class PrimeiraSalaTest {
     @Test
     void quemPerdeAVezTambemLeva() {
         Jogo jogo = corredor("#!........#");
-        jogo.tonto.set(0, 1);
+        jogo.atordoar(0);
         RegrasTest.turno(jogo);
         assertEquals(28, jogo.vida.get(0));
     }

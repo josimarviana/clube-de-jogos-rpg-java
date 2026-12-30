@@ -28,7 +28,7 @@ class GolpeEmCheioTest {
     void noveEmpurraUmaCasa() {
         DadoCombinado dado = new DadoCombinado(9, 2);   // a espada da Ana, a adaga do goblin
         Jogo jogo = corredor(dado, "#......#", "goblin");
-        jogo.tonto.set(1, 1);                            // o goblin perde a vez: dá para ver onde parou
+        jogo.atordoar(1);                            // o goblin perde a vez: dá para ver onde parou
         String log = RegrasTest.turno(jogo);
         assertTrue(log.contains("9 de dano, vida 3\no golpe empurra G1"), log);
         assertEquals(4, jogo.x.get(1));
@@ -45,7 +45,7 @@ class GolpeEmCheioTest {
     @Test
     void empurradoNaArmadilhaLevaTres() {
         Jogo jogo = corredor(SEMPRE_O_MAIOR, "#...^..#", "barro");
-        jogo.tonto.set(1, 1);
+        jogo.atordoar(1);
         String log = RegrasTest.turno(jogo);
         assertTrue(log.contains("G1 pisa na armadilha: 3 de dano, vida 2"), log);
     }
@@ -57,7 +57,7 @@ class GolpeEmCheioTest {
             Jogo jogo = new Jogo(SEMPRE_O_MAIOR);        // sem mapa: campo aberto
             jogo.adicionar("guerreiro", "Ana", 5, 5);
             jogo.adicionar("goblin", "G1", 5 + lado[0], 5 + lado[1]);
-            jogo.tonto.set(1, 1);
+            jogo.atordoar(1);
             RegrasTest.turno(jogo);
             assertEquals(5 + 2 * lado[0], jogo.x.get(1));
             assertEquals(5 + 2 * lado[1], jogo.y.get(1));
@@ -76,7 +76,7 @@ class GolpeEmCheioTest {
     void casaOcupadaNaoRecebeNinguem() {
         Jogo jogo = corredor(SEMPRE_O_MAIOR, "#......#", "goblin");
         jogo.adicionar("goblin", "G2", 4, 1);
-        jogo.tonto.set(1, 1);
+        jogo.atordoar(1);
         RegrasTest.turno(jogo);
         assertEquals(3, jogo.x.get(1));
     }

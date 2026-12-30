@@ -45,7 +45,7 @@ class FerroTest {
         Jogo jogo = RegrasTest.mesa("########", "#......#", "########");
         jogo.adicionar("ferro", "F1", 6, 1);
         jogo.adicionar("guerreiro", "Ana", 1, 1);
-        jogo.tonto.set(1, 1);
+        jogo.atordoar(1);
         RegrasTest.turno(jogo);
         assertEquals(6, jogo.x.get(0));
     }

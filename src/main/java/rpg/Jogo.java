@@ -18,8 +18,7 @@ class Jogo {
     List<Integer> x = new ArrayList<>();
     List<Integer> y = new ArrayList<>();
     List<Integer> veneno = new ArrayList<>();
-    List<Integer> tonto = new ArrayList<>();
-    List<Boolean> escondido = new ArrayList<>();   // de tocaia
+    List<Estado> estado = new ArrayList<>();   // pronto, de tocaia, atordoado ou caído
     List<String> item = new ArrayList<>();
 
     Chao chao = new ChaoDeTexto(List.of());   // até alguém trazer o mapa
@@ -58,8 +57,7 @@ class Jogo {
         x.addAll(outro.x);
         y.addAll(outro.y);
         veneno.addAll(outro.veneno);
-        tonto.addAll(outro.tonto);
-        escondido.addAll(outro.escondido);
+        estado.addAll(outro.estado);    // os estados não mudam por dentro: dá para dividir
         item.addAll(outro.item);
         chao = outro.chao.copia();      // o chão muda: a poção sai do lugar
         esquadroes = outro.esquadroes.copia();
@@ -83,8 +81,7 @@ class Jogo {
         x.add(px);
         y.add(py);
         veneno.add(0);
-        tonto.add(0);
-        escondido.add(false);
+        estado.add(new Pronto());
         item.add(r.item());
         vida.add(r.vidaCheia());
         vidaCheia.add(r.vidaCheia());
@@ -125,7 +122,7 @@ class Jogo {
                     continue;
                 }
                 if (campos[0].equals("tocaia")) {
-                    for (String quemSe : campos[1].split(",\\s*")) escondido.set(quem(quemSe), true);
+                    for (String quemSe : campos[1].split(",\\s*")) estado.set(quem(quemSe), new DeTocaia());
                     continue;
                 }
                 if (campos[0].equals("grupo")) {
@@ -217,7 +214,7 @@ class Jogo {
         for (int j = 0; j < tipo.size(); j++) {
             if (vida.get(j) <= 0 || x.get(j) < 0 || heroi(j) == heroi(i)) continue;
             int d = distancia(i, j);
-            if (soOsVistos && escondido.get(j) && d > 1) continue;
+            if (soOsVistos && !estado.get(j).vistoDe(d)) continue;
             if (d < menor) { menor = d; alvo = j; }
         }
         return alvo;
@@ -248,24 +245,9 @@ class Jogo {
         for (int i = 0; i < tipo.size(); i++) {
             if (vida.get(i) <= 0 || x.get(i) < 0) continue;
             sofrerVeneno(i);
-            if (escondido.get(i)) {
-                // de tocaia: espera parado; quando um guardião chega do lado, dois golpes -- B.
-                int alvo = alvoMaisPerto(i);
-                if (alvo == -1) return;
-                if (distancia(i, alvo) <= 1) {
-                    escondido.set(i, false);
-                    diario.dizer(nome.get(i) + " sai da tocaia");
-                    atacar(i, alvo);
-                    if (vida.get(alvo) > 0) atacar(i, alvo);
-                }
-            } else if (!perdeAVez(i) && !bebePocao(i) && !socorre(i)) {
-                int alvo = alvoMaisPerto(i);
-                if (alvo == -1) return;   // a batalha acabou no meio da rodada
-                if (!jogaOleo(i, alvo)) {
-                    andar(i, alvo);
-                    atacar(i, alvo);
-                }
-            }
+            VezNaMesa vez = new VezNaMesa(this, i);
+            estado.set(i, estado.get(i).vez(vez));   // o estado joga e diz qual vem depois
+            if (vez.parou()) return;                 // a batalha acabou no meio da rodada
             cairPedra(i);
         }
     }
@@ -296,12 +278,8 @@ class Jogo {
         ferir(i, 1, nome.get(i) + " sofre com o veneno");
     }
 
-    boolean perdeAVez(int i) {
-        if (tonto.get(i) == 0) return false;
-        tonto.set(i, tonto.get(i) - 1);
-        diario.dizer(nome.get(i) + " está sem equilíbrio e perde a vez");
-        return true;
-    }
+    /** Perde a próxima vez. Quem já estava atordoado continua como estava. */
+    void atordoar(int i) { estado.set(i, estado.get(i).desequilibrar()); }
 
     /** Quem está mal e tem uma poção gasta a vez para beber. */
     boolean bebePocao(int i) {

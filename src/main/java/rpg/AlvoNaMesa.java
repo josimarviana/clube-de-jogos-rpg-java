@@ -19,7 +19,7 @@ class AlvoNaMesa implements Alvo {
     }
 
     @Override public void desequilibrar() {
-        mesa.tonto.set(alvo, 1);
+        mesa.atordoar(alvo);
         mesa.diario.dizer(mesa.nome.get(alvo) + " perde o equilíbrio");
     }
 
