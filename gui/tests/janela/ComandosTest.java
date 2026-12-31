@@ -2,11 +2,13 @@ package janela;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 import controle.Controle;
 import javafx.application.Platform;
+import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextArea;
 import org.junit.jupiter.api.BeforeAll;
@@ -63,6 +65,19 @@ class ComandosTest {
         assertEquals(String.join("\n", partida.diario()), diario.getText());
         assertTrue(diario.getText().length() < cheio.length());
         assertEquals(diario.getText().length(), diario.getCaretPosition());
+    }
+
+    @Test
+    void naJanelaInteiraOCliqueMexeNaCena() {
+        Partida outra = Nos.ultimaParede();
+        Parent tudo = Programa.montar(outra);
+        double antes = Nos.no(tudo, "pessoa-Ana").getX();
+        Button vez = Nos.achar(tudo, Button.class).stream().filter(b -> b.getText().equals("Vez")).findFirst().orElseThrow();
+        vez.fire();
+        assertNotEquals(antes, Nos.no(tudo, "pessoa-Ana").getX());
+        assertEquals(String.join("\n", outra.diario()), Nos.achar(tudo, TextArea.class).get(0).getText());
+        for (int n = 0; n < 50; n++) Nos.arrumar(tudo, 400 + 10 * n, 620);
+        assertEquals(outra.quadro().pessoas().get(0).coluna() * Mapa.LADO + 3, Nos.no(tudo, "pessoa-Ana").getX());
     }
 
     // ---- casos de limite
