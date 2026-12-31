@@ -1,0 +1,11 @@
+# Página 15 do caderno: o que cada golpe faz em cada matéria.
+# a linha é de quem bate; a coluna, de quem apanha: nada, metade, normal ou dobro
+golpe;comum;osso;pedra;ferro;fogo;gelo
+comum;normal;nada;metade;normal;normal;normal
+magia;normal;normal;normal;metade;normal;normal
+# o fogo derrete o gelo e amolece o ferro
+fogo;normal;nada;metade;dobro;normal;dobro
+# o gelo racha a pedra
+gelo;normal;nada;dobro;normal;metade;normal
+# a pedra abafa o fogo
+pedra;normal;nada;metade;normal;dobro;metade

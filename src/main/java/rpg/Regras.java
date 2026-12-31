@@ -1,6 +1,6 @@
 package rpg;
 
-/** As regras da campanha, só com contas: sem lista, sem dado e sem tela. */
+/** As regras da campanha, só com contas e com a tabela dos danos: sem lista, sem dado e sem tela. */
 class Regras {
     private Regras() {}
 
@@ -11,6 +11,6 @@ class Regras {
     static int dano(Golpe golpe, boolean comRaiva, Tipo alvo) {
         int dano = golpe.dano();
         if (dano > 0 && comRaiva) dano = dano + 2;
-        return alvo.materia().aceita(golpe.elemento()).em(dano);
+        return Danos.DA_CAMPANHA.de(golpe.elemento(), alvo.materia()).em(dano);
     }
 }
