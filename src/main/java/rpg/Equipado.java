@@ -28,6 +28,8 @@ abstract class Equipado extends Tipo {
 
     @Override boolean heroi() { return dentro.heroi(); }
 
+    @Override boolean briga() { return dentro.briga(); }
+
     @Override int vidaCheia() { return dentro.vidaCheia(); }
 
     @Override int passo() { return dentro.passo(); }

@@ -18,12 +18,34 @@ class VezNaMesa implements Vez {
     boolean parou() { return parou; }
 
     @Override public void agir() {
+        if (!mesa.tipoDe(quem).briga()) agirAFidalga();
+        else if (mesa.heroi(quem)) agirHeroi();
+        else agirGuardiao();
+    }
+
+    private void agirHeroi() {
         if (mesa.bebePocao(quem) || mesa.socorre(quem)) return;
         if (alvo() == -1) return;                 // ninguém de pé: a batalha acabou
         Plano plano = mesa.plano(quem);           // o jeito decide, e a mesa cumpre
         if (plano.temAlvo() && mesa.jogaOleo(quem, plano.alvo(), dado)) return;
+        if (!mesa.atolar(quem)) mesa.andar(quem, plano.destino(), plano.perto());
+        if (plano.temAlvo()) mesa.atacar(quem, plano.alvo(), dado);
+    }
+
+    // copiei do herói e tirei a poção, o socorro e o óleo -- B.
+    private void agirGuardiao() {
+        if (alvo() == -1) return;
+        Plano plano = mesa.plano(quem);
         mesa.andar(quem, plano.destino(), plano.perto());
         if (plano.temAlvo()) mesa.atacar(quem, plano.alvo(), dado);
+    }
+
+    // copiei do guardião; ela não ataca, mostra onde pisar -- B.
+    private void agirAFidalga() {
+        if (alvo() == -1) return;
+        Plano plano = mesa.plano(quem);
+        mesa.andar(quem, plano.destino(), plano.perto());
+        mesa.firmar(quem);
     }
 
     @Override public boolean alguemDoLado() {

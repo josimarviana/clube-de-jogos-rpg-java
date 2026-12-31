@@ -3,7 +3,7 @@ package rpg;
 import java.util.ArrayList;
 import java.util.List;
 
-/** O chão guardado como texto, uma letra por casa: # parede, . chão, ~ água, p poção, f fogo, ^ armadilha, ! teto solto, | porta, o óleo. */
+/** O chão guardado como texto, uma letra por casa: # parede, . chão, ~ água, p poção, f fogo, ^ armadilha, ! teto solto, | porta, o óleo, a vírgula é lama. */
 class ChaoDeTexto implements Chao {
     private final List<StringBuilder> mapa = new ArrayList<>();
 

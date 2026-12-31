@@ -1,0 +1,13 @@
+# Crônicas do Córrego Rico, página 14: a galeria da lama. Escrito pela Carla.
+# no mapa, a vírgula é lama: quem começa a vez nela atola
+cofre;12
+fidalga;Mariana;2;3
+guerreiro;Ana;1;2
+vaqueira;Vaqueira;1;4
+raizeira;Raizeira;1;3
+bronze;Bronze;10;2
+latão;Latão;10;4
+goblin;G1;11;3
+goblin;G2;12;2
+pedra;P1;12;4
+> Pisem onde eu pisar.

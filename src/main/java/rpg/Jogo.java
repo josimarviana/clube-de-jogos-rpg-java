@@ -181,6 +181,9 @@ class Jogo {
     /** Cabe uma coisa só: a poção, o óleo ou a arma acesa. */
     boolean maoLivre(int i) { return item.get(i).equals("") && !tipoDe(i).leva(item -> item instanceof ComFogo); }
 
+    /** O que está no chão é dos heróis que brigam: a Mariana passa e deixa para eles. */
+    boolean pega(int i) { return heroi(i) && tipoDe(i).briga() && maoLivre(i); }
+
     boolean malFerido(int i) { return Regras.malFerido(vida.get(i), vidaCheia.get(i)); }
 
     /** O esquadrão inteiro de quem está nesse lugar da lista. Quem anda sozinho é um esquadrão de um. */
@@ -195,7 +198,7 @@ class Jogo {
     boolean acabou() {
         boolean herois = false, monstros = false;
         for (int i = 0; i < tipo.size(); i++) {
-            if (x.get(i) < 0) continue;   // quem não entrou não conta
+            if (x.get(i) < 0 || !tipoDe(i).briga()) continue;   // quem não entrou ou não briga não conta
             if (vida.get(i) > 0 && heroi(i)) herois = true;
             if (vida.get(i) > 0 && !heroi(i)) monstros = true;
         }
@@ -205,7 +208,7 @@ class Jogo {
     /** A batalha acabou, e quem ficou de pé foi um herói. */
     boolean venceram() {
         if (!acabou()) return false;
-        for (int i = 0; i < tipo.size(); i++) if (vida.get(i) > 0 && heroi(i)) return true;
+        for (int i = 0; i < tipo.size(); i++) if (vida.get(i) > 0 && heroi(i) && tipoDe(i).briga()) return true;
         return false;
     }
 
@@ -235,7 +238,7 @@ class Jogo {
     List<Integer> adversarios(int i) {
         List<Integer> dePe = new ArrayList<>(), vistos = new ArrayList<>();
         for (int j = 0; j < tipo.size(); j++) {
-            if (vida.get(j) <= 0 || x.get(j) < 0 || heroi(j) == heroi(i)) continue;
+            if (vida.get(j) <= 0 || x.get(j) < 0 || heroi(j) == heroi(i) || !tipoDe(j).briga()) continue;
             dePe.add(j);
             if (estado.get(j).vistoDe(distancia(i, j))) vistos.add(j);
         }
@@ -393,6 +396,27 @@ class Jogo {
         if (vida.get(j) <= 0) tipoDe(j).aoCair(new QuedaNaMesa(this, j));
     }
 
+    /** Quem começa a vez na lama atola: não anda nesta vez, e o chão embaixo dele firma. Quem voa passa por cima. */
+    boolean atolar(int i) {
+        if (chao.em(x.get(i), y.get(i)) != ',' || tipoDe(i).voa()) return false;
+        diario.dizer(nome.get(i) + " atola na lama");
+        chao.limpar(x.get(i), y.get(i));
+        return true;
+    }
+
+    /** Quem conhece o chão mostra onde pisar: a lama firma na casa dela e nas que estão do lado. */
+    void firmar(int i) {
+        boolean achou = false;
+        for (int cy = y.get(i) - 1; cy <= y.get(i) + 1; cy++) {
+            for (int cx = x.get(i) - 1; cx <= x.get(i) + 1; cx++) {
+                if (chao.em(cx, cy) != ',') continue;
+                chao.limpar(cx, cy);
+                achou = true;
+            }
+        }
+        if (achou) diario.dizer(nome.get(i) + " mostra onde pisar, e a lama firma");
+    }
+
     /** Anda até ficar do lado do alvo, ou até acabarem os passos do tipo. */
     void andar(int i, int alvo) { andar(i, casa(alvo), 1); }
 
@@ -437,17 +461,17 @@ class Jogo {
             chao.limpar(cx, cy);
             return vida.get(i) > 0;
         }
-        if (chao.em(cx, cy) == 'p' && heroi(i) && maoLivre(i)) {
+        if (chao.em(cx, cy) == 'p' && pega(i)) {
             item.set(i, "poção");
             diario.dizer(nome.get(i) + " pega uma poção");
             chao.limpar(cx, cy);
         }
-        if (chao.em(cx, cy) == 'o' && heroi(i) && maoLivre(i)) {
+        if (chao.em(cx, cy) == 'o' && pega(i)) {
             item.set(i, "óleo");
             diario.dizer(nome.get(i) + " pega a jarra de óleo");
             chao.limpar(cx, cy);
         }
-        if (chao.em(cx, cy) == 'f' && heroi(i) && maoLivre(i)) {
+        if (chao.em(cx, cy) == 'f' && pega(i)) {
             regra.set(i, new ComFogo(tipoDe(i)));
             diario.dizer(nome.get(i) + " acende a espada no braseiro");
             chao.limpar(cx, cy);

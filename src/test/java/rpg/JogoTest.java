@@ -81,14 +81,15 @@ class JogoTest {
         assertEquals(1, jogo.vida.size());
     }
 
-    /** O que o jogo já fazia com ela, sem ninguém saber. Agora está escrito em tipos.txt. */
+    /** Até a aula 17, ela contava como guardiã e "atacava" a Ana, sem ninguém saber. Agora está do lado dos heróis. */
     @Test
     void aFidalgaNasceComDezDeVidaENaoAtaca() {
         Jogo jogo = new Jogo(new Sorteio(new Random(1)));
-        jogo.adicionar("guerreiro", "Ana", 1, 1);
+        jogo.adicionar("guerreiro", "Ana", 5, 1);
         jogo.adicionar("fidalga", "Mariana", 2, 1);
+        jogo.adicionar("goblin", "G1", 1, 1);
         assertEquals(10, jogo.vida.get(1));
         String log = capturar(jogo::turno);
-        assertTrue(log.contains("Mariana (fidalga) ataca Ana e nada acontece"), log);
+        assertFalse(log.contains("Mariana"), log);   // não ataca, e o goblin do lado não a ataca
     }
 }

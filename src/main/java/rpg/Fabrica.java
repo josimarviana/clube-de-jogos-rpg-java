@@ -11,7 +11,8 @@ class Fabrica {
             "morcego", Morcego::new,
             "barro", Barro::new,
             "pedra", Pedra::new,
-            "ferro", Ferro::new);
+            "ferro", Ferro::new,
+            "fidalga", Fidalga::new);
 
     private Fabrica() {}
 

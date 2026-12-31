@@ -1,5 +1,5 @@
 # Os guardiões da mina. Uma linha para cada tipo.
-# molde: o que ele decide (comum, esqueleto, morcego, barro, pedra, ferro); arma "-": não ataca
+# molde: o que ele decide (comum, esqueleto, morcego, barro, pedra, ferro, fidalga); arma "-": não ataca
 # tipo;molde;vida;passo;arma;menor dano;maior dano;ouro que deixa
 goblin;comum;12;1;adaga;2;5;5
 # o esqueleto não ataca: era defeito, e ficou. Ele segura a coluna. -- C.
@@ -52,5 +52,5 @@ trilho;ferro;20;0;tranco;3;6;0
 bigorna;ferro;30;0;tranco;5;8;0
 argila;barro;12;1;lama;2;3;0
 
-# mandou a carta aos heróis; não luta
-fidalga;comum;10;1;-;0;0;0
+# mandou a carta aos heróis; não briga
+fidalga;fidalga;10;1;-;0;0;0

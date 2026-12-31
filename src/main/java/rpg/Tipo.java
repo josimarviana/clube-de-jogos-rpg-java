@@ -6,6 +6,9 @@ import java.util.function.Predicate;
 class Tipo {
     boolean heroi() { return false; }
 
+    /** Quem não briga não é alvo, e a batalha não espera por ele para acabar. */
+    boolean briga() { return true; }
+
     int vidaCheia() { return 10; }
 
     /** Quantas casas anda por vez. */
