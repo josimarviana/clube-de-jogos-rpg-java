@@ -25,7 +25,7 @@ class SorteioTest {
     @Test
     void deLongeSoAMagiaAlcanca() {
         Sorteio sorteio = new Sorteio(new Random(7));
-        assertEquals(new Golpe("", 0), Tipos.de("guerreiro").golpe(sorteio, 2));
+        assertEquals(new Golpe("", 0, Elemento.COMUM), Tipos.de("guerreiro").golpe(sorteio, 2));
         assertTrue(Tipos.de("maga").golpe(sorteio, 2).dano() >= 3);
     }
 

@@ -12,7 +12,7 @@ class Oficios {
     }
 
     static Heroi.Montagem maga() {
-        return Heroi.montar("maga").vida(18).arma("magia", 3, 10).alcance(Heroi.O_MAPA_INTEIRO);
+        return Heroi.montar("maga").vida(18).arma("magia", 3, 10).elemento(Elemento.MAGIA).alcance(Heroi.O_MAPA_INTEIRO);
     }
 
     static Heroi.Montagem vaqueira() {

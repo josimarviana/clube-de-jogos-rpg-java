@@ -380,7 +380,7 @@ class Jogo {
         item.set(i, "");
         Parte esquadrao = esquadraoDe(alvo);
         diario.dizer(apresentar(i) + " joga o óleo aceso, e o fogo corre: " + esquadrao.nome());
-        Golpe fogo = new Golpe("óleo aceso", dado.entre(4, 8));   // um número só, para todos
+        Golpe fogo = new Golpe("óleo aceso", dado.entre(4, 8), Elemento.FOGO);   // um número só, para todos
         esquadrao.cada(j -> queimar(j, fogo));
         return true;
     }
@@ -489,7 +489,7 @@ class Jogo {
     Golpe ajudaDaAgua(int i, Golpe golpe) {
         int forca = tipoDe(i).naAgua();
         if (forca == 0 || golpe.dano() == 0 || chao.em(x.get(i), y.get(i)) != '~') return golpe;
-        return new Golpe(golpe.arma(), golpe.dano() + forca);
+        return new Golpe(golpe.arma(), golpe.dano() + forca, golpe.elemento());
     }
 
     /** O golpe da vez, com o dado de quem perguntou. Não mexe em nada na mesa. */
@@ -518,7 +518,7 @@ class Jogo {
         }
         int dano = Regras.dano(golpe, malFerido(i), tipoDe(alvo));
         // água apaga o fogo
-        if (golpe.arma().equals("espada de fogo") && chao.em(x.get(i), y.get(i)) == '~') {
+        if (golpe.elemento() == Elemento.FOGO && chao.em(x.get(i), y.get(i)) == '~') {
             regra.set(i, tipoDe(i).sem(item -> item instanceof ComFogo));
             diario.dizer("a água apaga a espada de " + nome.get(i));
         }

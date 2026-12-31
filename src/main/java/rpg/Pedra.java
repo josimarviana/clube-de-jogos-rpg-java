@@ -1,12 +1,8 @@
 package rpg;
 
-/** Arma comum tira metade; o golpe forte desequilibra. */
+/** O golpe forte de um guardião de pedra desequilibra. */
 class Pedra extends Guardiao {
-    Pedra(Ficha ficha) { super(ficha); }
-
-    @Override int sofre(Golpe golpe, int dano) {
-        return golpe.arma().equals("magia") ? dano : dano / 2;
-    }
+    Pedra(Ficha ficha) { super(ficha, Materia.PEDRA); }
 
     @Override void aoAcertar(Alvo alvo, int dano) {
         if (dano >= 6) alvo.desequilibrar();

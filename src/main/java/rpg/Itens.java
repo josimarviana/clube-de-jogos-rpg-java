@@ -11,8 +11,8 @@ class Itens {
             "fogo", ComFogo::new,
             "anel", ComAnel::new,
             "bênção", ComBencao::new,
-            "gelo", tipo -> new ComTempera("gelo", tipo),
-            "pedra", tipo -> new ComTempera("pedra", tipo));
+            "gelo", tipo -> new ComTempera("gelo", Elemento.GELO, tipo),
+            "pedra", tipo -> new ComTempera("pedra", Elemento.PEDRA, tipo));
 
     private Itens() {}
 

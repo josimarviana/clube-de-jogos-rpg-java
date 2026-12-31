@@ -51,17 +51,14 @@ class EquipadoTest {
         assertEquals(sem.cura(), com.cura());
         assertEquals(sem.item(), com.item());
         assertEquals(sem.golpe(new Sorteio(new Random(7)), 1), com.golpe(new Sorteio(new Random(7)), 1));
-        for (String arma : ContratoDosTiposTest.ARMAS) {
-            Golpe golpe = new Golpe(arma, 8);
-            assertEquals(sem.sofre(golpe, 8), com.sofre(golpe, 8), arma);
-        }
+        assertEquals(sem.materia(), com.materia());
     }
 
     // ---- o fogo
     @Test
     void oFogoSomaOQueAArmaSabeUsar() {
-        assertEquals(new Golpe("espada de fogo", 6), new ComFogo(Tipos.de("guerreiro")).golpe(new DadoCombinado(4), 1));
-        assertEquals(new Golpe("magia", 4), new ComFogo(Tipos.de("maga")).golpe(new DadoCombinado(4), 1));
+        assertEquals(new Golpe("espada de fogo", 6, Elemento.FOGO), new ComFogo(Tipos.de("guerreiro")).golpe(new DadoCombinado(4), 1));
+        assertEquals(new Golpe("magia", 4, Elemento.MAGIA), new ComFogo(Tipos.de("maga")).golpe(new DadoCombinado(4), 1));
     }
 
     @Test

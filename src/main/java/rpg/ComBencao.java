@@ -1,6 +1,6 @@
 package rpg;
 
-/** A bênção dobra o que vier de dentro. O nome da arma não muda: há quem pergunte por ele. */
+/** A bênção dobra o que vier de dentro. O nome da arma e o elemento não mudam. */
 class ComBencao extends Equipado {
     ComBencao(Tipo dentro) { super(dentro); }
 
@@ -10,6 +10,6 @@ class ComBencao extends Equipado {
 
     @Override Golpe golpe(Dado dado, int distancia) {
         Golpe golpe = dentro.golpe(dado, distancia);
-        return new Golpe(golpe.arma(), golpe.dano() * 2);
+        return new Golpe(golpe.arma(), golpe.dano() * 2, golpe.elemento());
     }
 }

@@ -85,20 +85,20 @@ class RegrasTest {
     // ---- as contas da campanha, sem mesa e sem dado (aula 4)
     @Test
     void aRaivaSomaAntesDeAPedraDividir() {
-        Golpe golpe = new Golpe("espada", 5);
+        Golpe golpe = new Golpe("espada", 5, Elemento.COMUM);
         assertEquals(2, Regras.dano(golpe, false, Tipos.de("pedra")));
         assertEquals(3, Regras.dano(golpe, true, Tipos.de("pedra")));
     }
 
     @Test
     void quemNaoAcertouNaoGanhaRaiva() {
-        assertEquals(0, Regras.dano(new Golpe("", 0), true, Tipos.de("goblin")));
+        assertEquals(0, Regras.dano(new Golpe("", 0, Elemento.COMUM), true, Tipos.de("goblin")));
     }
 
     @Test
     void oEsqueletoSoSenteAMagia() {
-        assertEquals(0, Regras.dano(new Golpe("espada", 9), true, Tipos.de("esqueleto")));
-        assertEquals(9, Regras.dano(new Golpe("magia", 9), false, Tipos.de("esqueleto")));
+        assertEquals(0, Regras.dano(new Golpe("espada", 9, Elemento.COMUM), true, Tipos.de("esqueleto")));
+        assertEquals(9, Regras.dano(new Golpe("magia", 9, Elemento.MAGIA), false, Tipos.de("esqueleto")));
     }
 
     // ---- casos estranhos: o que o jogo faz hoje, mesmo que pareça errado

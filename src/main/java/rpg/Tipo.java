@@ -35,8 +35,8 @@ class Tipo {
     /** O golpe da vez. Nunca null: quem não alcança devolve Golpe.NENHUM, sem gastar o dado. */
     Golpe golpe(Dado dado, int distancia) { return Golpe.NENHUM; }
 
-    /** Quanto tira deste tipo um golpe que chegaria com esse dano. Nunca menos de zero. */
-    int sofre(Golpe golpe, int dano) { return dano; }
+    /** Do que é feito. */
+    Materia materia() { return Materia.COMUM; }
 
     /** Depois de acertar alguém que continua de pé. */
     void aoAcertar(Alvo alvo, int dano) {}

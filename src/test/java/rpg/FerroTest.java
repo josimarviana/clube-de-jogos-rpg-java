@@ -14,9 +14,9 @@ class FerroTest {
     // ---- casos normais
     @Test
     void oFogoAmoleceEAMagiaEscorre() {
-        assertEquals(6, Regras.dano(new Golpe("espada", 6), false, Tipos.de("ferro")));
-        assertEquals(12, Regras.dano(new Golpe("espada de fogo", 6), false, Tipos.de("ferro")));
-        assertEquals(3, Regras.dano(new Golpe("magia", 6), false, Tipos.de("ferro")));
+        assertEquals(6, Regras.dano(new Golpe("espada", 6, Elemento.COMUM), false, Tipos.de("ferro")));
+        assertEquals(12, Regras.dano(new Golpe("espada de fogo", 6, Elemento.FOGO), false, Tipos.de("ferro")));
+        assertEquals(3, Regras.dano(new Golpe("magia", 6, Elemento.MAGIA), false, Tipos.de("ferro")));
     }
 
     @Test

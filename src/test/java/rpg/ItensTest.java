@@ -40,7 +40,7 @@ class ItensTest {
         "bênção, anel, fogo | espada de fogo | 12",
         "anel | espada | 5"})
     void aOrdemDaPilhaFazAConta(String itens, String arma, int dano) {
-        assertEquals(new Golpe(arma, dano), Itens.vestir(ANA, itens).golpe(new DadoCombinado(5), 1));
+        assertEquals(new Golpe(arma, dano, arma.endsWith("de fogo") ? Elemento.FOGO : Elemento.COMUM), Itens.vestir(ANA, itens).golpe(new DadoCombinado(5), 1));
     }
 
     @Test
@@ -54,11 +54,11 @@ class ItensTest {
         assertEquals(List.of("tonto", "veneno 3"), aoAcertar(Itens.vestir(Tipos.de("pedra"), "anel"), 6));
     }
 
-    /** O nome da arma não muda: a magia abençoada ainda é magia para o esqueleto. */
+    /** O elemento não muda: a magia abençoada ainda é magia para o esqueleto. */
     @Test
     void oEsqueletoSenteAMagiaAbencoada() {
         Golpe golpe = Itens.vestir(Tipos.de("maga"), "bênção").golpe(new DadoCombinado(6), 3);
-        assertEquals(12, Tipos.de("esqueleto").sofre(golpe, golpe.dano()));
+        assertEquals(12, Regras.dano(golpe, false, Tipos.de("esqueleto")));
     }
 
     @Test

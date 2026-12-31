@@ -51,7 +51,7 @@ abstract class Equipado extends Tipo {
 
     @Override Golpe golpe(Dado dado, int distancia) { return dentro.golpe(dado, distancia); }
 
-    @Override int sofre(Golpe golpe, int dano) { return dentro.sofre(golpe, dano); }
+    @Override Materia materia() { return dentro.materia(); }
 
     @Override void aoAcertar(Alvo alvo, int dano) { dentro.aoAcertar(alvo, dano); }
 

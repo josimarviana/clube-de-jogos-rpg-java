@@ -11,6 +11,7 @@ class Heroi extends Tipo {
     private final int vida;
     private final int passo;
     private final String arma;
+    private final Elemento elemento;
     private final int menor;
     private final int maior;
     private final int alcance;
@@ -27,6 +28,7 @@ class Heroi extends Tipo {
         vida = m.vida;
         passo = m.passo;
         arma = m.arma;
+        elemento = m.elemento;
         menor = m.menor;
         maior = m.maior;
         alcance = m.alcance;
@@ -61,7 +63,7 @@ class Heroi extends Tipo {
 
     @Override Golpe golpe(Dado dado, int distancia) {
         if (distancia > alcance) return Golpe.NENHUM;
-        return new Golpe(arma, dado.entre(menor, maior));
+        return new Golpe(arma, dado.entre(menor, maior), elemento);
     }
 
     /** O golpe em cheio empurra; o laço puxa. */
@@ -79,6 +81,7 @@ class Heroi extends Tipo {
         private int menor;
         private int maior;
         // o resto já nasce com o comum
+        private Elemento elemento = Elemento.COMUM;
         private int passo = 2;
         private int alcance = 1;
         private int cura;
@@ -101,6 +104,9 @@ class Heroi extends Tipo {
             this.maior = maior;
             return this;
         }
+
+        /** Do que o golpe é feito. */
+        Montagem elemento(Elemento e) { this.elemento = e; return this; }
 
         /** A quantas casas o golpe chega. */
         Montagem alcance(int casas) { this.alcance = casas; return this; }

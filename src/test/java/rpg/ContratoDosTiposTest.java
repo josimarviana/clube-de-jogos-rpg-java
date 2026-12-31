@@ -4,7 +4,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import java.util.List;
 import java.util.Random;
 import java.util.Set;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -12,8 +11,6 @@ import org.junit.jupiter.params.provider.MethodSource;
 
 /** O que a batalha espera de QUALQUER tipo. Quem entra em Tipos.TODOS já entra aqui. */
 class ContratoDosTiposTest {
-    static final List<String> ARMAS = List.of("espada", "espada de fogo", "magia", "adaga", "punho");
-
     static Set<String> nomes() { return Tipos.TODOS.keySet(); }
 
     @ParameterizedTest
@@ -38,10 +35,10 @@ class ContratoDosTiposTest {
     @ParameterizedTest
     @MethodSource("nomes")
     void sofrerNuncaDevolveVida(String nome) {
-        for (String arma : ARMAS) {
+        for (Elemento elemento : Elemento.values()) {
             for (int dano = 0; dano <= 12; dano++) {
-                int sofrido = Tipos.de(nome).sofre(new Golpe(arma, dano), dano);
-                assertTrue(sofrido >= 0, nome + " com " + arma + ": " + sofrido);
+                int sofrido = Regras.dano(new Golpe("golpe", dano, elemento), false, Tipos.de(nome));
+                assertTrue(sofrido >= 0, nome + " com " + elemento + ": " + sofrido);
                 if (dano == 0) assertEquals(0, sofrido, "golpe que não acertou não fere");
             }
         }

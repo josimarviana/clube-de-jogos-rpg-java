@@ -13,6 +13,6 @@ class ComFogo extends Equipado {
     @Override Golpe golpe(Dado dado, int distancia) {
         Golpe golpe = dentro.golpe(dado, distancia);
         if (golpe.dano() == 0 || noFogo() == 0) return golpe;
-        return new Golpe(golpe.arma() + " de fogo", golpe.dano() + noFogo());
+        return new Golpe(golpe.arma() + " de fogo", golpe.dano() + noFogo(), Elemento.FOGO);
     }
 }
