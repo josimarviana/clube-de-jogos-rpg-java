@@ -12,14 +12,16 @@ import java.util.Random;
 /** A porta do motor. Quem está fora do pacote joga por aqui, e só por aqui. */
 public final class Partida {
     private Jogo jogo;
+    private final Mural mural;   // da partida, e não da mesa: a mesa troca quando se desfaz
     private Marca giz;
     private int feitasNoGiz;   // quantas jogadas já estavam feitas quando o giz foi riscado
     private final Dado sorte;   // null na partida que só revê
     private final Deque<Jogada> feitas = new ArrayDeque<>();      // a última feita fica no topo
     private final Deque<Jogada> desfeitas = new ArrayDeque<>();   // a última desfeita fica no topo
 
-    private Partida(Jogo jogo, Dado sorte) {
-        this.jogo = jogo;
+    private Partida(String sala, Dado dado, Dado sorte) throws IOException {
+        this.mural = new Mural();
+        this.jogo = mesa(sala, dado, mural);
         this.sorte = sorte;
         this.giz = new Marca(jogo);   // a porta da sala já vem riscada
     }
@@ -27,7 +29,7 @@ public final class Partida {
     /** Abre uma sala da campanha. A mesma semente dá sempre a mesma batalha. */
     public static Partida abrir(String sala, long semente) throws IOException {
         Dado sorte = new Sorteio(new Random(semente));
-        return new Partida(mesa(sala, sorte), sorte);
+        return new Partida(sala, sorte, sorte);
     }
 
     /**
@@ -38,7 +40,7 @@ public final class Partida {
         Dado semSorte = (menor, maior) -> {
             throw new IllegalStateException("a gravação acabou: daqui em diante, só desfazer e rever");
         };
-        Partida partida = new Partida(mesa(sala, semSorte), null);   // sem sorte: só revê
+        Partida partida = new Partida(sala, semSorte, null);   // sem sorte: só revê
         List<String> linhas = Files.readAllLines(gravacao);
         List<Jogada> jogadas = new ArrayList<>();
         Jogo prova = partida.jogo.copia();
@@ -58,13 +60,26 @@ public final class Partida {
         return partida;
     }
 
-    private static Jogo mesa(String sala, Dado dado) throws IOException {
+    private static Jogo mesa(String sala, Dado dado, Ouvinte avisar) throws IOException {
         Path pasta = Path.of("campanha").resolve(sala);
         Diario calado = new Diario(linha -> { });   // quem mostra é a tela
         Jogo jogo = new Jogo(dado, new Cofre(Cofre.CHEIO), calado);
+        jogo.avisar = avisar;
         jogo.chao = Mapas.daSala(pasta);
         jogo.carregarCampanha(pasta.resolve("campanha.txt"));
         return jogo;
+    }
+
+    /** Daqui em diante, cada evento chega a quem assinou. O que já passou não volta: comece pelo quadro. */
+    public void assinar(Ouvinte ouvinte) { mural.assinar(ouvinte); }
+
+    /** Os eventos que saíram quando ninguém ouvia. */
+    public List<Evento> sobras() { return mural.sobras(); }
+
+    /** Desfazer e voltar ao giz trocam a mesa, e a nova avisa no mesmo mural. */
+    private void trocarMesa(Jogo outra) {
+        jogo = outra;
+        jogo.avisar = mural;
     }
 
     /** Grava as jogadas feitas, da porta até aqui, uma por linha. As desfeitas não entram. */
@@ -94,8 +109,8 @@ public final class Partida {
     public boolean desfazer() {
         if (feitas.size() == feitasNoGiz) return false;
         Jogada ultima = feitas.pop();
-        jogo = ultima.desfazer();
         desfeitas.push(ultima);
+        trocarMesa(ultima.desfazer());
         return true;
     }
 
@@ -146,9 +161,9 @@ public final class Partida {
 
     /** Volta para o giz, com outra sorte: o que foi jogado depois dele sai da história. */
     public void voltarAoGiz() {
-        jogo = giz.voltar();
         while (feitas.size() > feitasNoGiz) feitas.pop();
         desfeitas.clear();
+        trocarMesa(giz.voltar());
     }
 
     public boolean acabou() { return jogo.acabou(); }

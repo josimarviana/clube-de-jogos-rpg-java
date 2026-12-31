@@ -1,19 +1,35 @@
 package tela;
 
+import java.io.PrintStream;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
+import rpg.Evento;
+import rpg.Ouvinte;
+import rpg.Quadro;
 
-/** As barras de vida, ao vivo. Uma só para o programa todo, para o motor achar fácil. -- B. */
-public class Barras {
-    static final Map<String, String> TODAS = new LinkedHashMap<>();
+/** As barras de vida, ao vivo. Pergunta uma vez, ao nascer; depois, só escuta. */
+class Barras implements Ouvinte {
+    private final PrintStream saida;
+    private final Map<String, Evento.Vida> vidas = new LinkedHashMap<>();   // na ordem de chegada
 
-    /** O motor avisa por aqui. */
-    public static void mudou(String nome, int vida, int vidaCheia) {
-        TODAS.put(nome, String.format("%-10s [%s] %d/%d", nome, desenho(vida, vidaCheia), vida, vidaCheia));
+    Barras(PrintStream saida, Quadro comeco) {
+        this.saida = saida;
+        for (Quadro.Pessoa p : comeco.pessoas()) vidas.put(p.nome(), new Evento.Vida(p.nome(), p.vida(), p.vidaCheia()));
     }
 
-    static String desenho(int vida, int vidaCheia) {
-        int cheios = (vida * 10 + vidaCheia - 1) / vidaCheia;   // quem está de pé tem pelo menos um #
-        return "#".repeat(cheios) + ".".repeat(10 - cheios);
+    @Override public void ouvir(Evento evento) {
+        switch (evento) {
+            case Evento.Vida v -> { vidas.put(v.quem(), v); saida.println("    " + linha(v)); }
+            case Evento.Fala f -> { }
+        }
+    }
+
+    /** As barras de quem está de pé. */
+    List<String> linhas() { return vidas.values().stream().filter(v -> v.agora() > 0).map(Barras::linha).toList(); }
+
+    static String linha(Evento.Vida v) {
+        int cheios = (v.agora() * 10 + v.cheia() - 1) / v.cheia();   // quem está de pé tem pelo menos um #
+        return String.format("%-10s [%s] %d/%d", v.quem(), "#".repeat(cheios) + ".".repeat(10 - cheios), v.agora(), v.cheia());
     }
 }

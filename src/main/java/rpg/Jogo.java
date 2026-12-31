@@ -5,7 +5,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
-import tela.Barras;
 
 // A batalha: quem joga, quando e contra quem. Antes de mexer, rode os testes. -- B.
 class Jogo {
@@ -28,6 +27,7 @@ class Jogo {
 
     Esquadroes esquadroes = new Esquadroes();
     Diario diario;
+    Ouvinte avisar = evento -> { };   // quem quer saber o que acontece; a cópia nasce sem ninguém
     String fala = "";
     int rodada = 0;
     int proxima = 0;   // o lugar na lista de quem joga a próxima vez; 0 entre uma rodada e outra
@@ -89,9 +89,18 @@ class Jogo {
         estado.add(new Pronto());
         item.add(r.item());
         jeito.add(new Caca());
-        vida.add(r.vidaCheia());
         vidaCheia.add(r.vidaCheia());
+        vida.add(r.vidaCheia());
     }
+
+    /** Toda mudança de vida passa por aqui, e quem ouve fica sabendo. */
+    private void mudarVida(int i, int agora) {
+        vida.set(i, agora);
+        avisarVida(i);
+    }
+
+    /** Também para quem chega no meio da batalha: ninguém ainda tem a barra dele. */
+    void avisarVida(int i) { avisar.ouvir(new Evento.Vida(nome.get(i), Math.max(0, vida.get(i)), vidaCheia.get(i))); }
 
     /** Põe itens por cima do personagem: "anel, bênção". */
     void vestir(int i, String itens) {
@@ -125,6 +134,7 @@ class Jogo {
                 // a primeira fala abre a batalha
                 if (fala.equals("")) diario.anotar(linha.substring(2));
                 fala = linha.substring(2);   // não mexa: sem isto a batalha não abre
+                avisar.ouvir(new Evento.Fala(fala));
                 continue;
             }
             String[] campos = linha.split(";");
@@ -317,7 +327,7 @@ class Jogo {
 
     /** Tira vida e conta o que houve. O golpe, o veneno e a armadilha passam por aqui. */
     void ferir(int i, int dano, String oQueHouve) {
-        vida.set(i, vida.get(i) - dano);
+        mudarVida(i, vida.get(i) - dano);
         diario.dizer(oQueHouve + ": " + dano + " de dano, vida " + Math.max(0, vida.get(i)));
         if (vida.get(i) > 0) return;
         diario.dizer(nome.get(i) + " caiu!");
@@ -337,7 +347,7 @@ class Jogo {
     boolean bebePocao(int i) {
         if (!item.get(i).equals("poção") || !malFerido(i)) return false;
         int cura = Math.min(8, vidaCheia.get(i) - vida.get(i));
-        vida.set(i, vida.get(i) + cura);
+        mudarVida(i, vida.get(i) + cura);
         veneno.set(i, 0);
         item.set(i, "");
         diario.dizer(nome.get(i) + " bebe a poção: vida " + vida.get(i));
@@ -351,7 +361,7 @@ class Jogo {
         for (int j = 0; j < tipo.size(); j++) {
             if (vida.get(j) <= 0 || x.get(j) < 0 || heroi(j) != heroi(i)) continue;
             if (distancia(i, j) > 2 || !malFerido(j)) continue;
-            vida.set(j, Math.min(vidaCheia.get(j), vida.get(j) + cura));
+            mudarVida(j, Math.min(vidaCheia.get(j), vida.get(j) + cura));
             veneno.set(j, 0);
             diario.dizer(nome.get(i) + " cuida de " + nome.get(j) + ": vida " + vida.get(j));
             return true;
@@ -407,8 +417,6 @@ class Jogo {
             }
             x.set(i, nx);
             y.set(i, ny);
-            // a barra acompanha quem anda -- B.
-            if (vida.get(i) > 0) Barras.mudou(nome.get(i), vida.get(i), vidaCheia.get(i));
             passo--;
             // a água cansa, menos quem voa
             if (chao.em(nx, ny) == '~' && !tipoDe(i).voa()) passo--;

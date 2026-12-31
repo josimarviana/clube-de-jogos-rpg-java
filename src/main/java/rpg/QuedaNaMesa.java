@@ -22,6 +22,8 @@ class QuedaNaMesa implements Queda {
         // no esquadrão, os dois ficam no lugar de quem caiu
         mesa.esquadroes.trocar(quem, new Grupo("pedaços de " + nome,
                 List.of(new Um(primeiro, nome + "a"), new Um(primeiro + 1, nome + "b"))));
+        mesa.avisarVida(primeiro);
+        mesa.avisarVida(primeiro + 1);
         mesa.diario.dizer(nome + " se divide em dois");
     }
 

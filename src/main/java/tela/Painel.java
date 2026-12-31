@@ -6,6 +6,7 @@ import java.nio.file.Path;
 import java.util.List;
 import java.util.Random;
 import java.util.Scanner;
+import rpg.Evento;
 import rpg.Partida;
 import rpg.Previsao;
 import rpg.Quadro;
@@ -15,10 +16,12 @@ public class Painel {
     static final String AJUDA = "Enter: mais uma rodada · vez: só a próxima · desfazer · gravar · um nome: a ficha · giz · voltar · sair";
     private final Partida partida;
     private final PrintStream saida;
+    private Barras barras;
 
     Painel(Partida partida, PrintStream saida) {
         this.partida = partida;
         this.saida = saida;
+        barrasNovas();
     }
 
     public static void main(String[] args) throws Exception {
@@ -33,8 +36,6 @@ public class Painel {
     }
 
     void jogar(Scanner teclado) {
-        Barras.TODAS.clear();
-        for (Quadro.Pessoa p : partida.quadro().pessoas()) Barras.mudou(p.nome(), p.vida(), p.vidaCheia());
         partida.diario().forEach(saida::println);
         desenhar();
         saida.println(AJUDA);
@@ -49,14 +50,21 @@ public class Painel {
         }
     }
 
+    /** A mesa mudou inteira: barras novas, que começam do quadro de agora. -- B. */
+    private void barrasNovas() {
+        barras = new Barras(saida, partida.quadro());
+        partida.assinar(barras);
+    }
+
     private void atender(String pedido) {
         switch (pedido) {
             case "" -> { partida.rodada().forEach(saida::println); desenhar(); }
             case "vez" -> { partida.vez().forEach(saida::println); desenhar(); }
-            case "desfazer" -> { if (partida.desfazer()) desenhar(); else saida.println("não há o que desfazer"); }
+            case "desfazer" -> { if (partida.desfazer()) { barrasNovas(); desenhar(); } else saida.println("não há o que desfazer"); }
+            case "sobras" -> { for (Evento e : partida.sobras()) saida.println(e); }
             case "gravar" -> gravar(Path.of("batalha.jogadas"));
             case "giz" -> { partida.riscarGiz(); saida.println("a porta está riscada"); }
-            case "voltar" -> { partida.voltarAoGiz(); desenhar(); }
+            case "voltar" -> { partida.voltarAoGiz(); barrasNovas(); desenhar(); }
             default -> saida.println(ficha(pedido));
         }
     }
@@ -74,9 +82,7 @@ public class Painel {
         Quadro quadro = partida.quadro();
         saida.println("-- rodada " + quadro.rodada() + ", ouro " + quadro.ouro());
         quadro.mapa().forEach(saida::println);
-        for (Quadro.Pessoa p : quadro.pessoas()) {
-            if (p.vida() > 0) saida.println(Barras.TODAS.get(p.nome()));
-        }
+        barras.linhas().forEach(saida::println);
     }
 
     private String ficha(String nome) {
