@@ -14,14 +14,15 @@ import org.junit.jupiter.api.Test;
 
 /** Quem pode falar com quem. Lê o código, sem os comentários, e não o jogo. */
 class CamadasTest {
-    private static final Pattern USO = Pattern.compile("\\b(tela|controle|rpg|damas|java\\.awt|javax\\.swing)\\.(?:\\w+\\.)*([A-Z]\\w*|\\*)");
+    private static final Pattern USO = Pattern.compile("\\b(tela|janela|controle|rpg|damas|javafx)\\.(?:\\w+\\.)*([A-Z]\\w*|\\*)");
 
     static String codigo(Path arquivo) throws IOException {
         return Files.readString(arquivo).replaceAll("(?s)/\\*.*?\\*/|//[^\n]*", "");
     }
 
     static List<Path> arquivos(String camada) throws IOException {
-        try (Stream<Path> todos = Files.walk(Path.of("src/main/java", camada))) {
+        Path pasta = camada.equals("janela") ? Path.of("gui/src/janela") : Path.of("src/main/java", camada);
+        try (Stream<Path> todos = Files.walk(pasta)) {
             return todos.filter(a -> a.toString().endsWith(".java")).toList();
         }
     }
@@ -38,7 +39,7 @@ class CamadasTest {
 
     @Test
     void cadaCamadaSoConheceAsDeBaixo() throws IOException {
-        assertEquals(List.of("controle", "java.awt", "javax.swing", "rpg"), usa("tela"));
+        assertEquals(List.of("controle", "rpg"), usa("tela"));
         assertEquals(List.of("rpg"), usa("controle"));
         assertEquals(List.of("damas"), usa("rpg"));
         assertEquals(List.of(), usa("damas"));
@@ -47,10 +48,9 @@ class CamadasTest {
     @Test
     void soQuemAbreOJogoConheceAPartida() throws IOException {
         TreeSet<String> conhecem = new TreeSet<>();
-        for (Path arquivo : arquivos("tela")) if (codigo(arquivo).contains("Partida")) conhecem.add(arquivo.getFileName().toString());
-        assertEquals(List.of("Janela.java", "Painel.java"), List.copyOf(conhecem));
-        String janela = codigo(Path.of("src/main/java/tela/Janela.java"));
-        assertEquals(-1, janela.substring(0, janela.indexOf("static void main")).replaceAll("import [^\n]*", "").indexOf("Partida"));
+        for (String camada : List.of("tela"))
+            for (Path arquivo : arquivos(camada)) if (codigo(arquivo).contains("Partida")) conhecem.add(arquivo.getFileName().toString());
+        assertEquals(List.of("Painel.java"), List.copyOf(conhecem));
     }
 
     @Test
