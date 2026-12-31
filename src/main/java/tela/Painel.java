@@ -14,7 +14,7 @@ import rpg.Quadro;
 
 /** Joga uma rodada por vez, no terminal. Do motor, só conhece a porta e o que sai por ela. */
 public class Painel {
-    static final String AJUDA = "Enter: mais uma rodada · vez: só a próxima · desfazer · gravar · um nome: a ficha · giz · voltar · sair";
+    static final String AJUDA = "Enter: mais uma rodada · vez: só a próxima · desfazer · gravar · sobras · um nome: a ficha · giz · voltar · sair";
     private final Partida partida;
     private final PrintStream saida;
     private final Barras barras;
@@ -37,7 +37,8 @@ public class Painel {
     }
 
     void jogar(Scanner teclado) {
-        try (Assinatura ouvindo = partida.assinar(barras)) {   // quem sai do jogo para de ouvir
+        try (Assinatura asBarras = partida.assinar(barras);
+                Assinatura oSino = partida.assinar(new Sino(saida, partida.quadro()))) {   // quem sai do jogo para de ouvir
             conversar(teclado);
         }
     }
