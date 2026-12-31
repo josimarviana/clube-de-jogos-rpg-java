@@ -75,6 +75,16 @@ class PainelTest {
         assertTrue(Files.readAllLines(arquivo).size() > 30);
     }
 
+    @Test
+    void oTerminalTambemMostraOArraial() throws Exception {
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        PrintStream saida = new PrintStream(bytes, true, StandardCharsets.UTF_8);
+        new Painel(Partida.abrir("sala-14", 14), saida).jogar(new Scanner("\n".repeat(12)));
+        String texto = bytes.toString(StandardCharsets.UTF_8).replace("\r\n", "\n");
+        assertTrue(texto.contains("-- rodada 11, ouro 1\narraial [*][*][*][*][*][*]\n"), texto);
+        assertTrue(texto.contains("-- rodada 12, ouro 0\narraial [ ][ ][ ][*][ ][ ]\n"), texto);
+    }
+
     // ---- casos de limite
     @Test
     void oTecladoPodeAcabarAntesDaBatalha() throws Exception {

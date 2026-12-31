@@ -30,6 +30,10 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.5.2</version>
+                <configuration>
+                    <!-- os testes da janela desenham numa imagem: não precisam de monitor -->
+                    <argLine>-Djava.awt.headless=true</argLine>
+                </configuration>
             </plugin>
         </plugins>
     </build>
