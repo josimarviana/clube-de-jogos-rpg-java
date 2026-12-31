@@ -20,7 +20,7 @@ class Jogo {
     List<Integer> veneno = new ArrayList<>();
     List<Estado> estado = new ArrayList<>();   // pronto, de tocaia, atordoado ou caído
     List<String> item = new ArrayList<>();
-    List<String> jeito = new ArrayList<>();   // "caça", "mira" ou "foge" -- B.
+    List<Jeito> jeito = new ArrayList<>();     // como decide a vez; dá para trocar no meio da batalha
 
     Chao chao = new ChaoDeTexto(List.of());   // até alguém trazer o mapa
     Tela tela = new Tela(this);
@@ -61,7 +61,7 @@ class Jogo {
         veneno.addAll(outro.veneno);
         estado.addAll(outro.estado);    // os estados não mudam por dentro: dá para dividir
         item.addAll(outro.item);
-        jeito.addAll(outro.jeito);
+        jeito.addAll(outro.jeito);      // os jeitos também não mudam por dentro
         chao = outro.chao.copia();      // o chão muda: a poção sai do lugar
         esquadroes = outro.esquadroes.copia();
         diario = outro.diario.copia();
@@ -87,7 +87,7 @@ class Jogo {
         veneno.add(0);
         estado.add(new Pronto());
         item.add(r.item());
-        jeito.add("caça");
+        jeito.add(new Caca());
         vida.add(r.vidaCheia());
         vidaCheia.add(r.vidaCheia());
     }
@@ -96,6 +96,12 @@ class Jogo {
     void vestir(int i, String itens) {
         regra.set(i, Itens.vestir(tipoDe(i), itens));
         diario.anotar(nome.get(i) + " leva " + itens);
+    }
+
+    /** Pelo nome dos jeitos: o de sempre e o de quando estiver mal ferido. */
+    void mudarJeito(int i, String inteiro, String ferido) {
+        Jeito sempre = Jeitos.de(inteiro, casa(i));
+        jeito.set(i, inteiro.equals(ferido) ? sempre : new AteFerir(sempre, Jeitos.de(ferido, casa(i))));
     }
 
     /** Junta quem já está na mesa: "L1, L2", ou grupos já formados. */
@@ -131,8 +137,7 @@ class Jogo {
                     continue;
                 }
                 if (campos[0].equals("jeito")) {
-                    String jeitos = campos.length > 3 ? campos[2] + ";" + campos[3] : campos[2];
-                    for (String quemE : campos[1].split(",\\s*")) jeito.set(quem(quemE), jeitos);
+                    for (String quemE : campos[1].split(",\\s*")) mudarJeito(quem(quemE), campos[2], campos.length > 3 ? campos[3] : campos[2]);
                     continue;
                 }
                 if (campos[0].equals("grupo")) {
@@ -198,6 +203,8 @@ class Jogo {
         return nome.get(i).equalsIgnoreCase(tipo.get(i)) ? nome.get(i) : nome.get(i) + " (" + tipo.get(i) + ")";
     }
 
+    Casa casa(int i) { return new Casa(x.get(i), y.get(i)); }
+
     String resumo() { return tela.resumo(); }
 
     int distancia(int i, int j) {
@@ -213,34 +220,26 @@ class Jogo {
         return true;
     }
 
-    /** O adversário mais perto, ou -1 se não há nenhum de pé. Quem está de tocaia só é visto de perto. */
+    /** Os adversários de pé que alguém consegue ver, na ordem da lista. Quem está de tocaia só é visto de perto. */
+    List<Integer> adversarios(int i) {
+        List<Integer> dePe = new ArrayList<>(), vistos = new ArrayList<>();
+        for (int j = 0; j < tipo.size(); j++) {
+            if (vida.get(j) <= 0 || x.get(j) < 0 || heroi(j) == heroi(i)) continue;
+            dePe.add(j);
+            if (estado.get(j).vistoDe(distancia(i, j))) vistos.add(j);
+        }
+        return vistos.isEmpty() ? dePe : vistos;   // só sobrou quem se esconde: vai assim mesmo
+    }
+
+    /** O adversário mais perto, ou -1 se não há nenhum de pé. */
     int alvoMaisPerto(int i) {
-        // o medroso, mal ferido, não quer briga -- B.
-        if (jeito.get(i).endsWith(";foge") && malFerido(i)) return -1;
-        if (jeito.get(i).startsWith("mira")) return alvoMaisFraco(i);
-        int alvo = alvoMaisPerto(i, true);
-        return alvo != -1 ? alvo : alvoMaisPerto(i, false);   // só sobrou quem se esconde: vai assim mesmo
-    }
-
-    private int alvoMaisFraco(int i) {
-        int alvo = -1, menor = 999;
-        for (int j = 0; j < tipo.size(); j++) {
-            if (vida.get(j) <= 0 || x.get(j) < 0 || heroi(j) == heroi(i)) continue;
-            if (vida.get(j) < menor) { menor = vida.get(j); alvo = j; }
-        }
+        int alvo = -1;
+        for (int j : adversarios(i)) if (alvo == -1 || distancia(i, j) < distancia(i, alvo)) alvo = j;
         return alvo;
     }
 
-    private int alvoMaisPerto(int i, boolean soOsVistos) {
-        int alvo = -1, menor = 999;
-        for (int j = 0; j < tipo.size(); j++) {
-            if (vida.get(j) <= 0 || x.get(j) < 0 || heroi(j) == heroi(i)) continue;
-            int d = distancia(i, j);
-            if (soOsVistos && !estado.get(j).vistoDe(d)) continue;
-            if (d < menor) { menor = d; alvo = j; }
-        }
-        return alvo;
-    }
+    /** O que alguém faria se a vez fosse dele agora. Só pergunta: é preciso haver adversário. */
+    Plano plano(int i) { return jeito.get(i).decidir(new OlharNaMesa(this, i)); }
 
     // ------------------------------------------------------------ a batalha
 
@@ -384,20 +383,23 @@ class Jogo {
     }
 
     /** Anda até ficar do lado do alvo, ou até acabarem os passos do tipo. */
-    void andar(int i, int alvo) {
+    void andar(int i, int alvo) { andar(i, casa(alvo), 1); }
+
+    /** Anda na direção da casa até a distância pedida (0 é chegar nela), ou até acabarem os passos. */
+    void andar(int i, Casa destino, int perto) {
         int passo = tipoDe(i).passo();
-        while (distancia(i, alvo) > 1 && passo > 0) {
+        while (casa(i).ate(destino) > perto && passo > 0) {
             int nx = x.get(i), ny = y.get(i);
-            if (x.get(i) < x.get(alvo)) nx = nx + 1;
-            else if (x.get(i) > x.get(alvo)) nx = nx - 1;
-            else if (y.get(i) < y.get(alvo)) ny = ny + 1;
+            if (x.get(i) < destino.x()) nx = nx + 1;
+            else if (x.get(i) > destino.x()) nx = nx - 1;
+            else if (y.get(i) < destino.y()) ny = ny + 1;
             else ny = ny - 1;
             if (chao.fechado(nx, ny)) {
                 // bateu na parede: tenta pelo outro lado
                 nx = x.get(i);
                 ny = y.get(i);
-                if (y.get(i) < y.get(alvo)) ny = ny + 1;
-                else if (y.get(i) > y.get(alvo)) ny = ny - 1;
+                if (y.get(i) < destino.y()) ny = ny + 1;
+                else if (y.get(i) > destino.y()) ny = ny - 1;
                 else if (!chao.fechado(x.get(i), y.get(i) + 1)) ny = ny + 1;
                 else ny = ny - 1;
                 if (chao.fechado(nx, ny)) break;   // encurralado
@@ -462,8 +464,8 @@ class Jogo {
 
     /** Entre quanto e quanto sai o golpe, se ele sair agora. O dado da batalha não é jogado. */
     Previsao prever(int i) {
-        int alvo = alvoMaisPerto(i);
-        if (vida.get(i) <= 0 || alvo == -1) return new Previsao(nome.get(i), "", "", 0, 0);
+        int alvo = vida.get(i) <= 0 || adversarios(i).isEmpty() ? Plano.NINGUEM : plano(i).alvo();
+        if (alvo == Plano.NINGUEM) return new Previsao(nome.get(i), "", "", 0, 0);
         Golpe fraco = golpeDaVez(i, alvo, (menor, maior) -> menor);
         Golpe forte = golpeDaVez(i, alvo, (menor, maior) -> maior);
         boolean raiva = malFerido(i);

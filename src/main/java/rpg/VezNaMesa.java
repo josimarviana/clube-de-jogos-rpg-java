@@ -19,11 +19,11 @@ class VezNaMesa implements Vez {
 
     @Override public void agir() {
         if (mesa.bebePocao(quem) || mesa.socorre(quem)) return;
-        int alvo = alvo();
-        if (alvo != -1 && !mesa.jogaOleo(quem, alvo, dado)) {
-            mesa.andar(quem, alvo);
-            mesa.atacar(quem, alvo, dado);
-        }
+        if (alvo() == -1) return;                 // ninguém de pé: a batalha acabou
+        Plano plano = mesa.plano(quem);           // o jeito decide, e a mesa cumpre
+        if (plano.temAlvo() && mesa.jogaOleo(quem, plano.alvo(), dado)) return;
+        mesa.andar(quem, plano.destino(), plano.perto());
+        if (plano.temAlvo()) mesa.atacar(quem, plano.alvo(), dado);
     }
 
     @Override public boolean alguemDoLado() {
