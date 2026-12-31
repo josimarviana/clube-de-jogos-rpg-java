@@ -98,7 +98,7 @@ class PainelTest {
                 while (m.find()) usadas.add(m.group(1));
             }
         }
-        assertEquals(List.of("Partida", "Previsao", "Quadro"), List.copyOf(usadas));
+        assertEquals(List.of("Assinatura", "Evento", "Ouvinte", "Partida", "Previsao", "Quadro"), List.copyOf(usadas));
     }
 
     @Test
@@ -107,7 +107,17 @@ class PainelTest {
         try (Stream<Path> arquivos = Files.list(Path.of("src/main/java/rpg"))) {
             publicas = arquivos.filter(PainelTest::publica).map(a -> a.getFileName().toString()).sorted().toList();
         }
-        assertEquals(List.of("Main.java", "Partida.java", "Previsao.java", "Quadro.java"), publicas);
+        assertEquals(List.of("Assinatura.java", "Evento.java", "Main.java", "Ouvinte.java", "Partida.java", "Previsao.java",
+                "Quadro.java"), publicas);
+    }
+
+    @Test
+    void oMotorNaoConheceATela() throws IOException {
+        try (Stream<Path> arquivos = Files.list(Path.of("src/main/java/rpg"))) {
+            for (Path arquivo : arquivos.toList()) {
+                assertFalse(Pattern.compile("\\btela\\.[A-Z]").matcher(Files.readString(arquivo)).find(), arquivo.toString());
+            }
+        }
     }
 
     static boolean publica(Path arquivo) {
