@@ -8,7 +8,8 @@ class Jeitos {
     private static final Map<String, Function<Casa, Jeito>> TODOS = Map.of(
             "caça", casa -> new Caca(),
             "mira", casa -> new Mira(),
-            "foge", casa -> new Foge());
+            "foge", casa -> new Foge(),
+            "guarda", Guarda::new);
 
     private Jeitos() {}
 

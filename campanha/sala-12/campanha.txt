@@ -13,4 +13,5 @@ pedra;P1;9;2
 ardósia;P2;10;3
 jeito;L1, L2;caça;foge
 jeito;M1;mira
+jeito;P1, P2;guarda
 > Olhem onde eles param.
