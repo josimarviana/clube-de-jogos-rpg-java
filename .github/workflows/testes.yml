@@ -19,6 +19,12 @@ jobs:
           java -cp target/classes rpg.Main sala-11 9 | grep -q 'Vaqueira está sem equilíbrio e perde a vez'
           java -cp target/classes rpg.Main sala-12 3 > /dev/null && tail -2 batalha.txt
           { echo; echo Ana; yes '' | head -40; } | java -cp target/classes tela.Painel sala-10 12 | grep -q 'A sala é de vocês.'
+      - name: As barras e o sino escutam a batalha
+        run: |
+          { yes '' | head -30; echo sobras; } | java -cp target/classes tela.Painel sala-12 2 > escuta.txt
+          grep -q 'Ana        \[###.......\] 8/30' escuta.txt
+          grep -q '(sino) Ana está mal: 8 de 30' escuta.txt
+          grep -qx 'Fala\[texto=Ainda dá tempo.\]' escuta.txt
       - name: A batalha gravada se revê sem a semente
         run: |
           { yes '' | head -40; echo gravar; echo sair; } | java -cp target/classes tela.Painel sala-11 9 > jogada.txt
