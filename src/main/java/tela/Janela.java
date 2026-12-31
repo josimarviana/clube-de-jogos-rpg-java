@@ -1,7 +1,11 @@
 package tela;
 
+import controle.Controle;
+import controle.Pedido;
 import java.awt.BorderLayout;
 import java.io.IOException;
+import java.util.EnumMap;
+import java.util.Map;
 import java.util.Random;
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -14,35 +18,47 @@ import rpg.Ouvinte;
 import rpg.Partida;
 import rpg.Quadro;
 
-/** A janela do jogo. Quem joga é o botão; desenhar só mostra o último quadro que chegou. */
+/** A janela do jogo. O clique vira pedido, e o desenho é sempre o do último quadro que chegou. */
 public class Janela extends JPanel implements Ouvinte {
-    private final Partida partida;
+    private final Controle controle;
     private final Rua rua = new Rua();
     private final Mapa mapa;
     private final JTextArea diario = new JTextArea(7, 60);
-    private final JButton vez = new JButton("Vez"), rodada = new JButton("Rodada"), desfazer = new JButton("Desfazer");
+    private final Map<Pedido, JButton> botoes = new EnumMap<>(Pedido.class);
 
-    Janela(Partida partida) {
+    Janela(Controle controle, Quadro comeco) {
         super(new BorderLayout());
-        this.partida = partida;
-        Quadro comeco = partida.quadro();
+        this.controle = controle;
         mapa = new Mapa(comeco);
-        vez.addActionListener(e -> partida.vez());
-        rodada.addActionListener(e -> partida.rodada());
-        desfazer.addActionListener(e -> partida.desfazer());
-        JPanel botoes = new JPanel();
-        for (JButton b : new JButton[] {vez, rodada, desfazer}) botoes.add(b);
+        JPanel fila = new JPanel();
+        fila.add(botao("Vez", Pedido.VEZ));
+        fila.add(botao("Rodada", Pedido.RODADA));
+        fila.add(botao("Desfazer", Pedido.DESFAZER));
+        fila.add(botao("Riscar o giz", Pedido.GIZ));
+        fila.add(botao("Voltar ao giz", Pedido.VOLTAR));
         diario.setEditable(false);
         diario.setBackground(Cores.NOITE);
         diario.setForeground(Cores.CLARO);
         JPanel embaixo = new JPanel(new BorderLayout());
-        embaixo.add(botoes, BorderLayout.NORTH);
+        embaixo.add(fila, BorderLayout.NORTH);
         embaixo.add(new JScrollPane(diario), BorderLayout.CENTER);
         add(rua, BorderLayout.NORTH);
         add(mapa, BorderLayout.CENTER);
         add(embaixo, BorderLayout.SOUTH);
         mostrar(comeco);
     }
+
+    private JButton botao(String texto, Pedido pedido) {
+        JButton b = new JButton(texto);
+        b.addActionListener(e -> {
+            controle.fazer(pedido);
+            acertarBotoes();   // riscar o giz não muda o quadro, mas muda o que se pode desfazer
+        });
+        botoes.put(pedido, b);
+        return b;
+    }
+
+    private void acertarBotoes() { botoes.forEach((pedido, b) -> b.setEnabled(controle.pode(pedido))); }
 
     @Override public void ouvir(Evento evento) {
         switch (evento) {
@@ -58,8 +74,7 @@ public class Janela extends JPanel implements Ouvinte {
         mapa.mostrar(quadro);
         diario.setText(String.join("\n", quadro.diario()));
         diario.setCaretPosition(diario.getDocument().getLength());   // o fim é o que interessa
-        vez.setEnabled(!partida.acabou());
-        rodada.setEnabled(!partida.acabou());
+        acertarBotoes();
     }
 
     public static void main(String[] args) throws IOException {
@@ -67,7 +82,7 @@ public class Janela extends JPanel implements Ouvinte {
         long semente = args.length < 2 ? new Random().nextLong() : Long.parseLong(args[1]);
         Partida partida = Partida.abrir(sala, semente);
         SwingUtilities.invokeLater(() -> {   // tudo o que é de janela acontece na linha de execução dela
-            Janela janela = new Janela(partida);
+            Janela janela = new Janela(new Controle(partida), partida.quadro());
             partida.assinar(janela);
             JFrame moldura = new JFrame("Crônicas do Córrego Rico");
             moldura.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);

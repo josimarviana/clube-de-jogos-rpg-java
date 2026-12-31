@@ -108,9 +108,15 @@ public final class Partida {
         return novas(antes);
     }
 
+    /** Há mais uma vez para jogar? A gravação que se revê também acaba. */
+    public boolean podeSeguir() { return !jogo.acabou() && (sorte != null || !desfeitas.isEmpty()); }
+
+    /** Há o que desfazer depois do giz? */
+    public boolean podeDesfazer() { return feitas.size() > feitasNoGiz; }
+
     /** Volta uma vez. Devolve false se não há o que desfazer. */
     public boolean desfazer() {
-        if (feitas.size() == feitasNoGiz) return false;
+        if (!podeDesfazer()) return false;
         Jogada ultima = feitas.pop();
         desfeitas.push(ultima);
         trocarMesa(ultima.desfazer());
@@ -119,8 +125,7 @@ public final class Partida {
 
     /** Depois de desfazer, seguir é rever: a vez desfeita volta igual. Sem nenhuma, joga uma nova. */
     private boolean umaVez() {
-        if (jogo.acabou()) return false;
-        if (desfeitas.isEmpty() && sorte == null) return false;   // a gravação acabou aqui
+        if (!podeSeguir()) return false;
         if (!desfeitas.isEmpty()) {
             Jogada jogada = desfeitas.pop();
             jogada.fazer(jogo);

@@ -1,5 +1,7 @@
 package tela;
 
+import controle.Controle;
+import controle.Pedido;
 import java.io.IOException;
 import java.io.PrintStream;
 import java.nio.file.Path;
@@ -16,11 +18,13 @@ import rpg.Quadro;
 public class Painel {
     static final String AJUDA = "Enter: mais uma rodada · vez: só a próxima · desfazer · gravar · sobras · um nome: a ficha · giz · voltar · sair";
     private final Partida partida;
+    private final Controle controle;
     private final PrintStream saida;
     private final Barras barras;
 
     Painel(Partida partida, PrintStream saida) {
         this.partida = partida;
+        this.controle = new Controle(partida);
         this.saida = saida;
         this.barras = new Barras(saida, partida.quadro());
     }
@@ -60,13 +64,17 @@ public class Painel {
 
     private void atender(String pedido) {
         switch (pedido) {
-            case "" -> { partida.rodada().forEach(saida::println); desenhar(); }
-            case "vez" -> { partida.vez().forEach(saida::println); desenhar(); }
-            case "desfazer" -> { if (partida.desfazer()) desenhar(); else saida.println("não há o que desfazer"); }
+            case "" -> { controle.fazer(Pedido.RODADA).forEach(saida::println); desenhar(); }
+            case "vez" -> { controle.fazer(Pedido.VEZ).forEach(saida::println); desenhar(); }
+            case "desfazer" -> {
+                if (!controle.pode(Pedido.DESFAZER)) { saida.println("não há o que desfazer"); return; }
+                controle.fazer(Pedido.DESFAZER);
+                desenhar();
+            }
             case "sobras" -> { for (Evento e : partida.sobras()) saida.println(e); }
             case "gravar" -> gravar(Path.of("batalha.jogadas"));
-            case "giz" -> { partida.riscarGiz(); saida.println("a porta está riscada"); }
-            case "voltar" -> { partida.voltarAoGiz(); desenhar(); }
+            case "giz" -> { controle.fazer(Pedido.GIZ); saida.println("a porta está riscada"); }
+            case "voltar" -> { controle.fazer(Pedido.VOLTAR); desenhar(); }
             default -> saida.println(ficha(pedido));
         }
     }
@@ -83,8 +91,16 @@ public class Painel {
     private void desenhar() {
         Quadro quadro = partida.quadro();
         saida.println("-- rodada " + quadro.rodada() + ", ouro " + quadro.ouro());
+        saida.println("arraial " + rua(quadro.casas()));
         quadro.mapa().forEach(saida::println);
         barras.linhas().forEach(saida::println);
+    }
+
+    /** O arraial no terminal: uma janela para cada casa, com luz ou sem. */
+    static String rua(List<Quadro.Casa> casas) {
+        StringBuilder s = new StringBuilder();
+        for (Quadro.Casa c : casas) s.append(c.acesa() ? "[*]" : "[ ]");
+        return s.toString();
     }
 
     private String ficha(String nome) {
