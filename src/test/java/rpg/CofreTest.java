@@ -10,10 +10,10 @@ import org.junit.jupiter.api.Test;
 
 /** Aula 9: o cofre deixou de ser um só para o programa inteiro. */
 class CofreTest {
-    static final String ESCURO = "o cofre está vazio: todas as lamparinas se apagam\n";
+    static final String ESCURO = "o cofre está vazio: as lamparinas de ouro se apagam\n";
 
     static Jogo mesa(Cofre cofre) {
-        Jogo jogo = new Jogo(new Sorteio(new Random(7)), cofre);
+        Jogo jogo = Mesas.nova(new Sorteio(new Random(7)), cofre);
         jogo.adicionar("guerreiro", "Ana", 1, 1);
         return jogo;
     }

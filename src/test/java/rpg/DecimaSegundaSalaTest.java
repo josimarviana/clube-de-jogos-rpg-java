@@ -4,28 +4,24 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import java.nio.file.Path;
 import java.util.List;
 import java.util.Random;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.io.TempDir;
 
 /** A décima segunda sala, a da coluna-mestra, em que cada guardião tem o seu jeito. */
 class DecimaSegundaSalaTest {
-    static final Path PASTA = Path.of("campanha/sala-12");
+    static final String SALA = "sala-12";
 
     static Jogo sala(long semente) throws Exception {
-        Jogo jogo = new Jogo(new Sorteio(new Random(semente)), new Cofre(Cofre.CHEIO), new Diario(linha -> { }));
-        jogo.chao = Mapas.daSala(PASTA);
-        jogo.carregarCampanha(PASTA.resolve("campanha.txt"));
+        Jogo jogo = Mesas.nova(new Sorteio(new Random(semente)), new Cofre(Cofre.CHEIO), new Diario(linha -> { }));
+        jogo.abrirSala(SALA);
         return jogo;
     }
 
     @Test
     void decimaSegundaSalaComSementeTres() throws Exception {
-        Jogo jogo = new Jogo(new Sorteio(new Random(3)));
-        jogo.chao = Mapas.daSala(PASTA);
-        jogo.carregarCampanha(PASTA.resolve("campanha.txt"));
+        Jogo jogo = Mesas.nova(new Sorteio(new Random(3)));
+        jogo.abrirSala(SALA);
         String texto = JogoTest.capturar(() -> jogo.batalha(30));
         Aprovacao.confere("sala-12-semente-3", Aprovacao.semRelogio(texto));
     }
@@ -63,12 +59,10 @@ class DecimaSegundaSalaTest {
     }
 
     @Test
-    void aBatalhaDaSalaSeGravaESeReve(@TempDir Path pasta) throws Exception {
-        Partida partida = Partida.abrir("sala-12", 3);
+    void aBatalhaDaSalaSeGravaESeReve() throws Exception {
+        Partida partida = Partida.abrir(Mesas.CADERNO, "sala-12", 3);
         while (!partida.acabou()) partida.rodada();
-        Path gravacao = pasta.resolve("batalha.jogadas");
-        partida.gravar(gravacao);
-        Partida revista = Partida.rever("sala-12", gravacao);
+        Partida revista = Partida.rever(Mesas.CADERNO, "sala-12", partida.jogadas());
         while (!revista.vez().isEmpty() || !revista.acabou()) { }
         assertEquals(partida.diario(), revista.diario());
     }

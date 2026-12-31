@@ -5,25 +5,22 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import java.nio.file.Files;
-import java.nio.file.Path;
+import java.util.List;
 import java.util.Random;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.io.TempDir;
 
 /** A sétima sala, a do braseiro: o cofre esvazia no meio da batalha, e o ouro perde a força. */
 class SetimaSalaTest {
 
     static Jogo sala(long semente) throws Exception {
-        Jogo jogo = new Jogo(new Sorteio(new Random(semente)));
-        jogo.carregarMapa(Path.of("campanha/sala-7/mapa.txt"));
-        jogo.carregarCampanha(Path.of("campanha/sala-7/campanha.txt"));
+        Jogo jogo = Mesas.nova(new Sorteio(new Random(semente)));
+        jogo.abrirSala("sala-7");
         return jogo;
     }
 
     /** Ana com as três camadas, e um cofre com uma peça só: a rodada já começa no escuro. */
     static Jogo quaseSemOuro() {
-        Jogo jogo = new Jogo((menor, maior) -> menor, new Cofre(1));
+        Jogo jogo = Mesas.nova((menor, maior) -> menor, new Cofre(1));
         jogo.adicionar("guerreiro", "Ana", 1, 1);
         jogo.adicionar("quartzo", "Q1", 2, 1);
         jogo.vestir(0, "anel, bênção, fogo");
@@ -51,7 +48,7 @@ class SetimaSalaTest {
 
     @Test
     void quemNaoLevaOuroNaoSente() {
-        Jogo jogo = new Jogo((menor, maior) -> menor, new Cofre(1));
+        Jogo jogo = Mesas.nova((menor, maior) -> menor, new Cofre(1));
         jogo.adicionar("guerreiro", "Ana", 1, 1);
         jogo.vestir(0, "bênção");
         Tipo antes = jogo.tipoDe(0);
@@ -61,7 +58,7 @@ class SetimaSalaTest {
 
     @Test
     void enquantoHaOuroOAnelVale() {
-        Jogo jogo = new Jogo((menor, maior) -> menor, new Cofre(2));
+        Jogo jogo = Mesas.nova((menor, maior) -> menor, new Cofre(2));
         jogo.adicionar("guerreiro", "Ana", 1, 1);
         jogo.adicionar("quartzo", "Q1", 2, 1);
         jogo.vestir(0, "anel");
@@ -86,10 +83,8 @@ class SetimaSalaTest {
     }
 
     @Test
-    void cofreNegativoDizALinha(@TempDir Path pasta) throws Exception {
-        Path arquivo = pasta.resolve("campanha.txt");
-        Files.writeString(arquivo, "cofre;-4\n");
-        var erro = assertThrows(IllegalArgumentException.class, () -> RegrasTest.mesa().carregarCampanha(arquivo));
+    void cofreNegativoDizALinha() {
+        var erro = assertThrows(IllegalArgumentException.class, () -> RegrasTest.mesa().carregarCampanha(List.of("cofre;-4")));
         assertEquals("campanha.txt, linha 1: cofre com ouro negativo: -4", erro.getMessage());
     }
 }

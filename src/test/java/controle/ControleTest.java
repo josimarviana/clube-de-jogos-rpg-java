@@ -4,25 +4,23 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import arquivos.CadernoEmPasta;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Random;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.io.TempDir;
+import rpg.Caderno;
 import rpg.Partida;
 import rpg.Quadro;
 
 /** O controle, sem janela e sem teclado. */
 class ControleTest {
+    static final Caderno CADERNO = new CadernoEmPasta(Path.of("campanha"));
     private final Partida partida = abrir();
     private final Controle controle = new Controle(partida);
 
     static Partida abrir() {
-        try {
-            return Partida.abrir("sala-14", 14);
-        } catch (java.io.IOException e) {
-            throw new java.io.UncheckedIOException(e);
-        }
+        return Partida.abrir(CADERNO, "sala-14", 14);
     }
 
     // ---- caso normal
@@ -77,11 +75,10 @@ class ControleTest {
     }
 
     @Test
-    void aGravacaoTambemAcaba(@TempDir Path pasta) throws Exception {
+    void aGravacaoTambemAcaba() {
         controle.fazer(Pedido.VEZ);
         controle.fazer(Pedido.VEZ);
-        partida.gravar(pasta.resolve("duas.jogadas"));
-        Controle revista = new Controle(Partida.rever("sala-14", pasta.resolve("duas.jogadas")));
+        Controle revista = new Controle(Partida.rever(CADERNO, "sala-14", partida.jogadas()));
         assertTrue(revista.pode(Pedido.VEZ));
         revista.fazer(Pedido.VEZ);
         revista.fazer(Pedido.VEZ);

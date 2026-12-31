@@ -18,13 +18,18 @@ jobs:
         run: xvfb-run -a ./mvnw -B -f gui/pom.xml test "-DargLine=-Dexige.tela=true"
       - name: O jogo roda até o fim e grava a batalha
         run: |
-          java -cp target/classes rpg.Main > /dev/null && tail -2 batalha.txt
-          java -cp target/classes rpg.Main sala-1 > /dev/null && tail -2 batalha.txt
-          java -cp target/classes rpg.Main sala-11 9 | grep -q 'Vaqueira está sem equilíbrio e perde a vez'
-          java -cp target/classes rpg.Main sala-12 3 > /dev/null && tail -2 batalha.txt
-          java -cp target/classes rpg.Main sala-13 3 | grep -q 'Bronze atola na lama'
-          java -cp target/classes rpg.Main sala-14 6 | grep -q 'o fogo queima G1: 8 de dano'
+          java -cp target/classes tela.Corrida > /dev/null && tail -2 batalha.txt
+          java -cp target/classes tela.Corrida sala-1 > /dev/null && tail -2 batalha.txt
+          java -cp target/classes tela.Corrida sala-11 9 | grep -q 'Vaqueira está sem equilíbrio e perde a vez'
+          java -cp target/classes tela.Corrida sala-12 3 > /dev/null && tail -2 batalha.txt
+          java -cp target/classes tela.Corrida sala-13 3 | grep -q 'Bronze atola na lama'
+          java -cp target/classes tela.Corrida sala-14 6 | grep -q 'o fogo queima G1: 8 de dano'
           { echo; echo Ana; yes '' | head -40; } | java -cp target/classes tela.Painel sala-10 12 | grep -q 'A sala é de vocês.'
+      - name: O jogo também roda longe da pasta do projeto, com a campanha que veio no pacote
+        run: |
+          classes=$PWD/target/classes; aqui=$(mktemp -d); cd "$aqui"
+          yes '' | head -12 | java -cp "$classes" tela.Painel sala-14 14 | grep -qxF 'arraial [ ][ ][ ][*][ ][ ]'
+          java -cp "$classes" tela.Corrida sala-14 6 | grep -q 'o fogo queima G1: 8 de dano'
       - name: O terminal mostra o arraial, e uma casa fica acesa
         run: yes '' | head -12 | java -cp target/classes tela.Painel sala-14 14 | grep -qxF 'arraial [ ][ ][ ][*][ ][ ]'
       - name: As barras e o sino escutam a batalha

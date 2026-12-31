@@ -1,7 +1,6 @@
 package rpg;
 
 
-import java.nio.file.Path;
 import java.util.Random;
 import org.junit.jupiter.api.Test;
 
@@ -10,9 +9,8 @@ class QuintaSalaTest {
 
     @Test
     void quintaSalaComSementeSete() throws Exception {
-        Jogo jogo = new Jogo(new Sorteio(new Random(7)));
-        jogo.carregarMapa(Path.of("campanha/sala-5/mapa.txt"));
-        jogo.carregarCampanha(Path.of("campanha/sala-5/campanha.txt"));
+        Jogo jogo = Mesas.nova(new Sorteio(new Random(7)));
+        jogo.abrirSala("sala-5");
         String texto = JogoTest.capturar(() -> jogo.batalha(30));
         Aprovacao.confere("sala-5-semente-7", Aprovacao.semRelogio(texto));
     }

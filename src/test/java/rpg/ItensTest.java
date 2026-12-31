@@ -6,18 +6,15 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
 /** Aula 10: fogo, anel e bênção, um por cima do outro. */
 class ItensTest {
-    static final Tipo ANA = Tipos.de("guerreiro");
+    static final Tipo ANA = Mesas.TIPOS.de("guerreiro");
 
     /** Um alvo que só anota o que lhe fizeram. */
     static List<String> aoAcertar(Tipo quem, int dano) {
@@ -46,19 +43,19 @@ class ItensTest {
     @Test
     void oAnelEnvenenaDepoisDoQueAArmaFaz() {
         assertEquals(List.of("empurra", "veneno 3"), aoAcertar(Itens.vestir(ANA, "anel, bênção"), 9));
-        assertEquals(List.of("puxa", "veneno 3"), aoAcertar(Itens.vestir(Tipos.de("vaqueira"), "anel"), 3));
+        assertEquals(List.of("puxa", "veneno 3"), aoAcertar(Itens.vestir(Mesas.TIPOS.de("vaqueira"), "anel"), 3));
     }
 
     @Test
     void umGuardiaoTambemPodeUsarOAnel() {
-        assertEquals(List.of("tonto", "veneno 3"), aoAcertar(Itens.vestir(Tipos.de("pedra"), "anel"), 6));
+        assertEquals(List.of("tonto", "veneno 3"), aoAcertar(Itens.vestir(Mesas.TIPOS.de("pedra"), "anel"), 6));
     }
 
     /** O elemento não muda: a magia abençoada ainda é magia para o esqueleto. */
     @Test
     void oEsqueletoSenteAMagiaAbencoada() {
-        Golpe golpe = Itens.vestir(Tipos.de("maga"), "bênção").golpe(new DadoCombinado(6), 3);
-        assertEquals(12, Regras.dano(golpe, false, Tipos.de("esqueleto")));
+        Golpe golpe = Itens.vestir(Mesas.TIPOS.de("maga"), "bênção").golpe(new DadoCombinado(6), 3);
+        assertEquals(12, Regras.dano(Mesas.DANOS, golpe, false, Mesas.TIPOS.de("esqueleto")));
     }
 
     @Test
@@ -97,7 +94,7 @@ class ItensTest {
         jogo.adicionar("guerreiro", "Bruno", 2, 1);
         jogo.vestir(0, "bênção");
         assertFalse(jogo.tipoDe(1).leva(item -> true));
-        assertSame(ANA, Tipos.de("guerreiro"));
+        assertSame(ANA, Mesas.TIPOS.de("guerreiro"));
     }
 
     // ---- o que não pode entrar
@@ -112,16 +109,15 @@ class ItensTest {
     }
 
     @Test
-    void aCampanhaDizALinhaDoItemErrado(@TempDir Path pasta) throws Exception {
-        Path arquivo = pasta.resolve("campanha.txt");
-        Files.writeString(arquivo, "# página 8\nguerreiro;Ana;1;1;anel, bêncao\n");
-        var erro = assertThrows(IllegalArgumentException.class, () -> RegrasTest.mesa().carregarCampanha(arquivo));
+    void aCampanhaDizALinhaDoItemErrado() {
+        List<String> pagina = List.of("# página 8", "guerreiro;Ana;1;1;anel, bêncao");
+        var erro = assertThrows(IllegalArgumentException.class, () -> RegrasTest.mesa().carregarCampanha(pagina));
         assertEquals("campanha.txt, linha 2: item desconhecido: bêncao", erro.getMessage());
     }
 
     @Test
     void osNomesSaemDeForaParaDentro() {
-        assertEquals(List.of("bênção", "anel"), Itens.nomes(Itens.vestir(Tipos.de("guerreiro"), "anel, bênção")));
-        assertEquals(List.of(), Itens.nomes(Tipos.de("guerreiro")));
+        assertEquals(List.of("bênção", "anel"), Itens.nomes(Itens.vestir(Mesas.TIPOS.de("guerreiro"), "anel, bênção")));
+        assertEquals(List.of(), Itens.nomes(Mesas.TIPOS.de("guerreiro")));
     }
 }

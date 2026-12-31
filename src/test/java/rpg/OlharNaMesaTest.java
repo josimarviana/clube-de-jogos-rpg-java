@@ -11,7 +11,7 @@ import org.junit.jupiter.api.Test;
 class OlharNaMesaTest {
     /** Uma sala de 7 por 5, com uma coluna no meio, e um dado que não pode ser jogado. */
     static Jogo mesa() {
-        Jogo jogo = new Jogo(new DadoCombinado(), new Cofre(Cofre.CHEIO), new Diario(linha -> { }));
+        Jogo jogo = Mesas.nova(new DadoCombinado(), new Cofre(Cofre.CHEIO), new Diario(linha -> { }));
         jogo.chao = new ChaoDeTexto(List.of("#######", "#.....#", "#..#..#", "#.....#", "#######"));
         return jogo;
     }

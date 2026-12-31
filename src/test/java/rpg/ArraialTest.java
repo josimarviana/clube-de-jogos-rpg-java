@@ -18,7 +18,7 @@ class ArraialTest {
     }
 
     static Partida ate(String sala, long semente, int rodada) throws Exception {
-        Partida partida = Partida.abrir(sala, semente);
+        Partida partida = Partida.abrir(Mesas.CADERNO, sala, semente);
         while (partida.quadro().rodada() < rodada) partida.rodada();
         return partida;
     }
@@ -33,8 +33,8 @@ class ArraialTest {
     @Test
     void nasOutrasNoitesTodasCaemJuntas() throws Exception {
         assertEquals(List.of("igreja", "venda", "rancho", "sobrado", "forja", "moinho"), acesas(ate("sala-10", 12, 1).quadro()));
-        Jogo semOuro = new Jogo(new Sorteio(new java.util.Random(1)), new Cofre(0));
-        assertTrue(Arraial.daSala(java.nio.file.Path.of("campanha"), "sala-10").casas(semOuro.cofre.ouro()).stream()
+        Jogo semOuro = Mesas.nova(new Sorteio(new java.util.Random(1)), new Cofre(0));
+        assertTrue(Arraial.daSala(Mesas.CADERNO, "sala-10").casas(new Noite(1, semOuro.cofre.ouro())).stream()
                 .noneMatch(Quadro.Casa::acesa));
     }
 
@@ -58,16 +58,16 @@ class ArraialTest {
     // ---- casos de limite
     @Test
     void umaPecaDeOuroAindaAcendeTodas() {
-        assertEquals(List.of(new Quadro.Casa("igreja", true), new Quadro.Casa("sobrado", true)), Arraial.ler(RUA).casas(1));
-        assertEquals(List.of(new Quadro.Casa("igreja", false), new Quadro.Casa("sobrado", true)), Arraial.ler(RUA).casas(0));
+        assertEquals(List.of(new Quadro.Casa("igreja", true), new Quadro.Casa("sobrado", true)), Arraial.ler(RUA).casas(new Noite(1, 1)));
+        assertEquals(List.of(new Quadro.Casa("igreja", false), new Quadro.Casa("sobrado", true)), Arraial.ler(RUA).casas(new Noite(1, 0)));
     }
 
     @Test
-    void arraialSemCasas() { assertEquals(List.of(), Arraial.ler(List.of("# ninguém")).casas(5)); }
+    void arraialSemCasas() { assertEquals(List.of(), Arraial.ler(List.of("# ninguém")).casas(new Noite(1, 5))); }
 
     @Test
     void espacosEmVoltaNaoContam() {
-        assertEquals(List.of(new Quadro.Casa("forja", true)), Arraial.ler(List.of(" forja ; óleo ")).casas(0));
+        assertEquals(List.of(new Quadro.Casa("forja", true)), Arraial.ler(List.of(" forja ; óleo ")).casas(new Noite(1, 0)));
     }
 
     // ---- casos inválidos: a linha do defeito aparece

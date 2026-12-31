@@ -1,9 +1,11 @@
 package tela;
 
+import arquivos.Cadernos;
 import controle.Controle;
 import controle.Pedido;
 import java.io.IOException;
 import java.io.PrintStream;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Random;
@@ -32,12 +34,22 @@ public class Painel {
     public static void main(String[] args) throws Exception {
         // para rever uma gravação: java tela.Painel rever sala-11 batalha.jogadas
         if (args.length == 3 && args[0].equals("rever")) {
-            new Painel(Partida.rever(args[1], Path.of(args[2])), System.out).jogar(new Scanner(System.in));
+            new Painel(rever(args[1], Path.of(args[2])), System.out).jogar(new Scanner(System.in));
             return;
         }
         String sala = args.length == 0 ? "" : args[0];
         long semente = args.length < 2 ? new Random().nextLong() : Long.parseLong(args[1]);
-        new Painel(Partida.abrir(sala, semente), System.out).jogar(new Scanner(System.in));
+        new Painel(Partida.abrir(Cadernos.daqui(), sala, semente), System.out).jogar(new Scanner(System.in));
+    }
+
+    /** Quem sabe o nome do arquivo é a tela: o motor diz a linha, e ela completa. */
+    static Partida rever(String sala, Path arquivo) throws IOException {
+        List<String> jogadas = Files.readAllLines(arquivo);
+        try {
+            return Partida.rever(Cadernos.daqui(), sala, jogadas);
+        } catch (IllegalArgumentException e) {
+            throw new IllegalArgumentException(arquivo.getFileName() + ", " + e.getMessage(), e);
+        }
     }
 
     void jogar(Scanner teclado) {
@@ -81,7 +93,7 @@ public class Painel {
 
     private void gravar(Path arquivo) {
         try {
-            partida.gravar(arquivo);
+            Files.write(arquivo, partida.jogadas());
             saida.println("as jogadas ficaram gravadas em " + arquivo);
         } catch (IOException e) {
             saida.println("não deu para gravar: " + e.getMessage());

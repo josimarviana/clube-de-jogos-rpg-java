@@ -2,18 +2,16 @@ package rpg;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 
-import java.nio.file.Path;
 import java.util.Random;
 import org.junit.jupiter.api.Test;
 
 /** A décima página, a da vereda à noite. */
 class DecimaSalaTest {
-    static final Path PASTA = Path.of("campanha/sala-10");
+    static final String SALA = "sala-10";
 
     static Jogo sala(long semente) throws Exception {
-        Jogo jogo = new Jogo(new Sorteio(new Random(semente)));
-        jogo.chao = Mapas.daSala(PASTA);
-        jogo.carregarCampanha(PASTA.resolve("campanha.txt"));
+        Jogo jogo = Mesas.nova(new Sorteio(new Random(semente)));
+        jogo.abrirSala(SALA);
         return jogo;
     }
 

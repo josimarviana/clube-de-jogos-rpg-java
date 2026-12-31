@@ -24,7 +24,7 @@ class JogoTest {
     }
 
     static Jogo mesaDoCapitulo() {
-        Jogo jogo = new Jogo(new Sorteio(new Random(7)));
+        Jogo jogo = Mesas.nova(new Sorteio(new Random(7)));
         jogo.adicionar("guerreiro", "Ana", 1, 1);
         jogo.adicionar("maga", "Carla", 1, 2);
         jogo.adicionar("goblin", "G1", 4, 1);
@@ -50,7 +50,7 @@ class JogoTest {
     // ---- casos de limite
     @Test
     void semMonstrosOJogoJaComecaAcabado() {
-        Jogo jogo = new Jogo(new Sorteio(new Random(1)));
+        Jogo jogo = Mesas.nova(new Sorteio(new Random(1)));
         jogo.adicionar("guerreiro", "Ana", 1, 1);
         assertTrue(jogo.acabou());
     }
@@ -73,7 +73,7 @@ class JogoTest {
 
     @Test
     void tipoDesconhecidoNaoEntraNaMesa() {
-        Jogo jogo = new Jogo(new Sorteio(new Random(1)));
+        Jogo jogo = Mesas.nova(new Sorteio(new Random(1)));
         jogo.adicionar("guerreiro", "Ana", 1, 1);
         var erro = assertThrows(IllegalArgumentException.class, () -> jogo.adicionar("dragao", "D1", 2, 1));
         assertEquals("tipo desconhecido: dragao", erro.getMessage());
@@ -84,7 +84,7 @@ class JogoTest {
     /** Até a aula 17, ela contava como guardiã e "atacava" a Ana, sem ninguém saber. Agora está do lado dos heróis. */
     @Test
     void aFidalgaNasceComDezDeVidaENaoAtaca() {
-        Jogo jogo = new Jogo(new Sorteio(new Random(1)));
+        Jogo jogo = Mesas.nova(new Sorteio(new Random(1)));
         jogo.adicionar("guerreiro", "Ana", 5, 1);
         jogo.adicionar("fidalga", "Mariana", 2, 1);
         jogo.adicionar("goblin", "G1", 1, 1);

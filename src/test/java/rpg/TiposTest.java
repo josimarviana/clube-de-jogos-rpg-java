@@ -6,12 +6,9 @@ import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
@@ -20,7 +17,7 @@ class TiposTest {
 
     static Tipo um(String linha) {
         String nome = linha.substring(0, linha.indexOf(';'));
-        return Tipos.ler(List.of(linha)).get(nome);
+        return Tipos.ler(List.of(linha)).de(nome);
     }
 
     // ---- casos normais
@@ -41,7 +38,7 @@ class TiposTest {
 
     @Test
     void quarentaDaPaginaCincoDoisDaQuinzeEAFidalga() {
-        long quantos = Tipos.TODOS.values().stream().filter(t -> t instanceof Guardiao).count();
+        long quantos = Mesas.TIPOS.todos().values().stream().filter(t -> t instanceof Guardiao).count();
         assertEquals(43, quantos);
     }
 
@@ -54,16 +51,16 @@ class TiposTest {
 
     @Test
     void linhaVaziaEComentarioNaoContam() {
-        Map<String, Tipo> tipos = Tipos.ler(List.of("# nada", "", "seixo;comum;7;2;pedrada;1;3;1"));
+        Map<String, Tipo> tipos = Tipos.ler(List.of("# nada", "", "seixo;comum;7;2;pedrada;1;3;1")).todos();
         assertTrue(tipos.containsKey("seixo"));
         assertEquals(Oficios.todos().size() + 1, tipos.size());   // os heróis e o seixo
     }
 
     @Test
-    void aCampanhaDizALinhaDoDefeito(@TempDir Path pasta) throws Exception {
-        Path arquivo = Files.writeString(pasta.resolve("campanha.txt"), "# página 5\ngranito;G1;2;1\nganito;G2;3;1\n");
-        Jogo jogo = new Jogo(new DadoCombinado());
-        var erro = assertThrows(IllegalArgumentException.class, () -> jogo.carregarCampanha(arquivo));
+    void aCampanhaDizALinhaDoDefeito() {
+        List<String> pagina = List.of("# página 5", "granito;G1;2;1", "ganito;G2;3;1");
+        Jogo jogo = Mesas.nova(new DadoCombinado());
+        var erro = assertThrows(IllegalArgumentException.class, () -> jogo.carregarCampanha(pagina));
         assertEquals("campanha.txt, linha 3: tipo desconhecido: ganito", erro.getMessage());
     }
 

@@ -49,7 +49,7 @@ class MapaAntigoTest {
     @Test
     void oQueOHeroiPegaSaiDoTabuleiro() {
         Tabuleiro antigo = new Tabuleiro(umaDeCada());
-        Jogo jogo = new Jogo(OficiosTest.SEMPRE_O_MENOR);
+        Jogo jogo = Mesas.nova(OficiosTest.SEMPRE_O_MENOR);
         jogo.chao = new MapaAntigo(antigo);
         jogo.adicionar("guerreiro", "Ana", 4, 1);
         JogoTest.capturar(() -> jogo.pisar(0));
@@ -60,7 +60,7 @@ class MapaAntigoTest {
 
     @Test
     void aVeredaCansaComoAAgua() {
-        Jogo jogo = new Jogo(OficiosTest.SEMPRE_O_MENOR);
+        Jogo jogo = Mesas.nova(OficiosTest.SEMPRE_O_MENOR);
         jogo.chao = mapa();
         jogo.adicionar("guerreiro", "Ana", 1, 4);
         jogo.adicionar("cascalho", "C1", 8, 3);
@@ -87,7 +87,7 @@ class MapaAntigoTest {
 
     @Test
     void aCeuAbertoOMorroTremeENadaCai() {
-        Jogo jogo = new Jogo(OficiosTest.SEMPRE_O_MENOR);
+        Jogo jogo = Mesas.nova(OficiosTest.SEMPRE_O_MENOR);
         jogo.chao = mapa();
         jogo.adicionar("guerreiro", "Ana", 3, 4);
         jogo.adicionar("ferro", "F1", 2, 4);   // em cima da vereda, que também não muda

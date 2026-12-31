@@ -3,7 +3,6 @@ package rpg;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 
-import java.nio.file.Path;
 import java.util.Random;
 import org.junit.jupiter.api.Test;
 
@@ -11,9 +10,8 @@ import org.junit.jupiter.api.Test;
 class SextaSalaTest {
 
     static Jogo sala(long semente) throws Exception {
-        Jogo jogo = new Jogo(new Sorteio(new Random(semente)));
-        jogo.carregarMapa(Path.of("campanha/sala-6/mapa.txt"));
-        jogo.carregarCampanha(Path.of("campanha/sala-6/campanha.txt"));
+        Jogo jogo = Mesas.nova(new Sorteio(new Random(semente)));
+        jogo.abrirSala("sala-6");
         return jogo;
     }
 
@@ -28,10 +26,11 @@ class SextaSalaTest {
     @Test
     void quemPerdeEncontraASalaComoEraNaPorta() throws Exception {
         Jogo jogo = sala(2);
+        var naPorta = CopiaTest.retrato(jogo);
         Marca giz = new Marca(jogo);
         JogoTest.capturar(() -> jogo.batalha(30));
         assertFalse(jogo.venceram());
-        assertEquals(CopiaTest.retrato(sala(2)), CopiaTest.retrato(giz.voltar()));
+        assertEquals(naPorta, CopiaTest.retrato(giz.voltar()));
         assertEquals(100, giz.voltar().cofre.ouro());
     }
 }

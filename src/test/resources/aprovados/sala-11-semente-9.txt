@@ -145,7 +145,7 @@ Tropeiro perde o equilíbrio
 ###############
 vivos: 6, ouro: 1
 -- rodada 12
-o cofre está vazio: todas as lamparinas se apagam
+o cofre está vazio: as lamparinas de ouro se apagam
 o ouro de Ana perde a força
 Tropeiro está sem equilíbrio e perde a vez
 Ana (guerreiro) acerta P1 com espada: 3 de dano, vida 3

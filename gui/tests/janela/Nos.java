@@ -1,16 +1,18 @@
 package janela;
 
-import java.io.IOException;
-import java.io.UncheckedIOException;
+import arquivos.CadernoEmPasta;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.shape.Rectangle;
+import rpg.Caderno;
 import rpg.Partida;
 
 /** A janela é uma árvore de nós (aula 11). Aqui estão as perguntas que os testes fazem a ela. */
 final class Nos {
+    static final Caderno CADERNO = new CadernoEmPasta(Path.of("campanha"));
     private Nos() {}
 
     static <T> List<T> achar(Parent onde, Class<T> tipo) {
@@ -34,10 +36,6 @@ final class Nos {
     }
 
     static Partida ultimaParede() {
-        try {
-            return Partida.abrir("sala-14", 14);
-        } catch (IOException e) {
-            throw new UncheckedIOException(e);
-        }
+        return Partida.abrir(CADERNO, "sala-14", 14);
     }
 }

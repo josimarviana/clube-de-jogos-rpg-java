@@ -16,7 +16,7 @@ class GolpeEmCheioTest {
 
     /** A Ana numa casa e alguém na casa à direita dela. */
     static Jogo corredor(Dado dado, String chao, String tipo) {
-        Jogo jogo = new Jogo(dado);
+        Jogo jogo = Mesas.nova(dado);
         jogo.chao = new ChaoDeTexto(List.of("########", chao, "########"));
         jogo.adicionar("guerreiro", "Ana", 2, 1);
         jogo.adicionar(tipo, "G1", 3, 1);
@@ -54,7 +54,7 @@ class GolpeEmCheioTest {
     void empurraParaLongeDeQuemBateu() {
         int[][] lados = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
         for (int[] lado : lados) {
-            Jogo jogo = new Jogo(SEMPRE_O_MAIOR);        // sem mapa: campo aberto
+            Jogo jogo = Mesas.nova(SEMPRE_O_MAIOR);        // sem mapa: campo aberto
             jogo.adicionar("guerreiro", "Ana", 5, 5);
             jogo.adicionar("goblin", "G1", 5 + lado[0], 5 + lado[1]);
             jogo.atordoar(1);
@@ -98,10 +98,10 @@ class GolpeEmCheioTest {
             @Override public void empurrar() { pedidos.add("empurrão"); }
             @Override public void puxar() { pedidos.add("puxão"); }
         };
-        Tipos.de("guerreiro").aoAcertar(anota, 8);
-        Tipos.de("guerreiro").aoAcertar(anota, 9);
-        Tipos.de("morcego").aoAcertar(anota, 1);
-        Tipos.de("pedra").aoAcertar(anota, 6);
+        Mesas.TIPOS.de("guerreiro").aoAcertar(anota, 8);
+        Mesas.TIPOS.de("guerreiro").aoAcertar(anota, 9);
+        Mesas.TIPOS.de("morcego").aoAcertar(anota, 1);
+        Mesas.TIPOS.de("pedra").aoAcertar(anota, 6);
         assertEquals(List.of("empurrão", "veneno 3", "tonto"), pedidos);
     }
 
@@ -109,7 +109,7 @@ class GolpeEmCheioTest {
     @Test
     void oDadoCombinadoNaoAceitaNumeroImpossivel() {
         Dado dado = new DadoCombinado(10);
-        assertThrows(AssertionError.class, () -> Tipos.de("guerreiro").golpe(dado, 1));
+        assertThrows(AssertionError.class, () -> Mesas.TIPOS.de("guerreiro").golpe(dado, 1));
         assertThrows(AssertionError.class, () -> new DadoCombinado().entre(1, 6));
     }
 

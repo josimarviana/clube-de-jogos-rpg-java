@@ -4,18 +4,22 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import arquivos.CadernoEmPasta;
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Path;
 import java.util.List;
 import java.util.Scanner;
 import org.junit.jupiter.api.Test;
+import rpg.Caderno;
 import rpg.Evento;
 import rpg.Partida;
 import rpg.Quadro;
 
 /** As telas que escutam, com eventos combinados e com o painel inteiro. */
 class BarrasTest {
+    static final Caderno CADERNO = new CadernoEmPasta(Path.of("campanha"));
     private final ByteArrayOutputStream bytes = new ByteArrayOutputStream();
     private final PrintStream saida = new PrintStream(bytes, true, StandardCharsets.UTF_8);
 
@@ -86,7 +90,7 @@ class BarrasTest {
     // ---- o defeito da barra do Bruno
     @Test
     void aAnaNaoCaiComABarraCheia() throws Exception {
-        new Painel(Partida.abrir("sala-12", 2), saida).jogar(new Scanner("\n".repeat(7)));
+        new Painel(Partida.abrir(CADERNO, "sala-12", 2), saida).jogar(new Scanner("\n".repeat(7)));
         String ultimo = escrito().substring(escrito().lastIndexOf("-- rodada 7,"));
         assertTrue(ultimo.contains("Ana        [###.......] 8/30\n"), ultimo);
         assertEquals(1, escrito().split("\\(sino\\) Ana está mal: 8 de 30", -1).length - 1);
@@ -95,7 +99,7 @@ class BarrasTest {
     // ---- o vazamento
     @Test
     void depoisDeDesfazerCadaGolpeApareceUmaVezSo() throws Exception {
-        new Painel(Partida.abrir("sala-12", 2), saida).jogar(new Scanner("\n" + "\nvez\ndesfazer\n".repeat(3) + "sair\n"));
+        new Painel(Partida.abrir(CADERNO, "sala-12", 2), saida).jogar(new Scanner("\n" + "\nvez\ndesfazer\n".repeat(3) + "sair\n"));
         String texto = escrito();
         String golpe = "    M1         [..........] 0/6\n";
         assertEquals(1, texto.split(java.util.regex.Pattern.quote(golpe), -1).length - 1, texto);
@@ -103,7 +107,7 @@ class BarrasTest {
 
     @Test
     void quemSaiDoPainelParaDeOuvir() throws Exception {
-        Partida partida = Partida.abrir("sala-12", 2);
+        Partida partida = Partida.abrir(CADERNO, "sala-12", 2);
         new Painel(partida, saida).jogar(new Scanner("\nsair\n"));
         int antes = escrito().length();
         partida.rodada();   // aqui o M1 cai
@@ -114,7 +118,7 @@ class BarrasTest {
     // ---- o comando sobras
     @Test
     void asSobrasMostramAFalaQueNinguemOuviu() throws Exception {
-        new Painel(Partida.abrir("", 7), saida).jogar(new Scanner("\nsobras\nsair\n"));
+        new Painel(Partida.abrir(CADERNO, "", 7), saida).jogar(new Scanner("\nsobras\nsair\n"));
         assertTrue(escrito().endsWith("Fala[texto=Desçam a mina.]\nFala[texto=Ainda dá tempo.]\n"), escrito());
         assertFalse(escrito().contains("Vida["));
     }

@@ -9,16 +9,16 @@ import java.util.Set;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 
-/** O que a batalha espera de QUALQUER tipo. Quem entra em Tipos.TODOS já entra aqui. */
+/** O que a batalha espera de QUALQUER tipo. Quem entra em Mesas.TIPOS.todos() já entra aqui. */
 class ContratoDosTiposTest {
-    static Set<String> nomes() { return Tipos.TODOS.keySet(); }
+    static Set<String> nomes() { return Mesas.TIPOS.todos().keySet(); }
 
     @ParameterizedTest
     @MethodSource("nomes")
     void sempreDevolveUmGolpeQueNaoCura(String nome) {
         Sorteio sorteio = new Sorteio(new Random(7));
         for (int k = 0; k < 200; k++) {
-            Golpe golpe = Tipos.de(nome).golpe(sorteio, 1 + k % 2);
+            Golpe golpe = Mesas.TIPOS.de(nome).golpe(sorteio, 1 + k % 2);
             assertNotNull(golpe);
             assertTrue(golpe.dano() >= 0);
         }
@@ -28,7 +28,7 @@ class ContratoDosTiposTest {
     @MethodSource("nomes")
     void golpeQueNaoSaiNaoGastaODado(String nome) {
         Sorteio um = new Sorteio(new Random(7)), outro = new Sorteio(new Random(7));
-        Golpe golpe = Tipos.de(nome).golpe(um, 2);
+        Golpe golpe = Mesas.TIPOS.de(nome).golpe(um, 2);
         if (golpe.equals(Golpe.NENHUM)) assertEquals(outro.entre(1, 1000), um.entre(1, 1000));
     }
 
@@ -37,7 +37,7 @@ class ContratoDosTiposTest {
     void sofrerNuncaDevolveVida(String nome) {
         for (Elemento elemento : Elemento.values()) {
             for (int dano = 0; dano <= 12; dano++) {
-                int sofrido = Regras.dano(new Golpe("golpe", dano, elemento), false, Tipos.de(nome));
+                int sofrido = Regras.dano(Mesas.DANOS, new Golpe("golpe", dano, elemento), false, Mesas.TIPOS.de(nome));
                 assertTrue(sofrido >= 0, nome + " com " + elemento + ": " + sofrido);
                 if (dano == 0) assertEquals(0, sofrido, "golpe que não acertou não fere");
             }
@@ -47,8 +47,8 @@ class ContratoDosTiposTest {
     @ParameterizedTest
     @MethodSource("nomes")
     void nasceDePeENaoAndaParaTras(String nome) {
-        assertTrue(Tipos.de(nome).vidaCheia() > 0);
-        assertTrue(Tipos.de(nome).passo() >= 0);
+        assertTrue(Mesas.TIPOS.de(nome).vidaCheia() > 0);
+        assertTrue(Mesas.TIPOS.de(nome).passo() >= 0);
     }
 
     /** Quem se divide precisa que as metades também estejam na lista. */
@@ -58,6 +58,6 @@ class ContratoDosTiposTest {
         Jogo jogo = RegrasTest.mesa("#####", "#...#", "#####");
         jogo.adicionar(nome, "X", 2, 1);
         JogoTest.capturar(() -> jogo.tipoDe(0).aoCair(new QuedaNaMesa(jogo, 0)));
-        assertTrue(jogo.tipo.stream().allMatch(Tipos.TODOS::containsKey), jogo.tipo.toString());
+        assertTrue(jogo.tipo.stream().allMatch(Mesas.TIPOS.todos()::containsKey), jogo.tipo.toString());
     }
 }

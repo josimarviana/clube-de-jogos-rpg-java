@@ -1,20 +1,15 @@
 package rpg;
 
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 
-/** O registro da batalha: mostra cada linha, guarda e grava no fim. */
+/** O registro da batalha: mostra cada linha, guarda e entrega o texto no fim. */
 class Diario {
     final List<String> linhas = new ArrayList<>();
     private final Consumer<String> mostrar;
-
-    Diario() { this(linha -> System.out.println(linha)); }
 
     /** Quem abre a batalha decide o que fazer com cada linha. */
     Diario(Consumer<String> mostrar) { this.mostrar = mostrar; }
@@ -41,7 +36,6 @@ class Diario {
         linhas.forEach(mostrar);
     }
 
-    void gravar(Path arquivo, String ultimaFala) throws IOException {
-        Files.writeString(arquivo, String.join("\n", linhas) + "\n" + ultimaFala + "\n");
-    }
+    /** O texto inteiro. Quem pediu decide onde guardar. */
+    String texto(String ultimaFala) { return String.join("\n", linhas) + "\n" + ultimaFala + "\n"; }
 }

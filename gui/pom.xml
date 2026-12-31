@@ -35,6 +35,12 @@
     <build>
         <sourceDirectory>src</sourceDirectory>
         <testSourceDirectory>tests</testSourceDirectory>
+        <resources>
+            <resource>   <!-- a campanha viaja com as classes: é o que CadernoNoPacote lê -->
+                <directory>${project.basedir}/../campanha</directory>
+                <targetPath>campanha</targetPath>
+            </resource>
+        </resources>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>

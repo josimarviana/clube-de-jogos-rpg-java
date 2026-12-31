@@ -102,7 +102,7 @@ class CopiaTest {
 
     @Test
     void semMapaACopiaTambemEhCampoAberto() {
-        assertEquals('.', new Jogo(new Sorteio(new Random(1))).copia().chao.em(3, 3));
+        assertEquals('.', Mesas.nova(new Sorteio(new Random(1))).copia().chao.em(3, 3));
     }
 
     // ---- quem venceu?

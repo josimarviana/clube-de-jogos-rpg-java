@@ -1,8 +1,5 @@
 package rpg;
 
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -31,16 +28,17 @@ class Jogo {
     String fala = "";
     int rodada = 0;
     int proxima = 0;   // o lugar na lista de quem joga a próxima vez; 0 entre uma rodada e outra
+    private final Caderno caderno;
+    private final Tipos tipos;   // o que o caderno diz, lido inteiro antes de a batalha começar
+    private final Danos danos;
     private final Dado dado;
     final Cofre cofre;
 
-    /** Uma mesa com um cofre só dela. */
-    Jogo(Dado dado) { this(dado, new Cofre(Cofre.CHEIO)); }
-
-    /** Para dividir o cofre entre duas mesas, entregue o mesmo às duas. */
-    Jogo(Dado dado, Cofre cofre) { this(dado, cofre, new Diario()); }
-
-    Jogo(Dado dado, Cofre cofre, Diario diario) {
+    /** Tudo o que vem de fora entra por aqui. Para dividir o cofre entre duas mesas, entregue o mesmo às duas. */
+    Jogo(Caderno caderno, Dado dado, Cofre cofre, Diario diario) {
+        this.caderno = caderno;
+        this.tipos = Tipos.doCaderno(caderno);
+        this.danos = Danos.doCaderno(caderno);
         this.dado = dado;
         this.cofre = cofre;
         this.diario = diario;
@@ -50,6 +48,9 @@ class Jogo {
     Jogo copia() { return new Jogo(this); }
 
     private Jogo(Jogo outro) {
+        caderno = outro.caderno;
+        tipos = outro.tipos;            // o que se leu não muda: dá para dividir
+        danos = outro.danos;
         dado = outro.dado;              // o mesmo, de propósito: a nova tentativa tem outra sorte
         cofre = outro.cofre.copia();
         regra.addAll(outro.regra);      // os tipos não mudam: dá para dividir
@@ -74,7 +75,7 @@ class Jogo {
     // ------------------------------------------------------------ montar a mesa
 
     /** Pelo nome do tipo. O desconhecido para em Tipos.de, antes de mexer nas listas. */
-    void adicionar(String t, String n, int px, int py) { adicionar(t, Tipos.de(t), n, px, py); }
+    void adicionar(String t, String n, int px, int py) { adicionar(t, tipos.de(t), n, px, py); }
 
     /** Um herói montado na hora, só para esta mesa. */
     void adicionar(Heroi heroi, String n, int px, int py) { adicionar(heroi.oficio(), heroi, n, px, py); }
@@ -121,12 +122,13 @@ class Jogo {
         if (herois != 0 && herois != grupo.soma(i -> 1)) throw new IllegalArgumentException(n + " mistura heróis e guardiões");
     }
 
-    void carregarMapa(Path arquivo) throws IOException {
-        chao = new ChaoDeTexto(Files.readAllLines(arquivo));
+    /** Põe na mesa o mapa e a página de uma sala do caderno. */
+    void abrirSala(String sala) {
+        chao = Mapas.daSala(caderno, sala);
+        carregarCampanha(caderno.exigir(sala, "campanha.txt"));
     }
 
-    void carregarCampanha(Path arquivo) throws IOException {
-        List<String> linhas = Files.readAllLines(arquivo);
+    void carregarCampanha(List<String> linhas) {
         for (int n = 0; n < linhas.size(); n++) {
             String linha = linhas.get(n);
             if (linha.isBlank() || linha.startsWith("#")) continue;
@@ -160,7 +162,7 @@ class Jogo {
                 adicionar(campos[0], campos[1], px, py);
                 if (campos.length > 4) vestir(nome.size() - 1, campos[4]);
             } catch (IllegalArgumentException e) {
-                throw new IllegalArgumentException(arquivo.getFileName() + ", linha " + (n + 1) + ": " + e.getMessage(), e);
+                throw new IllegalArgumentException("campanha.txt, linha " + (n + 1) + ": " + e.getMessage(), e);
             }
         }
     }
@@ -275,7 +277,8 @@ class Jogo {
     /** O dado da mesa, para quem não trouxe outro. */
     int jogarDado(int menor, int maior) { return dado.entre(menor, maior); }
 
-    void gravar(Path arquivo) throws IOException { diario.gravar(arquivo, fala); }
+    /** A batalha inteira, com a última fala da página no fim. */
+    String texto() { return diario.texto(fala); }
 
     /** Uma rodada inteira: a vez de cada um, na ordem da lista. */
     void turno() {
@@ -317,7 +320,7 @@ class Jogo {
 
     void gastarLamparinas() {
         if (!cofre.acenderLamparinas()) return;
-        diario.dizer("o cofre está vazio: todas as lamparinas se apagam");
+        diario.dizer("o cofre está vazio: as lamparinas de ouro se apagam");
         for (int i = 0; i < tipo.size(); i++) perderOOuro(i);
     }
 
@@ -387,7 +390,7 @@ class Jogo {
 
     void queimar(int j, Golpe fogo) {
         if (vida.get(j) <= 0 || x.get(j) < 0) return;
-        int dano = Regras.dano(fogo, false, tipoDe(j));
+        int dano = Regras.dano(danos, fogo, false, tipoDe(j));
         if (dano == 0) {
             diario.dizer("o fogo não pega em " + nome.get(j));
             return;
@@ -505,7 +508,7 @@ class Jogo {
         Golpe forte = golpeDaVez(i, alvo, (menor, maior) -> maior);
         boolean raiva = malFerido(i);
         return new Previsao(nome.get(i), nome.get(alvo), forte.arma(),
-                Regras.dano(fraco, raiva, tipoDe(alvo)), Regras.dano(forte, raiva, tipoDe(alvo)));
+                Regras.dano(danos, fraco, raiva, tipoDe(alvo)), Regras.dano(danos, forte, raiva, tipoDe(alvo)));
     }
 
     void atacar(int i, int alvo) { atacar(i, alvo, dado); }
@@ -516,7 +519,7 @@ class Jogo {
         if (golpe.dano() > 0 && tipoDe(i).naAgua() > 0 && chao.em(x.get(i), y.get(i)) == '~') {
             diario.dizer("a correnteza ajuda " + nome.get(i));
         }
-        int dano = Regras.dano(golpe, malFerido(i), tipoDe(alvo));
+        int dano = Regras.dano(danos, golpe, malFerido(i), tipoDe(alvo));
         // água apaga o fogo
         if (golpe.elemento() == Elemento.FOGO && chao.em(x.get(i), y.get(i)) == '~') {
             regra.set(i, tipoDe(i).sem(item -> item instanceof ComFogo));

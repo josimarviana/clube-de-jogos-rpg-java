@@ -4,18 +4,15 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.io.TempDir;
 
 /** Aula 11: da página da campanha para a árvore. */
 class EsquadroesTest {
 
     /** Dois heróis e quatro guardiões: L1 e L2 leves, um barro e um solto. */
     static Jogo mesa() {
-        Jogo jogo = new Jogo((menor, maior) -> menor);
+        Jogo jogo = Mesas.nova((menor, maior) -> menor);
         jogo.adicionar("guerreiro", "Ana", 1, 1);
         jogo.adicionar("maga", "Carla", 1, 2);
         jogo.adicionar("lasca", "L1", 5, 1);
@@ -33,24 +30,16 @@ class EsquadroesTest {
     }
 
     static String recusa(String... linhas) {
-        try {
-            Path arquivo = Files.createTempFile("campanha", ".txt");
-            Files.write(arquivo, List.of(linhas));
-            var erro = assertThrows(IllegalArgumentException.class, () -> new Jogo((a, b) -> a).carregarCampanha(arquivo));
-            Files.delete(arquivo);
-            return erro.getMessage().replaceFirst("^campanha\\d*\\.txt", "campanha");
-        } catch (java.io.IOException e) {
-            throw new java.io.UncheckedIOException(e);
-        }
+        Jogo jogo = Mesas.nova((a, b) -> a);
+        return assertThrows(IllegalArgumentException.class, () -> jogo.carregarCampanha(List.of(linhas))).getMessage();
     }
 
     // ---- casos normais
     @Test
-    void aPaginaFormaAArvore(@TempDir Path pasta) throws Exception {
-        Path arquivo = pasta.resolve("campanha.txt");
-        Files.writeString(arquivo, "lasca;L1;1;1\nlasca;L2;2;1\nbarro;B1;3;1\ngrupo;Batedores;L1, L2\ngrupo;Esquadrão;Batedores, B1\n");
-        Jogo jogo = new Jogo((menor, maior) -> menor);
-        jogo.carregarCampanha(arquivo);
+    void aPaginaFormaAArvore() {
+        Jogo jogo = Mesas.nova((menor, maior) -> menor);
+        jogo.carregarCampanha(List.of("lasca;L1;1;1", "lasca;L2;2;1", "barro;B1;3;1",
+                "grupo;Batedores;L1, L2", "grupo;Esquadrão;Batedores, B1"));
         assertEquals("""
                 Esquadrão: 3 de pé, vida 24
                   Batedores: 2 de pé, vida 10
@@ -104,32 +93,32 @@ class EsquadroesTest {
     // ---- casos inválidos
     @Test
     void quemNaoExisteDizALinha() {
-        assertEquals("campanha, linha 2: ninguém se chama L9", recusa("lasca;L1;1;1", "grupo;G;L1, L9"));
+        assertEquals("campanha.txt, linha 2: ninguém se chama L9", recusa("lasca;L1;1;1", "grupo;G;L1, L9"));
     }
 
     @Test
     void ninguemEstaEmDoisGrupos() {
-        assertEquals("campanha, linha 4: L1 já está em outro grupo",
+        assertEquals("campanha.txt, linha 4: L1 já está em outro grupo",
                 recusa("lasca;L1;1;1", "lasca;L2;2;1", "grupo;A;L1", "grupo;B;L1, L2"));
-        assertEquals("campanha, linha 5: A já está em outro grupo",
+        assertEquals("campanha.txt, linha 5: A já está em outro grupo",
                 recusa("lasca;L1;1;1", "lasca;L2;2;1", "grupo;A;L1", "grupo;B;A", "grupo;C;A, L2"));
-        assertEquals("campanha, linha 2: L1 aparece duas vezes em A", recusa("lasca;L1;1;1", "grupo;A;L1, L1"));
+        assertEquals("campanha.txt, linha 2: L1 aparece duas vezes em A", recusa("lasca;L1;1;1", "grupo;A;L1, L1"));
     }
 
     @Test
     void oGrupoNaoCabeNeleMesmo() {
-        assertEquals("campanha, linha 2: ninguém se chama A", recusa("lasca;L1;1;1", "grupo;A;L1, A"));
+        assertEquals("campanha.txt, linha 2: ninguém se chama A", recusa("lasca;L1;1;1", "grupo;A;L1, A"));
     }
 
     @Test
     void nomeRepetidoENomeDePessoa() {
-        assertEquals("campanha, linha 4: nome repetido: A", recusa("lasca;L1;1;1", "lasca;L2;2;1", "grupo;A;L1", "grupo;A;L2"));
-        assertEquals("campanha, linha 2: nome repetido: L1", recusa("lasca;L1;1;1", "grupo;L1;L1"));
+        assertEquals("campanha.txt, linha 4: nome repetido: A", recusa("lasca;L1;1;1", "lasca;L2;2;1", "grupo;A;L1", "grupo;A;L2"));
+        assertEquals("campanha.txt, linha 2: nome repetido: L1", recusa("lasca;L1;1;1", "grupo;L1;L1"));
     }
 
     @Test
     void grupoVazioEGrupoMisturado() {
-        assertEquals("campanha, linha 1: grupo vazio: A", recusa("grupo;A"));
-        assertEquals("campanha, linha 3: A mistura heróis e guardiões", recusa("lasca;L1;1;1", "maga;Carla;2;1", "grupo;A;L1, Carla"));
+        assertEquals("campanha.txt, linha 1: grupo vazio: A", recusa("grupo;A"));
+        assertEquals("campanha.txt, linha 3: A mistura heróis e guardiões", recusa("lasca;L1;1;1", "maga;Carla;2;1", "grupo;A;L1, Carla"));
     }
 }

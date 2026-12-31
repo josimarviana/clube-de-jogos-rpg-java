@@ -25,7 +25,7 @@ class EquipadoTest {
         @Override ComFita sobre(Tipo outro) { return new ComFita(outro); }
     }
 
-    static Set<String> nomes() { return Tipos.TODOS.keySet(); }
+    static Set<String> nomes() { return Mesas.TIPOS.todos().keySet(); }
 
     /** Tipo tem resposta padrão para tudo: se Equipado esquecer um método, o compilador não avisa. */
     @Test
@@ -40,7 +40,7 @@ class EquipadoTest {
     @ParameterizedTest
     @MethodSource("nomes")
     void aFitaNaoMudaNada(String nome) {
-        Tipo sem = Tipos.de(nome), com = new ComFita(sem);
+        Tipo sem = Mesas.TIPOS.de(nome), com = new ComFita(sem);
         assertEquals(sem.heroi(), com.heroi());
         assertEquals(sem.vidaCheia(), com.vidaCheia());
         assertEquals(sem.passo(), com.passo());
@@ -57,18 +57,18 @@ class EquipadoTest {
     // ---- o fogo
     @Test
     void oFogoSomaOQueAArmaSabeUsar() {
-        assertEquals(new Golpe("espada de fogo", 6, Elemento.FOGO), new ComFogo(Tipos.de("guerreiro")).golpe(new DadoCombinado(4), 1));
-        assertEquals(new Golpe("magia", 4, Elemento.MAGIA), new ComFogo(Tipos.de("maga")).golpe(new DadoCombinado(4), 1));
+        assertEquals(new Golpe("espada de fogo", 6, Elemento.FOGO), new ComFogo(Mesas.TIPOS.de("guerreiro")).golpe(new DadoCombinado(4), 1));
+        assertEquals(new Golpe("magia", 4, Elemento.MAGIA), new ComFogo(Mesas.TIPOS.de("maga")).golpe(new DadoCombinado(4), 1));
     }
 
     @Test
     void golpeQueNaoSaiNaoPegaFogo() {
-        assertSame(Golpe.NENHUM, new ComFogo(Tipos.de("guerreiro")).golpe(new DadoCombinado(), 2));
+        assertSame(Golpe.NENHUM, new ComFogo(Mesas.TIPOS.de("guerreiro")).golpe(new DadoCombinado(), 2));
     }
 
     @Test
     void semNadaPorCimaNaoHaOQueTirar() {
-        Tipo ana = Tipos.de("guerreiro");
+        Tipo ana = Mesas.TIPOS.de("guerreiro");
         assertFalse(ana.leva(item -> true));
         assertSame(ana, ana.sem(item -> true));
     }
@@ -76,24 +76,24 @@ class EquipadoTest {
     // ---- tirar uma camada
     @Test
     void tirarDoMeioDeixaAsOutrasNaOrdem() {
-        Tipo pilha = new ComFita(new ComFogo(new ComFita(Tipos.de("guerreiro"))));
+        Tipo pilha = new ComFita(new ComFogo(new ComFita(Mesas.TIPOS.de("guerreiro"))));
         Tipo resto = pilha.sem(item -> item instanceof ComFogo);
         assertFalse(resto.leva(item -> item instanceof ComFogo));
         Equipado fora = (Equipado) resto, meio = (Equipado) fora.dentro;
         assertTrue(fora instanceof ComFita && meio instanceof ComFita);
-        assertSame(Tipos.de("guerreiro"), meio.dentro);
+        assertSame(Mesas.TIPOS.de("guerreiro"), meio.dentro);
         assertTrue(pilha.leva(item -> item instanceof ComFogo), "a pilha antiga não muda");
     }
 
     @Test
     void tirarLevaTodasAsQueCombinam() {
-        Tipo pilha = new ComFita(new ComFogo(new ComFita(Tipos.de("guerreiro"))));
-        assertSame(Tipos.de("guerreiro"), ((Equipado) pilha.sem(item -> item instanceof ComFita)).dentro);
+        Tipo pilha = new ComFita(new ComFogo(new ComFita(Mesas.TIPOS.de("guerreiro"))));
+        assertSame(Mesas.TIPOS.de("guerreiro"), ((Equipado) pilha.sem(item -> item instanceof ComFita)).dentro);
     }
 
     @Test
     void quemNaoLevaOItemContinuaOMesmoObjeto() {
-        Tipo pilha = new ComFita(Tipos.de("guerreiro"));
+        Tipo pilha = new ComFita(Mesas.TIPOS.de("guerreiro"));
         assertSame(pilha, pilha.sem(item -> item instanceof ComFogo));
     }
 
@@ -103,10 +103,11 @@ class EquipadoTest {
         Jogo jogo = RegrasTest.mesa("######", "#~...#", "######");
         jogo.adicionar("guerreiro", "Ana", 1, 1);
         jogo.adicionar("goblin", "G1", 2, 1);
-        jogo.regra.set(0, new ComFogo(jogo.tipoDe(0)));
+        Tipo ana = jogo.tipoDe(0);
+        jogo.regra.set(0, new ComFogo(ana));
         assertFalse(jogo.maoLivre(0));
         assertTrue(RegrasTest.turno(jogo).contains("a água apaga a espada de Ana\n"));
         assertTrue(jogo.maoLivre(0));
-        assertSame(Tipos.de("guerreiro"), jogo.tipoDe(0));
+        assertSame(ana, jogo.tipoDe(0));
     }
 }

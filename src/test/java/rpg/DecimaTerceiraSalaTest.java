@@ -3,19 +3,16 @@ package rpg;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 
-import java.nio.file.Path;
 import java.util.Random;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.io.TempDir;
 
 /** A décima terceira sala, a galeria da lama, em que a Mariana desce com o grupo. */
 class DecimaTerceiraSalaTest {
-    static final Path PASTA = Path.of("campanha/sala-13");
+    static final String SALA = "sala-13";
 
     static Jogo sala(long semente, Diario diario) throws Exception {
-        Jogo jogo = new Jogo(new Sorteio(new Random(semente)), new Cofre(Cofre.CHEIO), diario);
-        jogo.chao = Mapas.daSala(PASTA);
-        jogo.carregarCampanha(PASTA.resolve("campanha.txt"));
+        Jogo jogo = Mesas.nova(new Sorteio(new Random(semente)), new Cofre(Cofre.CHEIO), diario);
+        jogo.abrirSala(SALA);
         return jogo;
     }
 
@@ -23,7 +20,7 @@ class DecimaTerceiraSalaTest {
     void decimaTerceiraSalaComSementeTres() throws Exception {
         String texto = JogoTest.capturar(() -> {
             try {
-                sala(3, new Diario()).batalha(30);
+                sala(3, Mesas.falante()).batalha(30);
             } catch (Exception e) {
                 throw new AssertionError(e);
             }
@@ -60,12 +57,10 @@ class DecimaTerceiraSalaTest {
     }
 
     @Test
-    void aBatalhaDaSalaSeGravaESeReve(@TempDir Path pasta) throws Exception {
-        Partida partida = Partida.abrir("sala-13", 3);
+    void aBatalhaDaSalaSeGravaESeReve() throws Exception {
+        Partida partida = Partida.abrir(Mesas.CADERNO, "sala-13", 3);
         while (!partida.acabou()) partida.rodada();
-        Path gravacao = pasta.resolve("batalha.jogadas");
-        partida.gravar(gravacao);
-        Partida revista = Partida.rever("sala-13", gravacao);
+        Partida revista = Partida.rever(Mesas.CADERNO, "sala-13", partida.jogadas());
         while (!revista.vez().isEmpty() || !revista.acabou()) { }
         assertEquals(partida.diario(), revista.diario());
     }

@@ -3,20 +3,17 @@ package rpg;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.List;
 import java.util.Random;
 import org.junit.jupiter.api.Test;
 
 /** A nona página, a do campo de cima, com o mapa que chegou no tabuleiro do livro 1. */
 class NonaSalaTest {
-    static final Path PASTA = Path.of("campanha/sala-9");
+    static final String SALA = "sala-9";
 
     static Jogo sala(long semente) throws Exception {
-        Jogo jogo = new Jogo(new Sorteio(new Random(semente)));
-        jogo.chao = Mapas.daSala(PASTA);
-        jogo.carregarCampanha(PASTA.resolve("campanha.txt"));
+        Jogo jogo = Mesas.nova(new Sorteio(new Random(semente)));
+        jogo.abrirSala(SALA);
         return jogo;
     }
 
@@ -36,19 +33,19 @@ class NonaSalaTest {
     /** O arquivo antigo não muda: quem muda é o tabuleiro na memória, e o giz guarda outro. */
     @Test
     void quemVoltaParaOGizEncontraAJarraNoPaiol() throws Exception {
-        List<String> arquivo = Files.readAllLines(PASTA.resolve("mapa-antigo.txt"));
+        List<String> arquivo = Mesas.CADERNO.exigir(SALA, "mapa-antigo.txt");
         Jogo jogo = sala(7);
         Marca giz = new Marca(jogo);
         JogoTest.capturar(() -> jogo.batalha(30));
         assertEquals('.', jogo.chao.em(2, 4));
         assertEquals('o', giz.voltar().chao.em(2, 4));
-        assertEquals(arquivo, Files.readAllLines(PASTA.resolve("mapa-antigo.txt")));
+        assertEquals(arquivo, Mesas.CADERNO.exigir(SALA, "mapa-antigo.txt"));
     }
 
     @Test
     void asOutrasSalasContinuamNoTexto() throws Exception {
-        assertInstanceOf(MapaAntigo.class, Mapas.daSala(PASTA));
-        assertInstanceOf(ChaoDeTexto.class, Mapas.daSala(Path.of("campanha/sala-8")));
-        assertInstanceOf(ChaoDeTexto.class, Mapas.daSala(Path.of("campanha")));
+        assertInstanceOf(MapaAntigo.class, Mapas.daSala(Mesas.CADERNO, SALA));
+        assertInstanceOf(ChaoDeTexto.class, Mapas.daSala(Mesas.CADERNO, "sala-8"));
+        assertInstanceOf(ChaoDeTexto.class, Mapas.daSala(Mesas.CADERNO, ""));
     }
 }

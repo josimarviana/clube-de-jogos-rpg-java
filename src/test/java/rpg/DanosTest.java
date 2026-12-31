@@ -5,8 +5,6 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
@@ -46,7 +44,7 @@ class DanosTest {
     void asTrintaCasasDaPaginaQuinze(Elemento golpe, Efeito comum, Efeito osso, Efeito pedra, Efeito ferro, Efeito fogo, Efeito gelo) {
         List<Efeito> esperados = List.of(comum, osso, pedra, ferro, fogo, gelo);
         for (Materia alvo : Materia.values()) {
-            assertSame(esperados.get(alvo.ordinal()), Danos.DA_CAMPANHA.de(golpe, alvo), golpe + " em " + alvo);
+            assertSame(esperados.get(alvo.ordinal()), Mesas.DANOS.de(golpe, alvo), golpe + " em " + alvo);
         }
     }
 
@@ -57,7 +55,7 @@ class DanosTest {
     @ParameterizedTest
     @CsvSource({"labareda, FOGO", "geada, GELO", "granito, PEDRA", "bigorna, FERRO", "tatu, OSSO", "goblin, COMUM",
         "guerreiro, COMUM", "fidalga, COMUM"})
-    void cadaTipoTemASuaMateria(String tipo, Materia materia) { assertSame(materia, Tipos.de(tipo).materia()); }
+    void cadaTipoTemASuaMateria(String tipo, Materia materia) { assertSame(materia, Mesas.TIPOS.de(tipo).materia()); }
 
     // ---- casos de limite
     @ParameterizedTest
@@ -66,8 +64,8 @@ class DanosTest {
 
     @Test
     void aRaivaEntraAntesDaTabela() {
-        assertEquals(12, Regras.dano(new Golpe("laço de gelo", 4, Elemento.GELO), true, Tipos.de("granito")));
-        assertEquals(3, Regras.dano(new Golpe("laço de gelo", 4, Elemento.GELO), true, Tipos.de("labareda")));
+        assertEquals(12, Regras.dano(Mesas.DANOS, new Golpe("laço de gelo", 4, Elemento.GELO), true, Mesas.TIPOS.de("granito")));
+        assertEquals(3, Regras.dano(Mesas.DANOS, new Golpe("laço de gelo", 4, Elemento.GELO), true, Mesas.TIPOS.de("labareda")));
     }
 
     @Test
@@ -77,13 +75,13 @@ class DanosTest {
                 "fogo;dobro;normal;dobro;metade;nada;normal", "magia;normal;normal;metade;normal;normal;normal",
                 "comum;normal;normal;normal;metade;nada;normal"));
         for (Elemento golpe : Elemento.values()) {
-            for (Materia alvo : Materia.values()) assertSame(Danos.DA_CAMPANHA.de(golpe, alvo), danos.de(golpe, alvo));
+            for (Materia alvo : Materia.values()) assertSame(Mesas.DANOS.de(golpe, alvo), danos.de(golpe, alvo));
         }
     }
 
     @Test
-    void oArquivoDaCampanhaEAPagina() throws Exception {
-        List<String> semComentario = Files.readAllLines(Path.of("campanha", "danos.txt")).stream()
+    void oCadernoTemAPagina() {
+        List<String> semComentario = Mesas.CADERNO.exigir("", "danos.txt").stream()
                 .filter(l -> !l.startsWith("#")).toList();
         assertEquals(INTEIRA, semComentario);
     }

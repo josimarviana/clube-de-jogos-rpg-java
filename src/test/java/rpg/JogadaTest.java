@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class JogadaTest {
     /** A Ana do lado do goblin, e a Carla longe: a primeira vez é da Ana, que joga um dado só. */
     static Jogo mesa(Dado dado) {
-        Jogo jogo = new Jogo(dado, new Cofre(Cofre.CHEIO), new Diario(linha -> { }));
+        Jogo jogo = Mesas.nova(dado, new Cofre(Cofre.CHEIO), new Diario(linha -> { }));
         jogo.chao = new ChaoDeTexto(List.of("#######", "#.....#", "#.....#", "#######"));
         jogo.adicionar("guerreiro", "Ana", 1, 1);
         jogo.adicionar("goblin", "G1", 2, 1);

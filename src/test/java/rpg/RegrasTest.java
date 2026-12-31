@@ -12,7 +12,7 @@ import org.junit.jupiter.api.Test;
 class RegrasTest {
 
     static Jogo mesa(String... mapa) {
-        Jogo jogo = new Jogo(new Sorteio(new Random(7)));
+        Jogo jogo = Mesas.nova(new Sorteio(new Random(7)));
         jogo.chao = new ChaoDeTexto(List.of(mapa));
         return jogo;
     }
@@ -86,19 +86,19 @@ class RegrasTest {
     @Test
     void aRaivaSomaAntesDeAPedraDividir() {
         Golpe golpe = new Golpe("espada", 5, Elemento.COMUM);
-        assertEquals(2, Regras.dano(golpe, false, Tipos.de("pedra")));
-        assertEquals(3, Regras.dano(golpe, true, Tipos.de("pedra")));
+        assertEquals(2, Regras.dano(Mesas.DANOS, golpe, false, Mesas.TIPOS.de("pedra")));
+        assertEquals(3, Regras.dano(Mesas.DANOS, golpe, true, Mesas.TIPOS.de("pedra")));
     }
 
     @Test
     void quemNaoAcertouNaoGanhaRaiva() {
-        assertEquals(0, Regras.dano(new Golpe("", 0, Elemento.COMUM), true, Tipos.de("goblin")));
+        assertEquals(0, Regras.dano(Mesas.DANOS, new Golpe("", 0, Elemento.COMUM), true, Mesas.TIPOS.de("goblin")));
     }
 
     @Test
     void oEsqueletoSoSenteAMagia() {
-        assertEquals(0, Regras.dano(new Golpe("espada", 9, Elemento.COMUM), true, Tipos.de("esqueleto")));
-        assertEquals(9, Regras.dano(new Golpe("magia", 9, Elemento.MAGIA), false, Tipos.de("esqueleto")));
+        assertEquals(0, Regras.dano(Mesas.DANOS, new Golpe("espada", 9, Elemento.COMUM), true, Mesas.TIPOS.de("esqueleto")));
+        assertEquals(9, Regras.dano(Mesas.DANOS, new Golpe("magia", 9, Elemento.MAGIA), false, Mesas.TIPOS.de("esqueleto")));
     }
 
     // ---- casos estranhos: o que o jogo faz hoje, mesmo que pareça errado

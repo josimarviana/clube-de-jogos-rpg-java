@@ -5,7 +5,6 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import java.nio.file.NoSuchFileException;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
@@ -14,7 +13,7 @@ import org.junit.jupiter.api.Test;
 class PartidaTest {
     static final int VITORIA = 12;   // com esta semente, os heróis vencem a décima sala
 
-    static Partida abrir() throws Exception { return Partida.abrir("sala-10", VITORIA); }
+    static Partida abrir() throws Exception { return Partida.abrir(Mesas.CADERNO, "sala-10", VITORIA); }
 
     static List<String> jogarTudo(Partida partida) {
         List<String> linhas = new ArrayList<>();
@@ -124,7 +123,7 @@ class PartidaTest {
 
     @Test
     void quemNaoEntrouNoMapaNaoApareceNoQuadro() throws Exception {
-        Quadro entrada = Partida.abrir("", 7).quadro();
+        Quadro entrada = Partida.abrir(Mesas.CADERNO, "", 7).quadro();
         assertTrue(entrada.pessoas().stream().noneMatch(p -> p.nome().equals("Mariana")));
         assertEquals(7, entrada.pessoas().size());
     }
@@ -152,7 +151,7 @@ class PartidaTest {
 
     @Test
     void salaENomeQueNaoExistem() throws Exception {
-        assertThrows(NoSuchFileException.class, () -> Partida.abrir("sala-99", 7));
+        assertThrows(IllegalArgumentException.class, () -> Partida.abrir(Mesas.CADERNO, "sala-99", 7));
         var erro = assertThrows(IllegalArgumentException.class, () -> abrir().previsao("Bruno"));
         assertEquals("ninguém se chama Bruno", erro.getMessage());
     }

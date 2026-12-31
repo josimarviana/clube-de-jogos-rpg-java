@@ -4,7 +4,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import java.nio.file.Path;
 import java.util.Random;
 import org.junit.jupiter.api.Test;
 
@@ -14,9 +13,9 @@ class FerroTest {
     // ---- casos normais
     @Test
     void oFogoAmoleceEAMagiaEscorre() {
-        assertEquals(6, Regras.dano(new Golpe("espada", 6, Elemento.COMUM), false, Tipos.de("ferro")));
-        assertEquals(12, Regras.dano(new Golpe("espada de fogo", 6, Elemento.FOGO), false, Tipos.de("ferro")));
-        assertEquals(3, Regras.dano(new Golpe("magia", 6, Elemento.MAGIA), false, Tipos.de("ferro")));
+        assertEquals(6, Regras.dano(Mesas.DANOS, new Golpe("espada", 6, Elemento.COMUM), false, Mesas.TIPOS.de("ferro")));
+        assertEquals(12, Regras.dano(Mesas.DANOS, new Golpe("espada de fogo", 6, Elemento.FOGO), false, Mesas.TIPOS.de("ferro")));
+        assertEquals(3, Regras.dano(Mesas.DANOS, new Golpe("magia", 6, Elemento.MAGIA), false, Mesas.TIPOS.de("ferro")));
     }
 
     @Test
@@ -32,9 +31,8 @@ class FerroTest {
 
     @Test
     void segundaSalaComSementeSete() throws Exception {
-        Jogo jogo = new Jogo(new Sorteio(new Random(7)));
-        jogo.carregarMapa(Path.of("campanha/sala-2/mapa.txt"));
-        jogo.carregarCampanha(Path.of("campanha/sala-2/campanha.txt"));
+        Jogo jogo = Mesas.nova(new Sorteio(new Random(7)));
+        jogo.abrirSala("sala-2");
         String texto = JogoTest.capturar(() -> jogo.batalha(30));
         Aprovacao.confere("sala-2-semente-7", Aprovacao.semRelogio(texto));
     }

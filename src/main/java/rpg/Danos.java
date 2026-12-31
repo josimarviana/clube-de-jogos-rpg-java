@@ -1,9 +1,5 @@
 package rpg;
 
-import java.io.IOException;
-import java.io.UncheckedIOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Locale;
@@ -11,21 +7,13 @@ import java.util.Map;
 
 /** A tabela da página 15: o que cada golpe faz em cada matéria. Lida inteira antes de a batalha começar. */
 class Danos {
-    static final Danos DA_CAMPANHA = abrir(Path.of("campanha", "danos.txt"));
-
     private final Map<Elemento, Map<Materia, Efeito>> tabela;
 
     private Danos(Map<Elemento, Map<Materia, Efeito>> tabela) { this.tabela = tabela; }
 
-    Efeito de(Elemento golpe, Materia alvo) { return tabela.get(golpe).get(alvo); }
+    static Danos doCaderno(Caderno caderno) { return ler(caderno.exigir("", "danos.txt")); }
 
-    private static Danos abrir(Path arquivo) {
-        try {
-            return ler(Files.readAllLines(arquivo));
-        } catch (IOException e) {
-            throw new UncheckedIOException(e);
-        }
-    }
+    Efeito de(Elemento golpe, Materia alvo) { return tabela.get(golpe).get(alvo); }
 
     /** A primeira linha diz as matérias; cada uma das outras, um golpe. Casa vazia, repetida ou que falta não passa. */
     static Danos ler(List<String> linhas) {

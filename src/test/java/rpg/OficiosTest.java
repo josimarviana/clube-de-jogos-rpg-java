@@ -12,7 +12,7 @@ class OficiosTest {
     static final Dado SEMPRE_O_MENOR = (menor, maior) -> menor;
 
     static Jogo mesa(String chao) {
-        Jogo jogo = new Jogo(SEMPRE_O_MENOR);
+        Jogo jogo = Mesas.nova(SEMPRE_O_MENOR);
         String parede = "#".repeat(chao.length());
         jogo.chao = new ChaoDeTexto(List.of(parede, chao, parede));
         return jogo;

@@ -5,51 +5,47 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import java.nio.file.Files;
-import java.nio.file.Path;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.io.TempDir;
 
 /** Os jeitos na mesa: a linha da campanha, a troca no meio da batalha e a vez de cada um. */
 class JeitosTest {
-    static Jogo daPagina(Path pasta, String linhas) throws Exception {
-        Path campanha = pasta.resolve("campanha.txt");
-        Files.writeString(campanha, "goblin;G1;5;1\ngoblin;G2;6;1\nguerreiro;Ana;1;1\n" + linhas);
+    static Jogo daPagina(String linhas) {
+        String campanha = "goblin;G1;5;1\ngoblin;G2;6;1\nguerreiro;Ana;1;1\n" + linhas;
         Jogo jogo = RegrasTest.mesa();
-        jogo.carregarCampanha(campanha);
+        jogo.carregarCampanha(campanha.lines().toList());
         return jogo;
     }
 
     @Test
-    void quemNaoTemJeitoEscritoCaca(@TempDir Path pasta) throws Exception {
-        Jogo jogo = daPagina(pasta, "");
+    void quemNaoTemJeitoEscritoCaca() {
+        Jogo jogo = daPagina("");
         for (Jeito jeito : jogo.jeito) assertEquals(new Caca(), jeito);
     }
 
     @Test
-    void aLinhaDaCampanhaDaOJeito(@TempDir Path pasta) throws Exception {
-        Jogo jogo = daPagina(pasta, "jeito;G1;caça;foge\njeito;G2;guarda\n");
+    void aLinhaDaCampanhaDaOJeito() {
+        Jogo jogo = daPagina("jeito;G1;caça;foge\njeito;G2;guarda\n");
         assertEquals(new AteFerir(new Caca(), new Foge()), jogo.jeito.get(0));
         assertEquals(new Guarda(new Casa(6, 1)), jogo.jeito.get(1));   // o posto é a casa em que ele começa
         assertEquals(new Caca(), jogo.jeito.get(2));
     }
 
     @Test
-    void umaLinhaServeParaVarios(@TempDir Path pasta) throws Exception {
-        Jogo jogo = daPagina(pasta, "jeito;G1, G2;mira\n");
+    void umaLinhaServeParaVarios() {
+        Jogo jogo = daPagina("jeito;G1, G2;mira\n");
         assertEquals(new Mira(), jogo.jeito.get(0));
         assertEquals(new Mira(), jogo.jeito.get(1));
     }
 
     @Test
-    void jeitoDesconhecidoParaComALinha(@TempDir Path pasta) {
-        IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () -> daPagina(pasta, "jeito;G1;esperto\n"));
+    void jeitoDesconhecidoParaComALinha() {
+        IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () -> daPagina("jeito;G1;esperto\n"));
         assertEquals("campanha.txt, linha 4: jeito desconhecido: esperto", e.getMessage());
     }
 
     @Test
-    void jeitoDeQuemNaoExisteParaComALinha(@TempDir Path pasta) {
-        IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () -> daPagina(pasta, "jeito;G9;mira\n"));
+    void jeitoDeQuemNaoExisteParaComALinha() {
+        IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () -> daPagina("jeito;G9;mira\n"));
         assertEquals("campanha.txt, linha 4: ninguém se chama G9", e.getMessage());
     }
 

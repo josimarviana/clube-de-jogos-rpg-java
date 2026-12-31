@@ -8,9 +8,10 @@ Aqui você recebe um jogo **pronto e mal arrumado**: o protótipo do Bruno, um R
 
 | Pasta | O que é |
 |---|---|
-| `src/main/java/rpg/` | o jogo: `Jogo` conduz a batalha; `Regras` faz as contas, `Tela` desenha, `Diario` registra e `Chao` cuida do mapa (aula 4). Cada tipo de personagem é uma classe que estende `Tipo`, e `Tipos` tem a lista (aula 5). `Dado`, `Alvo` e `Queda` são interfaces pequenas: o jogo só conhece o pedido, e `Sorteio`, `AlvoNaMesa` e `QuedaNaMesa` o cumprem (aula 6). `Ficha` guarda os números de um guardião, e `Fabrica` escolhe a classe dele (aula 7). `Heroi` é um herói pronto, `Heroi.Montagem` o monta, e `Oficios` tem as sete receitas (aula 8). `Marca` guarda uma cópia do jogo, para voltar a ela, e cada mesa tem o seu `Cofre` (aula 9). `Equipado` é uma camada por cima de um personagem, `ComFogo`, `ComAnel` e `ComBencao` são os itens, e `Itens` os empilha pelo nome (aula 10). `Parte` é uma pessoa (`Um`) ou um grupo (`Grupo`), e `Esquadroes` monta as árvores que a página pede (aula 11). `Chao` é o que o jogo pergunta ao mapa: `ChaoDeTexto` responde com o texto das salas, `MapaAntigo` traduz o tabuleiro das damas, e `Mapas` escolhe entre os dois (aula 12). `Partida` é a porta do motor: quem está fora do pacote só enxerga ela e o que sai por ela, `Quadro` e `Previsao` (aula 13). Cada personagem está num `Estado`: `Pronto`, `DeTocaia`, `Atordoado` ou `Caido`. O estado joga a vez e diz qual vem depois; `Vez` é o que ele pode pedir à mesa, e `VezNaMesa` cumpre (aula 14). `Jeito` decide a vez de cada um: olha a mesa pelo `Olhar` e devolve um `Plano`, que a mesa cumpre; `Caca`, `Mira`, `Foge`, `Guarda` e `AteFerir` são os jeitos, e `Jeitos` os acha pelo nome escrito na campanha (aula 16). `Evento` é algo que já aconteceu; quem é `Ouvinte` assina na `Partida`, recebe uma `Assinatura` para fechar, e o `Mural` repassa cada evento a todos (aula 17). `VezNaMesa` tem o roteiro da vez, um só para todos; `VezDeHeroi`, `VezDeGuardiao` e `VezDaFidalga` preenchem as partes que mudam (aula 18). `Golpe` diz do que é feito (`Elemento`), cada tipo diz do que é feito (`Materia`), e `Danos` lê em `campanha/danos.txt` o que um faz no outro (`Efeito`); `ComTempera` é a arma temperada no gelo ou na pedra (aula 19). `Arraial` sabe o que acende cada casa, e o `Quadro` leva a rua, o diário e o lugar de cada um para quem desenha (aula 20). |
+| `src/main/java/rpg/` | o jogo: `Jogo` conduz a batalha; `Regras` faz as contas, `Tela` desenha, `Diario` registra e `Chao` cuida do mapa (aula 4). Cada tipo de personagem é uma classe que estende `Tipo`, e `Tipos` tem a lista (aula 5). `Dado`, `Alvo` e `Queda` são interfaces pequenas: o jogo só conhece o pedido, e `Sorteio`, `AlvoNaMesa` e `QuedaNaMesa` o cumprem (aula 6). `Ficha` guarda os números de um guardião, e `Fabrica` escolhe a classe dele (aula 7). `Heroi` é um herói pronto, `Heroi.Montagem` o monta, e `Oficios` tem as sete receitas (aula 8). `Marca` guarda uma cópia do jogo, para voltar a ela, e cada mesa tem o seu `Cofre` (aula 9). `Equipado` é uma camada por cima de um personagem, `ComFogo`, `ComAnel` e `ComBencao` são os itens, e `Itens` os empilha pelo nome (aula 10). `Parte` é uma pessoa (`Um`) ou um grupo (`Grupo`), e `Esquadroes` monta as árvores que a página pede (aula 11). `Chao` é o que o jogo pergunta ao mapa: `ChaoDeTexto` responde com o texto das salas, `MapaAntigo` traduz o tabuleiro das damas, e `Mapas` escolhe entre os dois (aula 12). `Partida` é a porta do motor: quem está fora do pacote só enxerga ela e o que sai por ela, `Quadro` e `Previsao` (aula 13). Cada personagem está num `Estado`: `Pronto`, `DeTocaia`, `Atordoado` ou `Caido`. O estado joga a vez e diz qual vem depois; `Vez` é o que ele pode pedir à mesa, e `VezNaMesa` cumpre (aula 14). `Jeito` decide a vez de cada um: olha a mesa pelo `Olhar` e devolve um `Plano`, que a mesa cumpre; `Caca`, `Mira`, `Foge`, `Guarda` e `AteFerir` são os jeitos, e `Jeitos` os acha pelo nome escrito na campanha (aula 16). `Evento` é algo que já aconteceu; quem é `Ouvinte` assina na `Partida`, recebe uma `Assinatura` para fechar, e o `Mural` repassa cada evento a todos (aula 17). `VezNaMesa` tem o roteiro da vez, um só para todos; `VezDeHeroi`, `VezDeGuardiao` e `VezDaFidalga` preenchem as partes que mudam (aula 18). `Golpe` diz do que é feito (`Elemento`), cada tipo diz do que é feito (`Materia`), e `Danos` lê em `campanha/danos.txt` o que um faz no outro (`Efeito`); `ComTempera` é a arma temperada no gelo ou na pedra (aula 19). `Arraial` sabe o que acende cada casa, e o `Quadro` leva a rua, o diário e o lugar de cada um para quem desenha (aula 20). `Caderno` é o que o jogo pede à campanha, e nenhuma classe daqui abre arquivo; `Batalha` joga tudo de uma vez, e `Fonte`, com `Fontes`, é o que acende uma lamparina (aula 21). |
+| `src/main/java/arquivos/` | quem guarda o caderno: `CadernoEmPasta` lê a pasta `campanha/`, `CadernoNoPacote` lê a cópia que viaja com as classes, e `Cadernos` escolhe um dos dois (aula 21) |
 | `src/main/java/controle/` | `Pedido` é o que se pode pedir, e `Controle` vê se cabe agora e passa ao motor. Não desenha nem escreve: serve ao painel e à janela (aula 20) |
-| `src/main/java/tela/` | o painel, que joga uma rodada por vez no terminal. Do motor, só conhece a `Partida` (aula 13). Desfaz uma vez, refaz igual e grava as jogadas (aula 15). As `Barras` e o `Sino` não perguntam nada durante a batalha: escutam (aula 17) |
+| `src/main/java/tela/` | `Corrida` joga a batalha de uma vez; até a aula 20, era o `rpg.Main`. O painel joga uma rodada por vez no terminal. Do motor, só conhece a `Partida` (aula 13). Desfaz uma vez, refaz igual e grava as jogadas (aula 15). As `Barras` e o `Sino` não perguntam nada durante a batalha: escutam (aula 17) |
 | `gui/` | a janela do jogo, em JavaFX, com `pom.xml` próprio: `Cena` mostra o arraial e a sala, `Comandos` transforma o clique em pedido, e `Programa` abre tudo (aula 20). Veja o [README dela](gui/README.md) |
 | `src/main/java/damas/` | o tabuleiro do livro 1, passado de C++ para Java. Ele não conhece o RPG, e o RPG não mexe nele (aula 12) |
 | `campanha/` | o mapa e os personagens da entrada da mina, a primeira página das *Crônicas do Córrego Rico* |
@@ -40,24 +41,26 @@ Você precisa do JDK 21. O Maven vem junto, no `mvnw` (no Windows, `mvnw.cmd`).
 
 ```bash
 ./mvnw -q compile
-java -cp target/classes rpg.Main           # a entrada da mina
-java -cp target/classes rpg.Main sala-1    # a primeira sala
-java -cp target/classes rpg.Main sala-2    # a segunda
-java -cp target/classes rpg.Main sala-3    # a terceira
-java -cp target/classes rpg.Main sala-4    # a quarta
-java -cp target/classes rpg.Main sala-5    # a quinta
-java -cp target/classes rpg.Main sala-6    # a sexta
-java -cp target/classes rpg.Main sala-7    # a sétima
-java -cp target/classes rpg.Main sala-8    # a oitava
-java -cp target/classes rpg.Main sala-9    # a nona, no mapa antigo
-java -cp target/classes rpg.Main sala-10   # a décima, a vereda de noite
-java -cp target/classes rpg.Main sala-11   # a décima primeira, a tocaia
-java -cp target/classes rpg.Main sala-12   # a décima segunda, a coluna-mestra
-java -cp target/classes rpg.Main sala-13   # a décima terceira, a galeria da lama
-java -cp target/classes rpg.Main sala-14   # a décima quarta, a última parede
-java -cp target/classes rpg.Main sala-3 7  # a terceira, com a semente 7: sempre a mesma batalha
-java -cp target/classes rpg.Main sala-6 14 10  # a sexta, semente 14, com até dez tentativas
+java -cp target/classes tela.Corrida           # a entrada da mina
+java -cp target/classes tela.Corrida sala-1    # a primeira sala
+java -cp target/classes tela.Corrida sala-2    # a segunda
+java -cp target/classes tela.Corrida sala-3    # a terceira
+java -cp target/classes tela.Corrida sala-4    # a quarta
+java -cp target/classes tela.Corrida sala-5    # a quinta
+java -cp target/classes tela.Corrida sala-6    # a sexta
+java -cp target/classes tela.Corrida sala-7    # a sétima
+java -cp target/classes tela.Corrida sala-8    # a oitava
+java -cp target/classes tela.Corrida sala-9    # a nona, no mapa antigo
+java -cp target/classes tela.Corrida sala-10   # a décima, a vereda de noite
+java -cp target/classes tela.Corrida sala-11   # a décima primeira, a tocaia
+java -cp target/classes tela.Corrida sala-12   # a décima segunda, a coluna-mestra
+java -cp target/classes tela.Corrida sala-13   # a décima terceira, a galeria da lama
+java -cp target/classes tela.Corrida sala-14   # a décima quarta, a última parede
+java -cp target/classes tela.Corrida sala-3 7  # a terceira, com a semente 7: sempre a mesma batalha
+java -cp target/classes tela.Corrida sala-6 14 10  # a sexta, semente 14, com até dez tentativas
 ```
+
+Estes comandos funcionam de qualquer pasta, com o caminho inteiro até `target/classes`. Se houver uma pasta `campanha` onde você está, vale a dela; senão, vale a que veio com as classes (aula 21).
 
 Para jogar na janela, com o arraial em cima (aula 20):
 

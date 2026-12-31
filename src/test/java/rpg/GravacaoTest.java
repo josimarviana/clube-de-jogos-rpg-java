@@ -5,30 +5,24 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import java.nio.file.Files;
-import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.io.TempDir;
 
 /** Aula 15: gravar as jogadas e rever a batalha sem a semente. */
 class GravacaoTest {
-    @TempDir Path pasta;
-
-    Path gravarTudo(String sala, long semente) throws Exception {
-        Partida partida = Partida.abrir(sala, semente);
+    static List<String> gravarTudo(String sala, long semente) throws Exception {
+        Partida partida = Partida.abrir(Mesas.CADERNO, sala, semente);
         DesfazerTest.ateOFim(partida);
-        Path arquivo = pasta.resolve(sala + ".jogadas");
-        partida.gravar(arquivo);
-        return arquivo;
+        return partida.jogadas();
     }
 
     // ---- caso normal
     @Test
     void reverDaAMesmaBatalhaSemASemente() throws Exception {
-        Partida jogada = Partida.abrir("sala-11", 9);
+        Partida jogada = Partida.abrir(Mesas.CADERNO, "sala-11", 9);
         DesfazerTest.ateOFim(jogada);
-        Partida revista = Partida.rever("sala-11", gravarTudo("sala-11", 9));
+        Partida revista = Partida.rever(Mesas.CADERNO, "sala-11", gravarTudo("sala-11", 9));
         DesfazerTest.ateOFim(revista);
         assertEquals(jogada.diario(), revista.diario());
         assertEquals(jogada.quadro(), revista.quadro());
@@ -36,7 +30,7 @@ class GravacaoTest {
 
     @Test
     void cadaLinhaEhUmaVez() throws Exception {
-        List<String> linhas = Files.readAllLines(gravarTudo("", 7));
+        List<String> linhas = gravarTudo("", 7);
         assertEquals("Ana;", linhas.get(0));       // a Ana anda e não alcança: não joga o dado
         assertEquals("Carla;8", linhas.get(1));    // a magia de 8 no esqueleto
         assertEquals("E1;", linhas.get(3));        // o esqueleto anda e não ataca
@@ -54,10 +48,10 @@ class GravacaoTest {
 
     @Test
     void oOleoTambemVaiNaGravacao() throws Exception {
-        Partida jogada = Partida.abrir("sala-8", 7);
+        Partida jogada = Partida.abrir(Mesas.CADERNO, "sala-8", 7);
         DesfazerTest.ateOFim(jogada);
         assertTrue(jogada.diario().stream().anyMatch(l -> l.contains("joga o óleo aceso")));
-        Partida revista = Partida.rever("sala-8", gravarTudo("sala-8", 7));
+        Partida revista = Partida.rever(Mesas.CADERNO, "sala-8", gravarTudo("sala-8", 7));
         DesfazerTest.ateOFim(revista);
         assertEquals(jogada.diario(), revista.diario());
     }
@@ -65,7 +59,7 @@ class GravacaoTest {
     // ---- casos de limite
     @Test
     void naRevistaDaParaDesfazerERever() throws Exception {
-        Partida revista = Partida.rever("sala-11", gravarTudo("sala-11", 9));
+        Partida revista = Partida.rever(Mesas.CADERNO, "sala-11", gravarTudo("sala-11", 9));
         DesfazerTest.ateARodada(revista, 9);
         Quadro nona = revista.quadro();
         revista.vez();
@@ -77,11 +71,9 @@ class GravacaoTest {
 
     @Test
     void aGravacaoQueParaNoMeioParaAli() throws Exception {
-        Partida partida = Partida.abrir("sala-11", 9);
+        Partida partida = Partida.abrir(Mesas.CADERNO, "sala-11", 9);
         DesfazerTest.ateARodada(partida, 5);
-        Path metade = pasta.resolve("metade.jogadas");
-        partida.gravar(metade);
-        Partida revista = Partida.rever("sala-11", metade);
+        Partida revista = Partida.rever(Mesas.CADERNO, "sala-11", partida.jogadas());
         DesfazerTest.ateOFim(revista);
         assertEquals(partida.quadro(), revista.quadro());
         assertFalse(revista.acabou());
@@ -90,40 +82,34 @@ class GravacaoTest {
 
     @Test
     void oQueFoiDesfeitoNaoSeGrava() throws Exception {
-        Partida partida = Partida.abrir("sala-11", 9);
+        Partida partida = Partida.abrir(Mesas.CADERNO, "sala-11", 9);
         DesfazerTest.ateARodada(partida, 9);
-        Path antes = pasta.resolve("antes.jogadas");
-        partida.gravar(antes);
+        List<String> antes = partida.jogadas();
         partida.vez();
         partida.desfazer();
-        Path depois = pasta.resolve("depois.jogadas");
-        partida.gravar(depois);
-        assertEquals(Files.readAllLines(antes), Files.readAllLines(depois));
+        assertEquals(antes, partida.jogadas());
     }
 
     // ---- casos inválidos
     @Test
     void aGravacaoDeOutraSala() throws Exception {
-        Path entrada = gravarTudo("", 7);
-        var erro = assertThrows(IllegalArgumentException.class, () -> Partida.rever("sala-11", entrada));
-        assertTrue(erro.getMessage().startsWith(".jogadas, linha 1: a vez era de "), erro.getMessage());
+        List<String> entrada = gravarTudo("", 7);
+        var erro = assertThrows(IllegalArgumentException.class, () -> Partida.rever(Mesas.CADERNO, "sala-11", entrada));
+        assertTrue(erro.getMessage().startsWith("linha 1: a vez era de "), erro.getMessage());
     }
 
     @Test
     void umNumeroMexidoNaGravacao() throws Exception {
-        Path arquivo = gravarTudo("", 7);
-        List<String> linhas = Files.readAllLines(arquivo);
+        List<String> linhas = new ArrayList<>(gravarTudo("", 7));
         linhas.set(1, "Carla;99");
-        Files.write(arquivo, linhas);
-        var erro = assertThrows(IllegalArgumentException.class, () -> Partida.rever("", arquivo));
-        assertEquals(".jogadas, linha 2: a jogada de Carla tem 99 onde o dado vai de 3 a 10", erro.getMessage());
+        var erro = assertThrows(IllegalArgumentException.class, () -> Partida.rever(Mesas.CADERNO, "", linhas));
+        assertEquals("linha 2: a jogada de Carla tem 99 onde o dado vai de 3 a 10", erro.getMessage());
     }
 
     @Test
     void linhaQueNaoEhJogada() throws Exception {
-        Path arquivo = pasta.resolve("torta.jogadas");
-        Files.write(arquivo, List.of("# a entrada da mina", "Ana", "Carla;oito"));
-        var erro = assertThrows(IllegalArgumentException.class, () -> Partida.rever("", arquivo));
-        assertEquals("torta.jogadas, linha 2: a jogada precisa de quem e dos números: Ana", erro.getMessage());
+        List<String> linhas = List.of("# a entrada da mina", "Ana", "Carla;oito");
+        var erro = assertThrows(IllegalArgumentException.class, () -> Partida.rever(Mesas.CADERNO, "", linhas));
+        assertEquals("linha 2: a jogada precisa de quem e dos números: Ana", erro.getMessage());
     }
 }

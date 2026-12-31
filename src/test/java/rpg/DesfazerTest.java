@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 
 /** Aula 15: voltar uma vez e ver de novo, pela porta do motor. A sala da tocaia, com a semente da Carla. */
 class DesfazerTest {
-    static Partida abrir() throws Exception { return Partida.abrir("sala-11", 9); }
+    static Partida abrir() throws Exception { return Partida.abrir(Mesas.CADERNO, "sala-11", 9); }
 
     /** Joga rodadas até chegar lá, até a batalha acabar ou até a gravação parar de andar. */
     static void ateARodada(Partida partida, int rodada) {
@@ -94,7 +94,7 @@ class DesfazerTest {
     }
 
     @Test
-    void voltarAoGizComecaUmaHistoriaNova(@org.junit.jupiter.api.io.TempDir java.nio.file.Path pasta) throws Exception {
+    void voltarAoGizComecaUmaHistoriaNova() throws Exception {
         Partida partida = abrir();
         ateARodada(partida, 7);
         partida.riscarGiz();
@@ -102,9 +102,7 @@ class DesfazerTest {
         partida.desfazer();
         partida.voltarAoGiz();   // a tentativa abandonada sai inteira, feitas e desfeitas
         ateOFim(partida);
-        java.nio.file.Path arquivo = pasta.resolve("giz.jogadas");
-        partida.gravar(arquivo);
-        Partida revista = Partida.rever("sala-11", arquivo);
+        Partida revista = Partida.rever(Mesas.CADERNO, "sala-11", partida.jogadas());
         ateOFim(revista);
         assertEquals(partida.diario(), revista.diario());
     }

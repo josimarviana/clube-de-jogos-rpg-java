@@ -5,20 +5,17 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import java.nio.file.Files;
-import java.nio.file.Path;
+import java.util.List;
 import java.util.Random;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.io.TempDir;
 
 /** A décima primeira página, a da tocaia na boca da mina. */
 class DecimaPrimeiraSalaTest {
-    static final Path PASTA = Path.of("campanha/sala-11");
+    static final String SALA = "sala-11";
 
     static Jogo sala(long semente) throws Exception {
-        Jogo jogo = new Jogo(new Sorteio(new Random(semente)));
-        jogo.chao = Mapas.daSala(PASTA);
-        jogo.carregarCampanha(PASTA.resolve("campanha.txt"));
+        Jogo jogo = Mesas.nova(new Sorteio(new Random(semente)));
+        jogo.abrirSala(SALA);
         return jogo;
     }
 
@@ -95,9 +92,8 @@ class DecimaPrimeiraSalaTest {
     }
 
     @Test
-    void tocaiaDeQuemNaoExiste(@TempDir Path pasta) throws Exception {
-        Path campanha = pasta.resolve("campanha.txt");
-        Files.writeString(campanha, "vaqueira;Vaqueira;1;1\ntocaia;Vaqueira, Ninguém\n");
+    void tocaiaDeQuemNaoExiste() {
+        List<String> campanha = List.of("vaqueira;Vaqueira;1;1", "tocaia;Vaqueira, Ninguém");
         Jogo jogo = RegrasTest.mesa();
         IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () -> jogo.carregarCampanha(campanha));
         assertEquals("campanha.txt, linha 2: ninguém se chama Ninguém", e.getMessage());

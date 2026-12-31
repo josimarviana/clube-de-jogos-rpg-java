@@ -7,10 +7,10 @@ class Regras {
     /** Menos de um terço da vida: luta com raiva e bebe a poção. */
     static boolean malFerido(int vida, int cheia) { return vida * 3 < cheia; }
 
-    /** Quanto o golpe tira de quem o recebe. */
-    static int dano(Golpe golpe, boolean comRaiva, Tipo alvo) {
+    /** Quanto o golpe tira de quem o recebe, pela tabela da campanha. */
+    static int dano(Danos tabela, Golpe golpe, boolean comRaiva, Tipo alvo) {
         int dano = golpe.dano();
         if (dano > 0 && comRaiva) dano = dano + 2;
-        return Danos.DA_CAMPANHA.de(golpe.elemento(), alvo.materia()).em(dano);
+        return tabela.de(golpe.elemento(), alvo.materia()).em(dano);
     }
 }

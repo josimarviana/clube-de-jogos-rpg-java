@@ -1,8 +1,5 @@
 package rpg;
 
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Deque;
@@ -20,30 +17,29 @@ public final class Partida {
     private final Deque<Jogada> feitas = new ArrayDeque<>();      // a última feita fica no topo
     private final Deque<Jogada> desfeitas = new ArrayDeque<>();   // a última desfeita fica no topo
 
-    private Partida(String sala, Dado dado, Dado sorte) throws IOException {
+    private Partida(Caderno caderno, String sala, Dado dado, Dado sorte) {
         this.mural = new Mural();
-        this.jogo = mesa(sala, dado, mural);
-        this.arraial = Arraial.daSala(Path.of("campanha"), sala);
+        this.jogo = mesa(caderno, sala, dado, mural);
+        this.arraial = Arraial.daSala(caderno, sala);
         this.sorte = sorte;
         this.giz = new Marca(jogo);   // a porta da sala já vem riscada
     }
 
-    /** Abre uma sala da campanha. A mesma semente dá sempre a mesma batalha. */
-    public static Partida abrir(String sala, long semente) throws IOException {
+    /** Abre uma sala do caderno que se entregar. A mesma semente dá sempre a mesma batalha. */
+    public static Partida abrir(Caderno caderno, String sala, long semente) {
         Dado sorte = new Sorteio(new Random(semente));
-        return new Partida(sala, sorte, sorte);
+        return new Partida(caderno, sala, sorte, sorte);
     }
 
     /**
-     * Revê uma batalha gravada, uma vez de cada vez. Não precisa da semente: os números estão na gravação.
+     * Revê uma batalha a partir das jogadas, uma vez de cada vez. Não precisa da semente: os números estão nelas.
      * A gravação inteira é conferida antes, e a que não bate com a sala para aqui, com a linha.
      */
-    public static Partida rever(String sala, Path gravacao) throws IOException {
+    public static Partida rever(Caderno caderno, String sala, List<String> linhas) {
         Dado semSorte = (menor, maior) -> {
             throw new IllegalStateException("a gravação acabou: daqui em diante, só desfazer e rever");
         };
-        Partida partida = new Partida(sala, semSorte, null);   // sem sorte: só revê
-        List<String> linhas = Files.readAllLines(gravacao);
+        Partida partida = new Partida(caderno, sala, semSorte, null);   // sem sorte: só revê
         List<Jogada> jogadas = new ArrayList<>();
         Jogo prova = partida.jogo.copia();
         for (int n = 0; n < linhas.size(); n++) {
@@ -55,20 +51,18 @@ public final class Partida {
                 jogada.fazer(prova);
                 jogadas.add(jogada);
             } catch (IllegalArgumentException | IllegalStateException e) {
-                throw new IllegalArgumentException(gravacao.getFileName() + ", linha " + (n + 1) + ": " + e.getMessage(), e);
+                throw new IllegalArgumentException("linha " + (n + 1) + ": " + e.getMessage(), e);
             }
         }
         for (int n = jogadas.size() - 1; n >= 0; n--) partida.desfeitas.push(jogadas.get(n));
         return partida;
     }
 
-    private static Jogo mesa(String sala, Dado dado, Ouvinte avisar) throws IOException {
-        Path pasta = Path.of("campanha").resolve(sala);
+    private static Jogo mesa(Caderno caderno, String sala, Dado dado, Ouvinte avisar) {
         Diario calado = new Diario(linha -> { });   // quem mostra é a tela
-        Jogo jogo = new Jogo(dado, new Cofre(Cofre.CHEIO), calado);
+        Jogo jogo = new Jogo(caderno, dado, new Cofre(Cofre.CHEIO), calado);
         jogo.avisar = avisar;
-        jogo.chao = Mapas.daSala(pasta);
-        jogo.carregarCampanha(pasta.resolve("campanha.txt"));
+        jogo.abrirSala(sala);
         return jogo;
     }
 
@@ -85,11 +79,11 @@ public final class Partida {
         mural.ouvir(new Evento.Voltou(quadro()));
     }
 
-    /** Grava as jogadas feitas, da porta até aqui, uma por linha. As desfeitas não entram. */
-    public void gravar(Path arquivo) throws IOException {
+    /** As jogadas feitas, da porta até aqui, uma por linha. As desfeitas não entram. Quem pediu decide onde guardar. */
+    public List<String> jogadas() {
         List<String> linhas = new ArrayList<>();
         feitas.descendingIterator().forEachRemaining(jogada -> linhas.add(jogada.linha()));
-        Files.write(arquivo, linhas);
+        return linhas;
     }
 
     /** Joga até o fim da rodada e devolve o que aconteceu. Depois do fim da batalha, não acontece nada. */
@@ -152,7 +146,8 @@ public final class Partida {
             pessoas.add(new Quadro.Pessoa(jogo.nome.get(i), jogo.heroi(i), Math.max(0, jogo.vida.get(i)),
                     jogo.vidaCheia.get(i), jogo.item.get(i), Itens.nomes(jogo.tipoDe(i)), jogo.x.get(i), jogo.y.get(i)));
         }
-        return new Quadro(jogo.rodada, jogo.cofre.ouro(), jogo.tela.mapa(), pessoas, arraial.casas(jogo.cofre.ouro()), diario());
+        List<Quadro.Casa> casas = arraial.casas(new Noite(jogo.rodada, jogo.cofre.ouro()));
+        return new Quadro(jogo.rodada, jogo.cofre.ouro(), jogo.tela.mapa(), pessoas, casas, diario());
     }
 
     /** O que esperar do golpe de alguém. Perguntar não muda a batalha. */

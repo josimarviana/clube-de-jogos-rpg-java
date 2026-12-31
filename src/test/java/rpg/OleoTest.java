@@ -11,7 +11,7 @@ class OleoTest {
 
     /** A Ana com a jarra, a três casas do L1. */
     static Jogo comOleo(int numero) {
-        Jogo jogo = new Jogo(new DadoCombinado(numero));
+        Jogo jogo = Mesas.nova(new DadoCombinado(numero));
         jogo.adicionar("guerreiro", "Ana", 2, 1);
         jogo.adicionar("maga", "Carla", 1, 2);
         jogo.adicionar("lasca", "L1", 5, 1);
@@ -50,7 +50,7 @@ class OleoTest {
 
     @Test
     void cadaUmSenteDoSeuJeito() {
-        Jogo jogo = new Jogo(new DadoCombinado(6));
+        Jogo jogo = Mesas.nova(new DadoCombinado(6));
         jogo.adicionar("guerreiro", "Ana", 1, 1);
         jogo.adicionar("quartzo", "Q1", 3, 1);
         jogo.adicionar("esqueleto", "E1", 4, 1);
@@ -98,7 +98,7 @@ class OleoTest {
 
     @Test
     void quemJogaOOleoGastaAVez() {
-        Jogo jogo = new Jogo(new DadoCombinado(4, 1));   // o fogo, e a resposta de quem ficou
+        Jogo jogo = Mesas.nova(new DadoCombinado(4, 1));   // o fogo, e a resposta de quem ficou
         jogo.adicionar("guerreiro", "Ana", 1, 1);
         jogo.adicionar("cascalho", "C1", 3, 1);
         jogo.item.set(0, "óleo");

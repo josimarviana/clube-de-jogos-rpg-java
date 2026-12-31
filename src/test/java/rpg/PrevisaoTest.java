@@ -13,7 +13,7 @@ import org.junit.jupiter.api.Test;
 class PrevisaoTest {
     /** Uma mesa sem nenhum número combinado: quem jogar o dado leva um erro. */
     static Jogo mesa(String... chao) {
-        Jogo jogo = new Jogo(new DadoCombinado());
+        Jogo jogo = Mesas.nova(new DadoCombinado());
         jogo.chao = new ChaoDeTexto(List.of(chao));
         return jogo;
     }
@@ -45,7 +45,7 @@ class PrevisaoTest {
         Pattern golpe = Pattern.compile("Ana \\(guerreiro\\) acerta (\\S+) com (.+): (\\d+) de dano.*");
         int conferidos = 0;
         for (int semente = 1; semente <= 200; semente++) {
-            Partida partida = Partida.abrir("sala-10", semente);
+            Partida partida = Partida.abrir(Mesas.CADERNO, "sala-10", semente);
             for (int r = 0; r < 30 && !partida.acabou(); r++) {
                 Previsao antes = partida.previsao("Ana");
                 List<String> linhas = partida.rodada();

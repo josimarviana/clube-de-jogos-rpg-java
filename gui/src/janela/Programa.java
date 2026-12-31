@@ -1,5 +1,6 @@
 package janela;
 
+import arquivos.Cadernos;
 import controle.Controle;
 import java.util.List;
 import java.util.Random;
@@ -17,7 +18,7 @@ public class Programa extends Application {
         String sala = args.isEmpty() ? "" : args.get(0);
         long semente = args.size() < 2 ? new Random().nextLong() : Long.parseLong(args.get(1));
         palco.setTitle("Crônicas do Córrego Rico");
-        palco.setScene(new Scene(montar(Partida.abrir(sala, semente))));
+        palco.setScene(new Scene(montar(Partida.abrir(Cadernos.daqui(), sala, semente))));
         palco.show();
     }
 

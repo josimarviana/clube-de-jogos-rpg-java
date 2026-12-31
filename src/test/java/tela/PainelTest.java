@@ -2,8 +2,10 @@ package tela;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import arquivos.CadernoEmPasta;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.PrintStream;
@@ -17,17 +19,20 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+import rpg.Caderno;
 import rpg.Partida;
 
 /** O painel, com o teclado combinado. */
 class PainelTest {
+    static final Caderno CADERNO = new CadernoEmPasta(Path.of("campanha"));
     static final String CINCO_RODADAS = "\n".repeat(5);
     static final String ATE_O_FIM = "\n".repeat(30);
 
     static String jogar(String teclas) throws IOException {
         ByteArrayOutputStream bytes = new ByteArrayOutputStream();
         PrintStream saida = new PrintStream(bytes, true, StandardCharsets.UTF_8);
-        new Painel(Partida.abrir("sala-10", 12), saida).jogar(new Scanner(teclas));
+        new Painel(Partida.abrir(CADERNO, "sala-10", 12), saida).jogar(new Scanner(teclas));
         return bytes.toString(StandardCharsets.UTF_8).replace("\r\n", "\n");
     }
 
@@ -63,23 +68,21 @@ class PainelTest {
     }
 
     @Test
-    void depoisDoFimAindaDaParaGravar(@org.junit.jupiter.api.io.TempDir Path pasta) throws Exception {
+    void depoisDoFimAindaDaParaGravar() throws Exception {
         ByteArrayOutputStream bytes = new ByteArrayOutputStream();
         PrintStream saida = new PrintStream(bytes, true, StandardCharsets.UTF_8);
-        Partida partida = Partida.abrir("sala-10", 12);
+        Partida partida = Partida.abrir(CADERNO, "sala-10", 12);
         new Painel(partida, saida).jogar(new Scanner(ATE_O_FIM + "desfazer\n\n"));
         String texto = bytes.toString(StandardCharsets.UTF_8);
         assertEquals(2, texto.split("A sala é de vocês.", -1).length - 1, texto);   // o fim, e o fim revisto
-        Path arquivo = pasta.resolve("vereda.jogadas");
-        partida.gravar(arquivo);
-        assertTrue(Files.readAllLines(arquivo).size() > 30);
+        assertTrue(partida.jogadas().size() > 30);
     }
 
     @Test
     void oTerminalTambemMostraOArraial() throws Exception {
         ByteArrayOutputStream bytes = new ByteArrayOutputStream();
         PrintStream saida = new PrintStream(bytes, true, StandardCharsets.UTF_8);
-        new Painel(Partida.abrir("sala-14", 14), saida).jogar(new Scanner("\n".repeat(12)));
+        new Painel(Partida.abrir(CADERNO, "sala-14", 14), saida).jogar(new Scanner("\n".repeat(12)));
         String texto = bytes.toString(StandardCharsets.UTF_8).replace("\r\n", "\n");
         assertTrue(texto.contains("-- rodada 11, ouro 1\narraial [*][*][*][*][*][*]\n"), texto);
         assertTrue(texto.contains("-- rodada 12, ouro 0\narraial [ ][ ][ ][*][ ][ ]\n"), texto);
@@ -95,6 +98,23 @@ class PainelTest {
     @Test
     void semNadaParaDesfazerOPainelDiz() throws Exception {
         assertTrue(jogar("desfazer\nsair\n").endsWith("não há o que desfazer\n"));
+    }
+
+    // ---- a gravação: quem conhece o arquivo é a tela
+    @Test
+    void aGravacaoComDefeitoDizOArquivoEALinha(@TempDir Path pasta) throws Exception {
+        Path arquivo = Files.write(pasta.resolve("torta.jogadas"), java.util.List.of("# a entrada da mina", "Ana"));
+        var erro = assertThrows(IllegalArgumentException.class, () -> Painel.rever("", arquivo));
+        assertEquals("torta.jogadas, linha 2: a jogada precisa de quem e dos números: Ana", erro.getMessage());
+    }
+
+    @Test
+    void oArquivoGravadoSeReve(@TempDir Path pasta) throws Exception {
+        Partida partida = Partida.abrir(CADERNO, "sala-10", 12);
+        partida.rodada();
+        Partida revista = Painel.rever("sala-10", Files.write(pasta.resolve("a.jogadas"), partida.jogadas()));
+        revista.rodada();
+        assertEquals(partida.quadro(), revista.quadro());
     }
 
     // ---- caso inválido
@@ -113,7 +133,7 @@ class PainelTest {
                 while (m.find()) usadas.add(m.group(1));
             }
         }
-        assertEquals(List.of("Assinatura", "Evento", "Ouvinte", "Partida", "Previsao", "Quadro"), List.copyOf(usadas));
+        assertEquals(List.of("Assinatura", "Batalha", "Evento", "Ouvinte", "Partida", "Previsao", "Quadro"), List.copyOf(usadas));
     }
 
     @Test
@@ -122,7 +142,7 @@ class PainelTest {
         try (Stream<Path> arquivos = Files.list(Path.of("src/main/java/rpg"))) {
             publicas = arquivos.filter(PainelTest::publica).map(a -> a.getFileName().toString()).sorted().toList();
         }
-        assertEquals(List.of("Assinatura.java", "Evento.java", "Main.java", "Ouvinte.java", "Partida.java", "Previsao.java",
+        assertEquals(List.of("Assinatura.java", "Batalha.java", "Caderno.java", "Evento.java", "Ouvinte.java", "Partida.java", "Previsao.java",
                 "Quadro.java"), publicas);
     }
 

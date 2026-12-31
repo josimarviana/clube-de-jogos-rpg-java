@@ -14,16 +14,16 @@ import org.junit.jupiter.params.provider.ValueSource;
 /** A têmpera muda do que o golpe é feito, em qualquer arma. */
 class TemperaTest {
     static int daVaqueira(String itens, String alvo) {
-        Golpe golpe = Itens.vestir(Tipos.de("vaqueira"), itens).golpe(new DadoCombinado(5), 1);
-        return Regras.dano(golpe, false, Tipos.de(alvo));
+        Golpe golpe = Itens.vestir(Mesas.TIPOS.de("vaqueira"), itens).golpe(new DadoCombinado(5), 1);
+        return Regras.dano(Mesas.DANOS, golpe, false, Mesas.TIPOS.de(alvo));
     }
 
     // ---- casos normais
     @Test
     void mudaONomeEOElementoEDeixaAForca() {
-        Tipo vaqueira = Itens.vestir(Tipos.de("vaqueira"), "gelo");
+        Tipo vaqueira = Itens.vestir(Mesas.TIPOS.de("vaqueira"), "gelo");
         assertEquals(new Golpe("laço de gelo", 5, Elemento.GELO), vaqueira.golpe(new DadoCombinado(5), 3));
-        Tipo ferreira = Itens.vestir(Tipos.de("ferreira"), "pedra");
+        Tipo ferreira = Itens.vestir(Mesas.TIPOS.de("ferreira"), "pedra");
         assertEquals(new Golpe("martelo de pedra", 8, Elemento.PEDRA), ferreira.golpe(new DadoCombinado(8), 1));
     }
 
@@ -32,13 +32,13 @@ class TemperaTest {
     @ValueSource(strings = {"guerreiro", "maga", "vaqueira", "tropeiro", "ferreira", "faiscadora", "raizeira"})
     void aTemperaValeEmQualquerArma(String quem) {
         Dado alto = (menor, maior) -> maior;
-        int forca = Tipos.de(quem).golpe(alto, 1).dano();
-        Golpe gelo = Itens.vestir(Tipos.de(quem), "gelo").golpe(alto, 1);
-        Golpe pedra = Itens.vestir(Tipos.de(quem), "pedra").golpe(alto, 1);
-        assertEquals(forca * 2, Regras.dano(gelo, false, Tipos.de("granito")));
-        assertEquals(forca / 2, Regras.dano(gelo, false, Tipos.de("labareda")));
-        assertEquals(forca * 2, Regras.dano(pedra, false, Tipos.de("labareda")));
-        assertEquals(forca / 2, Regras.dano(pedra, false, Tipos.de("geada")));
+        int forca = Mesas.TIPOS.de(quem).golpe(alto, 1).dano();
+        Golpe gelo = Itens.vestir(Mesas.TIPOS.de(quem), "gelo").golpe(alto, 1);
+        Golpe pedra = Itens.vestir(Mesas.TIPOS.de(quem), "pedra").golpe(alto, 1);
+        assertEquals(forca * 2, Regras.dano(Mesas.DANOS, gelo, false, Mesas.TIPOS.de("granito")));
+        assertEquals(forca / 2, Regras.dano(Mesas.DANOS, gelo, false, Mesas.TIPOS.de("labareda")));
+        assertEquals(forca * 2, Regras.dano(Mesas.DANOS, pedra, false, Mesas.TIPOS.de("labareda")));
+        assertEquals(forca / 2, Regras.dano(Mesas.DANOS, pedra, false, Mesas.TIPOS.de("geada")));
     }
 
     @Test
@@ -61,7 +61,7 @@ class TemperaTest {
 
     @Test
     void golpeQueNaoSaiuContinuaNaoSaindo() {
-        assertSame(Golpe.NENHUM, Itens.vestir(Tipos.de("ferreira"), "gelo").golpe(new DadoCombinado(), 2));
+        assertSame(Golpe.NENHUM, Itens.vestir(Mesas.TIPOS.de("ferreira"), "gelo").golpe(new DadoCombinado(), 2));
     }
 
     @Test
@@ -114,9 +114,9 @@ class TemperaTest {
 
     @Test
     void oOuroSaiEATemperaFica() {
-        Tipo vaqueira = Itens.vestir(Tipos.de("vaqueira"), "gelo, anel").sem(Equipado::deOuro);
+        Tipo vaqueira = Itens.vestir(Mesas.TIPOS.de("vaqueira"), "gelo, anel").sem(Equipado::deOuro);
         assertEquals(Elemento.GELO, vaqueira.golpe(new DadoCombinado(5), 1).elemento());
-        Tipo outra = Itens.vestir(Tipos.de("vaqueira"), "anel, pedra").sem(Equipado::deOuro);
+        Tipo outra = Itens.vestir(Mesas.TIPOS.de("vaqueira"), "anel, pedra").sem(Equipado::deOuro);
         assertEquals(new Golpe("laço de pedra", 5, Elemento.PEDRA), outra.golpe(new DadoCombinado(5), 1));
     }
 
@@ -124,13 +124,13 @@ class TemperaTest {
     @ParameterizedTest
     @CsvSource(delimiter = '|', value = {"gelo, pedra | pedra", "fogo, gelo | gelo", "pedra, anel, fogo | fogo"})
     void naArmaSoCabeUm(String itens, String recusado) {
-        String erro = assertThrows(IllegalArgumentException.class, () -> Itens.vestir(Tipos.de("guerreiro"), itens)).getMessage();
+        String erro = assertThrows(IllegalArgumentException.class, () -> Itens.vestir(Mesas.TIPOS.de("guerreiro"), itens)).getMessage();
         assertEquals("a arma já tem outro: " + recusado, erro);
     }
 
     @Test
     void aMesmaTemperaDuasVezesNaoPassa() {
-        String erro = assertThrows(IllegalArgumentException.class, () -> Itens.vestir(Tipos.de("guerreiro"), "gelo, gelo")).getMessage();
+        String erro = assertThrows(IllegalArgumentException.class, () -> Itens.vestir(Mesas.TIPOS.de("guerreiro"), "gelo, gelo")).getMessage();
         assertEquals("item repetido: gelo", erro);
     }
 }

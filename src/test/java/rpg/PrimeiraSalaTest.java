@@ -4,7 +4,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import java.nio.file.Path;
 import java.util.Random;
 import org.junit.jupiter.api.Test;
 
@@ -35,9 +34,8 @@ class PrimeiraSalaTest {
 
     @Test
     void primeiraSalaComSementeSete() throws Exception {
-        Jogo jogo = new Jogo(new Sorteio(new Random(7)));
-        jogo.carregarMapa(Path.of("campanha/sala-1/mapa.txt"));
-        jogo.carregarCampanha(Path.of("campanha/sala-1/campanha.txt"));
+        Jogo jogo = Mesas.nova(new Sorteio(new Random(7)));
+        jogo.abrirSala("sala-1");
         String texto = JogoTest.capturar(() -> jogo.batalha(30));
         Aprovacao.confere("sala-1-semente-7", Aprovacao.semRelogio(texto));
     }

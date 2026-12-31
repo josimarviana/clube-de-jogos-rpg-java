@@ -92,7 +92,7 @@ class LamaTest {
 
     @Test
     void desfazerDevolveALama() throws Exception {
-        Partida partida = Partida.abrir("sala-13", 3);
+        Partida partida = Partida.abrir(Mesas.CADERNO, "sala-13", 3);
         List<String> antes = partida.quadro().mapa();
         partida.vez();
         assertFalse(antes.equals(partida.quadro().mapa()));

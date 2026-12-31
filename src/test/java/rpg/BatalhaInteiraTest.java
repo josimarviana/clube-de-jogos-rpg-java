@@ -2,29 +2,23 @@ package rpg;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.Random;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.io.TempDir;
 
 /** A batalha da campanha, do começo ao fim, comparada com o texto aprovado. */
 class BatalhaInteiraTest {
 
     static Jogo campanha(long semente) throws Exception {
-        Jogo jogo = new Jogo(new Sorteio(new Random(semente)));
-        jogo.carregarMapa(Path.of("campanha/mapa.txt"));
-        jogo.carregarCampanha(Path.of("campanha/campanha.txt"));
+        Jogo jogo = Mesas.nova(new Sorteio(new Random(semente)));
+        jogo.abrirSala("");
         return jogo;
     }
 
     @Test
-    void batalhaComSementeSete(@TempDir Path pasta) throws Exception {
+    void batalhaComSementeSete() throws Exception {
         Jogo jogo = campanha(7);
         JogoTest.capturar(() -> jogo.batalha(30));
-        Path arquivo = pasta.resolve("batalha.txt");
-        jogo.gravar(arquivo);
-        String texto = Aprovacao.semRelogio(Files.readString(arquivo));
+        String texto = Aprovacao.semRelogio(jogo.texto());
         Aprovacao.confere("batalha-semente-7", texto);
     }
 

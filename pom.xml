@@ -25,6 +25,12 @@
     </dependencies>
 
     <build>
+        <resources>
+            <resource>   <!-- a campanha viaja com as classes: é o que CadernoNoPacote lê -->
+                <directory>campanha</directory>
+                <targetPath>campanha</targetPath>
+            </resource>
+        </resources>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>

@@ -4,14 +4,12 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.logging.LogRecord;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
@@ -43,7 +41,7 @@ class EventosTest {
         "sala-10", "sala-11", "sala-12"})
     void quemSoEscutaSabeAVidaDeTodosDepoisDeCadaVez(String sala) throws Exception {
         for (int semente = 1; semente <= 20; semente++) {
-            Partida partida = Partida.abrir(sala, semente);
+            Partida partida = Partida.abrir(Mesas.CADERNO, sala, semente);
             Memoria memoria = new Memoria(partida.quadro());
             partida.assinar(memoria);
             for (int vez = 0; vez < 400 && !partida.acabou(); vez++) {
@@ -55,7 +53,7 @@ class EventosTest {
 
     @Test
     void umGolpeUmEvento() throws Exception {
-        Partida partida = Partida.abrir("sala-12", 2);
+        Partida partida = Partida.abrir(Mesas.CADERNO, "sala-12", 2);
         List<Evento> ouvido = new ArrayList<>();
         partida.assinar(ouvido::add);
         partida.rodada();
@@ -68,7 +66,7 @@ class EventosTest {
 
     @Test
     void osBarrinhosChegamComAVidaCheia() throws Exception {
-        Jogo jogo = new Jogo((menor, maior) -> maior, new Cofre(1), new Diario(linha -> { }));
+        Jogo jogo = Mesas.nova((menor, maior) -> maior, new Cofre(1), new Diario(linha -> { }));
         List<Evento> ouvido = new ArrayList<>();
         jogo.avisar = ouvido::add;
         jogo.adicionar("barro", "B1", 3, 3);
@@ -82,7 +80,7 @@ class EventosTest {
     @Test
     void ouvirNaoMudaABatalha() throws Exception {
         for (int semente = 1; semente <= 30; semente++) {
-            Partida sem = Partida.abrir("sala-12", semente), com = Partida.abrir("sala-12", semente);
+            Partida sem = Partida.abrir(Mesas.CADERNO, "sala-12", semente), com = Partida.abrir(Mesas.CADERNO, "sala-12", semente);
             com.assinar(evento -> com.quadro());
             for (int r = 0; r < 30 && !sem.acabou(); r++) assertEquals(sem.rodada(), com.rodada());
             assertEquals(sem.quadro(), com.quadro());
@@ -92,7 +90,7 @@ class EventosTest {
     // ---- desfazer, refazer e o giz
     @Test
     void desfazerAvisaUmaVezSoComOQuadroDeAntes() throws Exception {
-        Partida partida = Partida.abrir("sala-12", 2);
+        Partida partida = Partida.abrir(Mesas.CADERNO, "sala-12", 2);
         partida.rodada();
         Quadro antes = partida.quadro();
         partida.vez();
@@ -104,7 +102,7 @@ class EventosTest {
 
     @Test
     void depoisDeDesfazerEDoGizAMesaNovaContinuaAvisando() throws Exception {
-        Partida partida = Partida.abrir("sala-12", 2);
+        Partida partida = Partida.abrir(Mesas.CADERNO, "sala-12", 2);
         Memoria memoria = new Memoria(partida.quadro());
         partida.assinar(memoria);
         for (int r = 0; r < 4; r++) partida.rodada();
@@ -120,7 +118,7 @@ class EventosTest {
 
     @Test
     void semNadaParaDesfazerNinguemEhAvisado() throws Exception {
-        Partida partida = Partida.abrir("sala-12", 2);
+        Partida partida = Partida.abrir(Mesas.CADERNO, "sala-12", 2);
         List<Evento> ouvido = new ArrayList<>();
         partida.assinar(ouvido::add);
         assertFalse(partida.desfazer());
@@ -139,12 +137,10 @@ class EventosTest {
     }
 
     @Test
-    void aProvaDaGravacaoNaoVazaParaOMural(@TempDir Path pasta) throws Exception {
-        Partida partida = Partida.abrir("sala-12", 2);
+    void aProvaDaGravacaoNaoVazaParaOMural() throws Exception {
+        Partida partida = Partida.abrir(Mesas.CADERNO, "sala-12", 2);
         for (int r = 0; r < 5; r++) partida.rodada();
-        Path gravacao = pasta.resolve("batalha.jogadas");
-        partida.gravar(gravacao);
-        Partida revista = Partida.rever("sala-12", gravacao);
+        Partida revista = Partida.rever(Mesas.CADERNO, "sala-12", partida.jogadas());
         assertEquals(List.of(new Evento.Fala("Olhem onde eles param.")), revista.sobras());
     }
 
@@ -152,13 +148,13 @@ class EventosTest {
     @Test
     void asFalasSaemAntesDeAlguemPoderAssinar() throws Exception {
         assertEquals(List.of(new Evento.Fala("Desçam a mina."), new Evento.Fala("Ainda dá tempo.")),
-                Partida.abrir("", 7).sobras());
+                Partida.abrir(Mesas.CADERNO, "", 7).sobras());
     }
 
     // ---- caso inválido
     @Test
     void umOuvinteQuebradoNaoMudaABatalha() throws Exception {
-        Partida inteira = Partida.abrir("sala-12", 2), comDefeito = Partida.abrir("sala-12", 2);
+        Partida inteira = Partida.abrir(Mesas.CADERNO, "sala-12", 2), comDefeito = Partida.abrir(Mesas.CADERNO, "sala-12", 2);
         comDefeito.assinar(evento -> { throw new IllegalStateException("tela quebrada"); });
         List<LogRecord> registros = MuralTest.registrando(() -> {
             while (!comDefeito.acabou()) comDefeito.rodada();
