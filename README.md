@@ -127,7 +127,9 @@ Cada aula tem uma etiqueta (`aula-01`, `aula-02`...), com o código **no fim** d
 git switch -c minha-aula-02 aula-01
 ```
 
-Nas aulas 3 a 20, cada passo da refatoração é um commit. Veja-os em ordem:
+Só quer ver ou rodar o código de uma aula? `git switch --detach aula-09` leva você até ele, e `git switch main` traz de volta. Os comandos de cada aula do livro começam assim, porque os nomes mudam: até a aula 20, a batalha inteira era `rpg.Main`; desde a 21, é `tela.Corrida`.
+
+Nas aulas 3 a 21, cada passo da refatoração é um commit. Veja-os em ordem:
 
 ```bash
 git log --oneline --reverse aula-02..aula-03
@@ -148,6 +150,7 @@ git log --oneline --reverse aula-16..aula-17
 git log --oneline --reverse aula-17..aula-18
 git log --oneline --reverse aula-18..aula-19
 git log --oneline --reverse aula-19..aula-20
+git log --oneline --reverse aula-20..aula-21
 ```
 
 Na aula 20, a janela do Bruno que o livro mostra está no passo 4.
