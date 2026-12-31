@@ -298,7 +298,7 @@ class Jogo {
         }
         int i = proxima++;
         sofrerVeneno(i);
-        VezNaMesa vez = new VezNaMesa(this, i, dado);
+        VezNaMesa vez = VezNaMesa.de(this, i, dado);
         estado.set(i, estado.get(i).vez(vez));   // o estado joga e diz qual vem depois
         if (vez.parou()) {
             proxima = 0;                         // a batalha acabou no meio da rodada

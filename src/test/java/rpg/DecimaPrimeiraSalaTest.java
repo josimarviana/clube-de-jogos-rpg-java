@@ -80,7 +80,7 @@ class DecimaPrimeiraSalaTest {
         jogo.adicionar("goblin", "G2", 9, 1);   // ainda há adversário: a batalha não acaba
         jogo.vida.set(1, 1);
         jogo.estado.set(0, new DeTocaia());
-        String log = JogoTest.capturar(() -> new VezNaMesa(jogo, 0).saltar());
+        String log = JogoTest.capturar(() -> VezNaMesa.de(jogo, 0).saltar());
         assertEquals(1, log.split("Ana \\(guerreiro\\) acerta G1", -1).length - 1, log);
     }
 

@@ -1,13 +1,19 @@
 package rpg;
 
-/** A vez de verdade: mexe nas listas da mesa e conta no diário. */
-class VezNaMesa implements Vez {
-    private final Jogo mesa;
-    private final int quem;
-    private final Dado dado;   // o da jogada: o de verdade, ou o que repete os números anotados
+/** A vez de verdade: mexe nas listas da mesa e conta no diário. A ordem está aqui; os detalhes, em quem estende. */
+abstract class VezNaMesa implements Vez {
+    final Jogo mesa;
+    final int quem;
+    final Dado dado;   // o da jogada: o de verdade, ou o que repete os números anotados
     private boolean parou;   // não sobrou adversário: a batalha acabou no meio da rodada
 
-    VezNaMesa(Jogo mesa, int quem) { this(mesa, quem, mesa::jogarDado); }
+    static VezNaMesa de(Jogo mesa, int quem) { return de(mesa, quem, mesa::jogarDado); }
+
+    /** É o único lugar que escolhe a vez de cada um. */
+    static VezNaMesa de(Jogo mesa, int quem, Dado dado) {
+        if (!mesa.tipoDe(quem).briga()) return new VezDaFidalga(mesa, quem, dado);
+        return mesa.heroi(quem) ? new VezDeHeroi(mesa, quem, dado) : new VezDeGuardiao(mesa, quem, dado);
+    }
 
     VezNaMesa(Jogo mesa, int quem, Dado dado) {
         this.mesa = mesa;
@@ -17,36 +23,24 @@ class VezNaMesa implements Vez {
 
     boolean parou() { return parou; }
 
-    @Override public void agir() {
-        if (!mesa.tipoDe(quem).briga()) agirAFidalga();
-        else if (mesa.heroi(quem)) agirHeroi();
-        else agirGuardiao();
-    }
-
-    private void agirHeroi() {
-        if (mesa.bebePocao(quem) || mesa.socorre(quem)) return;
+    /** O roteiro da vez, um só para todos. Quem quer uma vez diferente preenche as partes; a ordem não muda. */
+    @Override public final void agir() {
+        if (cuidar()) return;
         if (alvo() == -1) return;                 // ninguém de pé: a batalha acabou
         Plano plano = mesa.plano(quem);           // o jeito decide, e a mesa cumpre
-        if (plano.temAlvo() && mesa.jogaOleo(quem, plano.alvo(), dado)) return;
+        if (antesDeAndar(plano)) return;
         if (!mesa.atolar(quem)) mesa.andar(quem, plano.destino(), plano.perto());
-        if (plano.temAlvo()) mesa.atacar(quem, plano.alvo(), dado);
+        fazer(plano);
     }
 
-    // copiei do herói e tirei a poção, o socorro e o óleo -- B.
-    private void agirGuardiao() {
-        if (alvo() == -1) return;
-        Plano plano = mesa.plano(quem);
-        mesa.andar(quem, plano.destino(), plano.perto());
-        if (plano.temAlvo()) mesa.atacar(quem, plano.alvo(), dado);
-    }
+    /** Quem tem poção e está mal bebe. Quem gasta a vez aqui devolve true. */
+    boolean cuidar() { return mesa.bebePocao(quem); }
 
-    // copiei do guardião; ela não ataca, mostra onde pisar -- B.
-    private void agirAFidalga() {
-        if (alvo() == -1) return;
-        Plano plano = mesa.plano(quem);
-        mesa.andar(quem, plano.destino(), plano.perto());
-        mesa.firmar(quem);
-    }
+    /** Gancho: quem gasta a vez antes de andar devolve true. */
+    boolean antesDeAndar(Plano plano) { return false; }
+
+    /** Já no lugar, o que cada um faz. Não há resposta que sirva para todos: quem estende tem de dizer. */
+    abstract void fazer(Plano plano);
 
     @Override public boolean alguemDoLado() {
         int alvo = alvo();

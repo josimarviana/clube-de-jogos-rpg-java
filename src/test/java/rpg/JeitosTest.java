@@ -110,7 +110,7 @@ class JeitosTest {
         jogo.vida.set(2, 9);                                     // o mais fraco, a duas casas
         jogo.item.set(0, "óleo");
         jogo.mudarJeito(0, "mira", "mira");
-        new VezNaMesa(jogo, 0).agir();
+        VezNaMesa.de(jogo, 0).agir();
         assertEquals(12, jogo.vida.get(1));
         assertTrue(jogo.vida.get(2) < 9);
     }
@@ -125,9 +125,9 @@ class JeitosTest {
         jogo.x.set(0, 6);                                        // alguém o puxou para longe
         jogo.x.set(2, 5);                                        // e a Ana está do lado dele
         int vida = jogo.vida.get(2);
-        for (int passo = 1; passo <= 3; passo++) new VezNaMesa(jogo, 0).agir();
+        for (int passo = 1; passo <= 3; passo++) VezNaMesa.de(jogo, 0).agir();
         assertEquals(new Casa(9, 1), jogo.casa(0));
-        new VezNaMesa(jogo, 0).agir();
+        VezNaMesa.de(jogo, 0).agir();
         assertEquals(new Casa(9, 1), jogo.casa(0));              // chegou e fica
         assertEquals(vida, jogo.vida.get(2));
     }
