@@ -75,6 +75,8 @@ class ComandosTest {
         Button vez = Nos.achar(tudo, Button.class).stream().filter(b -> b.getText().equals("Vez")).findFirst().orElseThrow();
         vez.fire();
         assertNotEquals(antes, Nos.no(tudo, "pessoa-Ana").getX());
+        for (int n = 0; n < 20; n++) vez.fire();   // no começo todos só andam, e o diário está vazio
+        assertFalse(outra.diario().isEmpty());
         assertEquals(String.join("\n", outra.diario()), Nos.achar(tudo, TextArea.class).get(0).getText());
         for (int n = 0; n < 50; n++) Nos.arrumar(tudo, 400 + 10 * n, 620);
         assertEquals(outra.quadro().pessoas().get(0).coluna() * Mapa.LADO + 3, Nos.no(tudo, "pessoa-Ana").getX());
