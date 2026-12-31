@@ -1,0 +1,254 @@
+RPG do clube, batalha de <quando>
+Ana leva fogo
+Vaqueira leva pedra
+Ferreira leva gelo
+Esta é a última parede.
+###############  Ana [##########] verde
+#......#......#  Vaqueira [##########] verde
+#A.........LP.#  Ferreira [##########] verde
+#RFo...#....G.#  Raizeira [##########] verde
+#V.........GL.#  L1 [##########] verde
+#......#......#  G1 [##########] verde
+###############  G2 [##########] verde
+P1 [##########] verde
+L2 [##########] verde
+Geadas: 2 de pé, vida 36
+  G1: 1 de pé, vida 18
+  G2: 1 de pé, vida 18
+-- rodada 1
+Raizeira pega a jarra de óleo
+###############  Ana [##########] verde
+#......#......#  Vaqueira [##########] verde
+#..A......LP..#  Ferreira [##########] verde
+#..R...#...G..#  Raizeira [##########] verde
+#...V.....GL..#  L1 [##########] verde
+#......#......#  G1 [##########] verde
+###############  G2 [##########] verde
+P1 [##########] verde
+L2 [##########] verde
+Geadas: 2 de pé, vida 36
+vivos: 9, ouro: 11
+-- rodada 2
+Vaqueira acerta G1 com laço de pedra: 2 de dano, vida 16
+o laço puxa G1
+G1 (geada) acerta Vaqueira com sopro: 3 de dano, vida 23
+###############  Ana [##########] verde
+#......#......#  Vaqueira [########..] verde
+#....A...LP...#  Ferreira [##########] verde
+#...FR.#..G...#  Raizeira [##########] verde
+#......VG.L...#  L1 [##########] verde
+#......#......#  G1 [########..] verde
+###############  G2 [##########] verde
+P1 [##########] verde
+L2 [##########] verde
+Geadas: 2 de pé, vida 34
+vivos: 9, ouro: 10
+-- rodada 3
+Vaqueira acerta G1 com laço de pedra: 2 de dano, vida 14
+Raizeira acerta G1 com cajado: 2 de dano, vida 12
+L1 (labareda) acerta Ana com brasa: 6 de dano, vida 24
+G1 (geada) acerta Vaqueira com sopro: 5 de dano, vida 18
+###############  Ana [########..] verde
+#......#......#  Vaqueira [######....] verde
+#......ALP....#  Ferreira [##########] verde
+#....F.#.G....#  Raizeira [##########] verde
+#.....RVGL....#  L1 [##########] verde
+#......#......#  G1 [######....] verde
+###############  G2 [##########] verde
+P1 [##########] verde
+L2 [##########] verde
+Geadas: 2 de pé, vida 30
+vivos: 9, ouro: 9
+-- rodada 4
+Ana (guerreiro) acerta L1 com espada de fogo: 11 de dano, vida 7
+Vaqueira acerta G1 com laço de pedra: 3 de dano, vida 9
+Raizeira joga o óleo aceso, e o fogo corre: Geadas
+o fogo queima G1: 8 de dano, vida 1
+o fogo queima G2: 8 de dano, vida 10
+L1 (labareda) acerta Ana com brasa: 5 de dano, vida 19
+G1 (geada) acerta Vaqueira com sopro: 6 de dano, vida 12
+P1 (granito) acerta Ana com punho: 7 de dano, vida 12
+Ana perde o equilíbrio
+L2 (labareda) acerta Vaqueira com brasa: 5 de dano, vida 7
+###############  Ana [####......] vermelha
+#......#......#  Vaqueira [##........] vermelha
+#......AP.....#  Ferreira [##########] verde
+#.....F#G.....#  Raizeira [##########] verde
+#.....RVL.....#  L1 [###.......] vermelha
+#......#......#  G1 [..........] vermelha
+###############  G2 [#####.....] amarela
+P1 [##########] verde
+L2 [##########] verde
+Geadas: 2 de pé, vida 11
+vivos: 9, ouro: 8
+-- rodada 5
+Ana está sem equilíbrio e perde a vez
+Vaqueira acerta G1 com laço de pedra: 3 de dano, vida 0
+G1 caiu!
+Raizeira cuida de Vaqueira: vida 13
+L1 (labareda) acerta Ana com brasa: 6 de dano, vida 6
+G2 (geada) acerta Ana com sopro: 2 de dano, vida 4
+P1 (granito) acerta Ana com punho: 7 de dano, vida 0
+Ana caiu!
+L2 (labareda) acerta Vaqueira com brasa: 6 de dano, vida 7
+###############  Vaqueira [##........] vermelha
+#......#......#  Ferreira [##########] verde
+#.......P.....#  Raizeira [##########] verde
+#......#......#  L1 [###.......] vermelha
+#.....RVL.....#  G2 [#####.....] amarela
+#......#......#  P1 [##########] verde
+###############  L2 [##########] verde
+Geadas: 1 de pé, vida 10
+vivos: 7, ouro: 7
+-- rodada 6
+Vaqueira acerta L2 com laço de pedra: 12 de dano, vida 6
+Ferreira acerta L2 com martelo de gelo: 3 de dano, vida 3
+Raizeira cuida de Vaqueira: vida 13
+L2 (labareda) acerta Vaqueira com brasa: 7 de dano, vida 6
+###############  Vaqueira [##........] vermelha
+#......#......#  Ferreira [##########] verde
+#......P......#  Raizeira [##########] verde
+#......#......#  L1 [###.......] vermelha
+#.....RFL.....#  G2 [#####.....] amarela
+#......#......#  P1 [##########] verde
+###############  L2 [#.........] vermelha
+Geadas: 1 de pé, vida 10
+vivos: 7, ouro: 6
+-- rodada 7
+Vaqueira acerta L2 com laço de pedra: 16 de dano, vida 0
+L2 caiu!
+Raizeira cuida de Vaqueira: vida 12
+###############  Vaqueira [####......] vermelha
+#......#......#  Ferreira [##########] verde
+#......P......#  Raizeira [##########] verde
+#......#......#  L1 [###.......] vermelha
+#.....RF......#  G2 [#####.....] amarela
+#......#......#  P1 [##########] verde
+###############
+Geadas: 1 de pé, vida 10
+vivos: 6, ouro: 5
+-- rodada 8
+Vaqueira acerta L1 com laço de pedra: 10 de dano, vida 0
+L1 caiu!
+Raizeira acerta G2 com cajado: 5 de dano, vida 5
+###############  Vaqueira [####......] vermelha
+#......#......#  Ferreira [##########] verde
+#......P......#  Raizeira [##########] verde
+#......#......#  G2 [##........] vermelha
+#......R......#  P1 [##########] verde
+#......#......#
+###############
+Geadas: 1 de pé, vida 5
+vivos: 5, ouro: 4
+-- rodada 9
+Vaqueira acerta G2 com laço de pedra: 2 de dano, vida 3
+Raizeira acerta G2 com cajado: 2 de dano, vida 1
+###############  Vaqueira [####......] vermelha
+#......#......#  Ferreira [##########] verde
+#......P......#  Raizeira [##########] verde
+#......#......#  G2 [..........] vermelha
+#......R......#  P1 [##########] verde
+#......#......#
+###############
+Geadas: 1 de pé, vida 1
+vivos: 5, ouro: 3
+-- rodada 10
+Vaqueira acerta G2 com laço de pedra: 2 de dano, vida 0
+G2 caiu!
+Raizeira acerta P1 com cajado: 2 de dano, vida 26
+###############  Vaqueira [####......] vermelha
+#......#......#  Ferreira [##########] verde
+#......P......#  Raizeira [##########] verde
+#......#......#  P1 [#########.] verde
+#......R......#
+#......#......#
+###############
+Geadas: 0 de pé, vida 0
+vivos: 4, ouro: 2
+-- rodada 11
+Vaqueira acerta P1 com laço de pedra: 2 de dano, vida 24
+Raizeira acerta P1 com cajado: 1 de dano, vida 23
+###############  Vaqueira [####......] vermelha
+#......#......#  Ferreira [##########] verde
+#......P......#  Raizeira [##########] verde
+#......#......#  P1 [########..] verde
+#......R......#
+#......#......#
+###############
+Geadas: 0 de pé, vida 0
+vivos: 4, ouro: 1
+-- rodada 12
+o cofre está vazio: todas as lamparinas se apagam
+Vaqueira acerta P1 com laço de pedra: 3 de dano, vida 20
+Raizeira acerta P1 com cajado: 2 de dano, vida 18
+###############  Vaqueira [####......] vermelha
+#......#......#  Ferreira [##########] verde
+#......P......#  Raizeira [##########] verde
+#......#......#  P1 [######....] amarela
+#......R......#
+#......#......#
+###############
+Geadas: 0 de pé, vida 0
+vivos: 4, ouro: 0
+-- rodada 13
+Vaqueira acerta P1 com laço de pedra: 2 de dano, vida 16
+Raizeira acerta P1 com cajado: 2 de dano, vida 14
+###############  Vaqueira [####......] vermelha
+#......#......#  Ferreira [##########] verde
+#......P......#  Raizeira [##########] verde
+#......#......#  P1 [#####.....] amarela
+#......R......#
+#......#......#
+###############
+Geadas: 0 de pé, vida 0
+vivos: 4, ouro: 0
+-- rodada 14
+Vaqueira acerta P1 com laço de pedra: 3 de dano, vida 11
+Raizeira acerta P1 com cajado: 1 de dano, vida 10
+###############  Vaqueira [####......] vermelha
+#......#......#  Ferreira [##########] verde
+#......P......#  Raizeira [##########] verde
+#......#......#  P1 [###.......] vermelha
+#......R......#
+#......#......#
+###############
+Geadas: 0 de pé, vida 0
+vivos: 4, ouro: 0
+-- rodada 15
+Vaqueira acerta P1 com laço de pedra: 3 de dano, vida 7
+Raizeira acerta P1 com cajado: 1 de dano, vida 6
+###############  Vaqueira [####......] vermelha
+#......#......#  Ferreira [##########] verde
+#......P......#  Raizeira [##########] verde
+#......#......#  P1 [##........] vermelha
+#......R......#
+#......#......#
+###############
+Geadas: 0 de pé, vida 0
+vivos: 4, ouro: 0
+-- rodada 16
+Vaqueira acerta P1 com laço de pedra: 2 de dano, vida 4
+Raizeira acerta P1 com cajado: 2 de dano, vida 2
+###############  Vaqueira [####......] vermelha
+#......#......#  Ferreira [##########] verde
+#......P......#  Raizeira [##########] verde
+#......#......#  P1 [..........] vermelha
+#......R......#
+#......#......#
+###############
+Geadas: 0 de pé, vida 0
+vivos: 4, ouro: 0
+-- rodada 17
+Vaqueira acerta P1 com laço de pedra: 1 de dano, vida 1
+Raizeira acerta P1 com cajado: 1 de dano, vida 0
+P1 caiu!
+###############  Vaqueira [####......] vermelha
+#......#......#  Ferreira [##########] verde
+#.............#  Raizeira [##########] verde
+#......#......#
+#......R......#
+#......#......#
+###############
+Geadas: 0 de pé, vida 0
+vivos: 3, ouro: 12
+== fim: Ana=0 Vaqueira=12 Ferreira=30 Raizeira=20 L1=0 G1=0 G2=0 P1=0 L2=0
