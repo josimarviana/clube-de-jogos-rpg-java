@@ -65,7 +65,7 @@
                 <artifactId>javafx-maven-plugin</artifactId>
                 <version>0.0.8</version>
                 <configuration>
-                    <mainClass>janela.Janela</mainClass>
+                    <mainClass>janela.Programa</mainClass>
                     <workingDirectory>${project.basedir}/..</workingDirectory>
                 </configuration>
             </plugin>

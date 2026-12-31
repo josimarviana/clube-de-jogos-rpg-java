@@ -12,6 +12,10 @@ jobs:
           cache: maven
       - name: O jogo compila e todos os testes passam
         run: ./mvnw -B test
+      - name: A janela compila, e os testes dela passam sem monitor
+        run: ./mvnw -B -f gui/pom.xml test
+      - name: Com um monitor de mentira, passam também os testes dos botões
+        run: xvfb-run -a ./mvnw -B -f gui/pom.xml test "-DargLine=-Dexige.tela=true"
       - name: O jogo roda até o fim e grava a batalha
         run: |
           java -cp target/classes rpg.Main > /dev/null && tail -2 batalha.txt

@@ -1,0 +1,31 @@
+package janela;
+
+import controle.Controle;
+import java.util.List;
+import java.util.Random;
+import javafx.application.Application;
+import javafx.scene.Scene;
+import javafx.scene.layout.BorderPane;
+import javafx.stage.Stage;
+import rpg.Partida;
+
+/** Abre o jogo numa janela: cria o modelo, o controle e as visões, e assina o que elas precisam ouvir. */
+public class Programa extends Application {
+    @Override public void start(Stage palco) throws Exception {
+        List<String> args = getParameters().getRaw();
+        String sala = args.isEmpty() ? "" : args.get(0);
+        long semente = args.size() < 2 ? new Random().nextLong() : Long.parseLong(args.get(1));
+        Partida partida = Partida.abrir(sala, semente);
+        Cena cena = new Cena(partida.quadro());
+        Comandos comandos = new Comandos(new Controle(partida), partida.quadro());
+        partida.assinar(cena);
+        partida.assinar(comandos);
+        BorderPane tudo = new BorderPane(cena);
+        tudo.setBottom(comandos);
+        palco.setTitle("Crônicas do Córrego Rico");
+        palco.setScene(new Scene(tudo));
+        palco.show();
+    }
+
+    public static void main(String[] args) { launch(args); }
+}

@@ -39,6 +39,7 @@ class CamadasTest {
 
     @Test
     void cadaCamadaSoConheceAsDeBaixo() throws IOException {
+        assertEquals(List.of("controle", "javafx", "rpg"), usa("janela"));
         assertEquals(List.of("controle", "rpg"), usa("tela"));
         assertEquals(List.of("rpg"), usa("controle"));
         assertEquals(List.of("damas"), usa("rpg"));
@@ -48,9 +49,9 @@ class CamadasTest {
     @Test
     void soQuemAbreOJogoConheceAPartida() throws IOException {
         TreeSet<String> conhecem = new TreeSet<>();
-        for (String camada : List.of("tela"))
+        for (String camada : List.of("janela", "tela"))
             for (Path arquivo : arquivos(camada)) if (codigo(arquivo).contains("Partida")) conhecem.add(arquivo.getFileName().toString());
-        assertEquals(List.of("Painel.java"), List.copyOf(conhecem));
+        assertEquals(List.of("Painel.java", "Programa.java"), List.copyOf(conhecem));
     }
 
     @Test
