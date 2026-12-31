@@ -95,6 +95,19 @@ class TemperaTest {
         assertFalse(outro.tipoDe(0).leva(Equipado::naArma));
     }
 
+    @Test
+    void aCorrentezaAjudaENaoLavaATempera() {
+        Jogo jogo = RegrasTest.mesa("######", "#~...#", "######");
+        jogo.adicionar("faiscadora", "Faiscadora", 1, 1);
+        jogo.adicionar("granito", "P1", 2, 1);
+        int seca = jogo.golpeDaVez(0, 1, (menor, maior) -> maior).dano();
+        jogo.vestir(0, "gelo");
+        Golpe golpe = jogo.golpeDaVez(0, 1, (menor, maior) -> maior);
+        assertEquals(Elemento.GELO, golpe.elemento());
+        assertEquals(seca, golpe.dano());
+        assertTrue(seca > jogo.tipoDe(0).golpe((menor, maior) -> maior, 1).dano());
+    }
+
     /** O fogo do braseiro não pega na arma de quem não sabe usá-lo: o golpe continua comum. */
     @Test
     void fogoEmQuemNaoSabeUsarNaoEElemento() { assertEquals(5, daVaqueira("fogo", "geada")); }

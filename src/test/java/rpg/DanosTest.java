@@ -106,6 +106,11 @@ class DanosTest {
     }
 
     @Test
+    void casaQueSobraNaoPassa() {
+        assertEquals("danos.txt, linha 3: esperava 7 colunas, vieram 8", defeito(com(2, INTEIRA.get(2) + ";normal")));
+    }
+
+    @Test
     void repetirNaoPassa() {
         assertEquals("danos.txt, linha 6: golpe repetido: gelo", defeito(com(5, INTEIRA.get(4))));
         assertEquals("danos.txt, linha 1: matéria repetida: fogo", defeito(com(0, "golpe;comum;osso;pedra;ferro;fogo;fogo")));
