@@ -21,10 +21,10 @@ class BarrasTest {
 
     private String escrito() { return bytes.toString(StandardCharsets.UTF_8).replace("\r\n", "\n"); }
 
-    static Quadro quadro(Quadro.Pessoa... pessoas) { return new Quadro(0, 0, List.of(), List.of(pessoas)); }
+    static Quadro quadro(Quadro.Pessoa... pessoas) { return new Quadro(0, 0, List.of(), List.of(pessoas), List.of(), List.of()); }
 
     static Quadro.Pessoa pessoa(String nome, boolean heroi, int vida, int cheia) {
-        return new Quadro.Pessoa(nome, heroi, vida, cheia, "", List.of());
+        return new Quadro.Pessoa(nome, heroi, vida, cheia, "", List.of(), 0, 0);
     }
 
     private final Quadro comeco = quadro(pessoa("Ana", true, 30, 30), pessoa("B1", false, 14, 14));

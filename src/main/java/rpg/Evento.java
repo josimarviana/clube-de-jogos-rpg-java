@@ -8,6 +8,9 @@ public sealed interface Evento {
     /** Uma fala da página da campanha. */
     record Fala(String texto) implements Evento {}
 
+    /** Uma vez terminou, e a mesa ficou assim. */
+    record Vez(Quadro quadro) implements Evento {}
+
     /** A mesa foi trocada inteira: alguém desfez uma vez ou voltou para o giz. */
     record Voltou(Quadro quadro) implements Evento {}
 }

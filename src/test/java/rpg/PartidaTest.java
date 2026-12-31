@@ -49,7 +49,7 @@ class PartidaTest {
         Partida partida = abrir();
         Quadro antes = partida.quadro();
         assertEquals("#Ap.~~~..^~GCR#", antes.mapa().get(3));
-        assertEquals(new Quadro.Pessoa("Ana", true, 30, 30, "", List.of("bênção", "anel")), antes.pessoas().get(0));
+        assertEquals(new Quadro.Pessoa("Ana", true, 30, 30, "", List.of("bênção", "anel"), 1, 3), antes.pessoas().get(0));
         partida.rodada();
         assertEquals("#Ap.~~~..^~GCR#", antes.mapa().get(3));   // o quadro antigo não muda
         assertEquals(1, partida.quadro().rodada());

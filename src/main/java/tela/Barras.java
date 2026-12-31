@@ -23,6 +23,7 @@ class Barras implements Ouvinte {
             case Evento.Vida v -> { vidas.put(v.quem(), v); saida.println("    " + linha(v)); }
             case Evento.Voltou v -> copiar(v.quadro());
             case Evento.Fala f -> { }
+            case Evento.Vez v -> { }
         }
     }
 

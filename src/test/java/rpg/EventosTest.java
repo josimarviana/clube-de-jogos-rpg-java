@@ -59,9 +59,11 @@ class EventosTest {
         List<Evento> ouvido = new ArrayList<>();
         partida.assinar(ouvido::add);
         partida.rodada();
-        assertEquals(List.of(), ouvido);   // na primeira rodada, todos só andaram
+        assertEquals(List.of(), ouvido.stream().filter(e -> !(e instanceof Evento.Vez)).toList());   // todos só andaram
+        assertEquals(partida.quadro().pessoas().size(), ouvido.size());   // e a tela ficou sabendo de cada vez
+        ouvido.clear();
         assertTrue(partida.rodada().contains("Vaqueira acerta M1 com laço: 6 de dano, vida 0"));
-        assertEquals(List.of(new Evento.Vida("M1", 0, 6)), ouvido);
+        assertEquals(List.of(new Evento.Vida("M1", 0, 6)), ouvido.stream().filter(e -> !(e instanceof Evento.Vez)).toList());
     }
 
     @Test

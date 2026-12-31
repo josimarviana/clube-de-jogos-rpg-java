@@ -12,6 +12,7 @@ import java.util.Random;
 /** A porta do motor. Quem está fora do pacote joga por aqui, e só por aqui. */
 public final class Partida {
     private Jogo jogo;
+    private final Arraial arraial;
     private final Mural mural;   // da partida, e não da mesa: a mesa troca quando se desfaz
     private Marca giz;
     private int feitasNoGiz;   // quantas jogadas já estavam feitas quando o giz foi riscado
@@ -22,6 +23,7 @@ public final class Partida {
     private Partida(String sala, Dado dado, Dado sorte) throws IOException {
         this.mural = new Mural();
         this.jogo = mesa(sala, dado, mural);
+        this.arraial = Arraial.daSala(Path.of("campanha"), sala);
         this.sorte = sorte;
         this.giz = new Marca(jogo);   // a porta da sala já vem riscada
     }
@@ -123,9 +125,10 @@ public final class Partida {
             Jogada jogada = desfeitas.pop();
             jogada.fazer(jogo);
             feitas.push(jogada);
-            return true;
+        } else {
+            feitas.push(Jogada.nova(jogo, sorte));
         }
-        feitas.push(Jogada.nova(jogo, sorte));
+        mural.ouvir(new Evento.Vez(quadro()));
         return true;
     }
 
@@ -142,9 +145,9 @@ public final class Partida {
         for (int i = 0; i < jogo.nome.size(); i++) {
             if (jogo.x.get(i) < 0) continue;   // ainda não entrou no mapa
             pessoas.add(new Quadro.Pessoa(jogo.nome.get(i), jogo.heroi(i), Math.max(0, jogo.vida.get(i)),
-                    jogo.vidaCheia.get(i), jogo.item.get(i), Itens.nomes(jogo.tipoDe(i))));
+                    jogo.vidaCheia.get(i), jogo.item.get(i), Itens.nomes(jogo.tipoDe(i)), jogo.x.get(i), jogo.y.get(i)));
         }
-        return new Quadro(jogo.rodada, jogo.cofre.ouro(), jogo.tela.mapa(), pessoas);
+        return new Quadro(jogo.rodada, jogo.cofre.ouro(), jogo.tela.mapa(), pessoas, arraial.casas(jogo.cofre.ouro()), diario());
     }
 
     /** O que esperar do golpe de alguém. Perguntar não muda a batalha. */

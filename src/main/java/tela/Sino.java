@@ -28,6 +28,7 @@ class Sino implements Ouvinte {
             }
             case Evento.Voltou v -> copiar(v.quadro());
             case Evento.Fala f -> { }
+            case Evento.Vez v -> { }
         }
     }
 
