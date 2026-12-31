@@ -33,6 +33,8 @@ public class Painel {
     }
 
     void jogar(Scanner teclado) {
+        Barras.TODAS.clear();
+        for (Quadro.Pessoa p : partida.quadro().pessoas()) Barras.mudou(p.nome(), p.vida(), p.vidaCheia());
         partida.diario().forEach(saida::println);
         desenhar();
         saida.println(AJUDA);
@@ -73,7 +75,7 @@ public class Painel {
         saida.println("-- rodada " + quadro.rodada() + ", ouro " + quadro.ouro());
         quadro.mapa().forEach(saida::println);
         for (Quadro.Pessoa p : quadro.pessoas()) {
-            if (p.vida() > 0) saida.println(p.nome() + " " + p.vida() + "/" + p.vidaCheia());
+            if (p.vida() > 0) saida.println(Barras.TODAS.get(p.nome()));
         }
     }
 

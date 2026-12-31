@@ -5,6 +5,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import tela.Barras;
 
 // A batalha: quem joga, quando e contra quem. Antes de mexer, rode os testes. -- B.
 class Jogo {
@@ -406,6 +407,8 @@ class Jogo {
             }
             x.set(i, nx);
             y.set(i, ny);
+            // a barra acompanha quem anda -- B.
+            if (vida.get(i) > 0) Barras.mudou(nome.get(i), vida.get(i), vidaCheia.get(i));
             passo--;
             // a água cansa, menos quem voa
             if (chao.em(nx, ny) == '~' && !tipoDe(i).voa()) passo--;
