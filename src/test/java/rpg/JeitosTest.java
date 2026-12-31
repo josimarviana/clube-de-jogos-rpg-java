@@ -91,6 +91,31 @@ class JeitosTest {
     }
 
     @Test
+    void guardaSemNinguemPertoNaoTiraAVezDosOutros() {
+        Jogo jogo = RegrasTest.mesa();
+        jogo.adicionar("pedra", "P1", 9, 1);
+        jogo.adicionar("goblin", "G2", 8, 1);
+        jogo.adicionar("guerreiro", "Ana", 1, 1);
+        jogo.mudarJeito(0, "guarda", "guarda");
+        assertEquals("P1", jogo.vezSeguinte(jogo::jogarDado));   // o plano dele não tem alvo
+        assertEquals("G2", jogo.vezSeguinte(jogo::jogarDado));
+    }
+
+    @Test
+    void oOleoVaiEmQuemOJeitoEscolheu() {
+        Jogo jogo = RegrasTest.mesa();
+        jogo.adicionar("tropeiro", "Tropeiro", 5, 1);
+        jogo.adicionar("goblin", "G1", 4, 1);
+        jogo.adicionar("goblin", "G2", 7, 1);
+        jogo.vida.set(2, 9);                                     // o mais fraco, a duas casas
+        jogo.item.set(0, "óleo");
+        jogo.mudarJeito(0, "mira", "mira");
+        new VezNaMesa(jogo, 0).agir();
+        assertEquals(12, jogo.vida.get(1));
+        assertTrue(jogo.vida.get(2) < 9);
+    }
+
+    @Test
     void oGuardaVoltaParaOPostoENaoBateEmQuemEstaFora() {
         Jogo jogo = RegrasTest.mesa();
         jogo.adicionar("pedra", "P1", 9, 1);
