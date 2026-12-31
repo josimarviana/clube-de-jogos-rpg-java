@@ -1,0 +1,16 @@
+# Crônicas do Córrego Rico, página 13: a sala da coluna-mestra. Escrito pela Carla.
+# jeito;nomes;o de sempre;o de quando está mal ferido (se for outro)
+cofre;12
+vaqueira;Vaqueira;1;1
+guerreiro;Ana;1;2
+raizeira;Raizeira;1;3
+faiscadora;Faiscadora;1;4
+latão;L1;11;4
+latão;L2;12;3
+goblin;G1;13;3
+morcego;M1;12;2
+pedra;P1;9;2
+ardósia;P2;10;3
+jeito;L1, L2;caça;foge
+jeito;M1;mira
+> Olhem onde eles param.

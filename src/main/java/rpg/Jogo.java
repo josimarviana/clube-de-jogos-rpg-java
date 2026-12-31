@@ -20,6 +20,7 @@ class Jogo {
     List<Integer> veneno = new ArrayList<>();
     List<Estado> estado = new ArrayList<>();   // pronto, de tocaia, atordoado ou caído
     List<String> item = new ArrayList<>();
+    List<String> jeito = new ArrayList<>();   // "caça", "mira" ou "foge" -- B.
 
     Chao chao = new ChaoDeTexto(List.of());   // até alguém trazer o mapa
     Tela tela = new Tela(this);
@@ -60,6 +61,7 @@ class Jogo {
         veneno.addAll(outro.veneno);
         estado.addAll(outro.estado);    // os estados não mudam por dentro: dá para dividir
         item.addAll(outro.item);
+        jeito.addAll(outro.jeito);
         chao = outro.chao.copia();      // o chão muda: a poção sai do lugar
         esquadroes = outro.esquadroes.copia();
         diario = outro.diario.copia();
@@ -85,6 +87,7 @@ class Jogo {
         veneno.add(0);
         estado.add(new Pronto());
         item.add(r.item());
+        jeito.add("caça");
         vida.add(r.vidaCheia());
         vidaCheia.add(r.vidaCheia());
     }
@@ -125,6 +128,11 @@ class Jogo {
                 }
                 if (campos[0].equals("tocaia")) {
                     for (String quemSe : campos[1].split(",\\s*")) estado.set(quem(quemSe), new DeTocaia());
+                    continue;
+                }
+                if (campos[0].equals("jeito")) {
+                    String jeitos = campos.length > 3 ? campos[2] + ";" + campos[3] : campos[2];
+                    for (String quemE : campos[1].split(",\\s*")) jeito.set(quem(quemE), jeitos);
                     continue;
                 }
                 if (campos[0].equals("grupo")) {
@@ -207,8 +215,20 @@ class Jogo {
 
     /** O adversário mais perto, ou -1 se não há nenhum de pé. Quem está de tocaia só é visto de perto. */
     int alvoMaisPerto(int i) {
+        // o medroso, mal ferido, não quer briga -- B.
+        if (jeito.get(i).endsWith(";foge") && malFerido(i)) return -1;
+        if (jeito.get(i).startsWith("mira")) return alvoMaisFraco(i);
         int alvo = alvoMaisPerto(i, true);
         return alvo != -1 ? alvo : alvoMaisPerto(i, false);   // só sobrou quem se esconde: vai assim mesmo
+    }
+
+    private int alvoMaisFraco(int i) {
+        int alvo = -1, menor = 999;
+        for (int j = 0; j < tipo.size(); j++) {
+            if (vida.get(j) <= 0 || x.get(j) < 0 || heroi(j) == heroi(i)) continue;
+            if (vida.get(j) < menor) { menor = vida.get(j); alvo = j; }
+        }
+        return alvo;
     }
 
     private int alvoMaisPerto(int i, boolean soOsVistos) {
