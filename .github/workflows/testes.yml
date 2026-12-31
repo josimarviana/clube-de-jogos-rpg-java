@@ -19,6 +19,7 @@ jobs:
           java -cp target/classes rpg.Main sala-11 9 | grep -q 'Vaqueira está sem equilíbrio e perde a vez'
           java -cp target/classes rpg.Main sala-12 3 > /dev/null && tail -2 batalha.txt
           java -cp target/classes rpg.Main sala-13 3 | grep -q 'Bronze atola na lama'
+          java -cp target/classes rpg.Main sala-14 6 | grep -q 'o fogo queima G1: 8 de dano'
           { echo; echo Ana; yes '' | head -40; } | java -cp target/classes tela.Painel sala-10 12 | grep -q 'A sala é de vocês.'
       - name: As barras e o sino escutam a batalha
         run: |
