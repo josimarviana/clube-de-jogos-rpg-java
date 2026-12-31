@@ -1,0 +1,208 @@
+RPG do clube, batalha de <quando>
+Pisem onde eu pisar.
+###############  Mariana [##########] verde
+#....,,.,.....#  Ana [##########] verde
+#A..,,,,,,B.G.#  Vaqueira [##########] verde
+#RM..,,,,..G..#  Raizeira [##########] verde
+#V..,,,,,,L.P.#  Bronze [##########] verde
+#....,.,,.....#  Latão [##########] verde
+###############  G1 [##########] verde
+G2 [##########] verde
+P1 [##########] verde
+-- rodada 1
+Mariana mostra onde pisar, e a lama firma
+###############  Mariana [##########] verde
+#....,,.,.....#  Ana [##########] verde
+#..A.,,,,B.G..#  Vaqueira [##########] verde
+#..R.,,,,.G...#  Raizeira [##########] verde
+#...V,,,,L.P..#  Bronze [##########] verde
+#....,.,,.....#  Latão [##########] verde
+###############  G1 [##########] verde
+G2 [##########] verde
+P1 [##########] verde
+vivos: 9, ouro: 11
+-- rodada 2
+Mariana mostra onde pisar, e a lama firma
+Vaqueira acerta Latão com laço: 7 de dano, vida 9
+o laço puxa Latão
+Bronze atola na lama
+Latão atola na lama
+Latão acerta Vaqueira com punho: 4 de dano, vida 22
+###############  Mariana [##########] verde
+#....,,.,.....#  Ana [##########] verde
+#....A,,,BG...#  Vaqueira [########..] verde
+#...MR,,,G....#  Raizeira [##########] verde
+#.....,VL,P...#  Bronze [##########] verde
+#....,.,,.....#  Latão [#####.....] amarela
+###############  G1 [##########] verde
+G2 [##########] verde
+P1 [##########] verde
+vivos: 9, ouro: 10
+-- rodada 3
+Mariana mostra onde pisar, e a lama firma
+Vaqueira atola na lama
+Vaqueira acerta Latão com laço: 3 de dano, vida 6
+Raizeira acerta Latão com cajado: 5 de dano, vida 1
+Bronze acerta Ana com punho: 3 de dano, vida 27
+Latão acerta Vaqueira com punho: 6 de dano, vida 16
+G1 (goblin) acerta Raizeira com adaga: 5 de dano, vida 15
+###############  Mariana [##########] verde
+#....,,.,.....#  Ana [#########.] verde
+#......ABG....#  Vaqueira [######....] amarela
+#....M.RG.....#  Raizeira [#######...] verde
+#......VLP....#  Bronze [##########] verde
+#....,.,,.....#  Latão [..........] vermelha
+###############  G1 [##########] verde
+G2 [##########] verde
+P1 [##########] verde
+vivos: 9, ouro: 9
+-- rodada 4
+Mariana mostra onde pisar, e a lama firma
+Ana (guerreiro) acerta Bronze com espada: 8 de dano, vida 12
+Vaqueira acerta Latão com laço: 7 de dano, vida 0
+Latão caiu!
+Raizeira acerta G1 com cajado: 5 de dano, vida 7
+Bronze atola na lama
+Bronze acerta Ana com punho: 5 de dano, vida 22
+G1 atola na lama
+G1 (goblin) acerta Raizeira com adaga: 3 de dano, vida 12
+G2 (goblin) acerta Ana com adaga: 5 de dano, vida 17
+P1 atola na lama
+###############  Mariana [##########] verde
+#....,,.,.....#  Ana [#####.....] amarela
+#......AG.....#  Vaqueira [######....] amarela
+#.....MRG.....#  Raizeira [######....] amarela
+#......V.P....#  Bronze [######....] amarela
+#....,.,,.....#  G1 [#####.....] amarela
+###############  G2 [##########] verde
+P1 [##########] verde
+vivos: 8, ouro: 11
+-- rodada 5
+Ana (guerreiro) acerta Bronze com espada: 8 de dano, vida 4
+Vaqueira acerta G1 com laço: 4 de dano, vida 3
+Raizeira acerta G1 com cajado: 3 de dano, vida 0
+G1 caiu!
+Bronze acerta Ana com punho: 8 de dano, vida 9
+G2 (goblin) acerta Ana com adaga: 2 de dano, vida 7
+P1 (pedra) acerta Vaqueira com punho: 4 de dano, vida 12
+###############  Mariana [##########] verde
+#....,,.,.....#  Ana [##........] vermelha
+#......AG.....#  Vaqueira [####......] vermelha
+#......R......#  Raizeira [######....] amarela
+#.......VP....#  Bronze [##........] vermelha
+#....,.,,.....#  G2 [##########] verde
+###############  P1 [##########] verde
+vivos: 7, ouro: 15
+-- rodada 6
+Ana (guerreiro) acerta Bronze com espada: 7 de dano, vida 0
+Bronze caiu!
+Vaqueira acerta P1 com laço: 2 de dano, vida 18
+Raizeira cuida de Ana: vida 13
+G2 (goblin) acerta Ana com adaga: 4 de dano, vida 9
+P1 (pedra) acerta Vaqueira com punho: 3 de dano, vida 9
+###############  Mariana [##########] verde
+#....,,.,.....#  Ana [###.......] vermelha
+#......AG.....#  Vaqueira [###.......] vermelha
+#......RM.....#  Raizeira [######....] amarela
+#.......VP....#  G2 [##########] verde
+#....,.,,.....#  P1 [#########.] verde
+###############
+vivos: 6, ouro: 19
+-- rodada 7
+Ana (guerreiro) acerta G2 com espada: 11 de dano, vida 1
+o golpe empurra G2
+Vaqueira acerta P1 com laço: 3 de dano, vida 15
+Raizeira cuida de Ana: vida 15
+G2 (goblin) acerta Ana com adaga: 4 de dano, vida 11
+P1 (pedra) acerta Vaqueira com punho: 5 de dano, vida 4
+###############  Mariana [##########] verde
+#....,,.,.....#  Ana [###.......] vermelha
+#......AG.....#  Vaqueira [#.........] vermelha
+#......RM.....#  Raizeira [######....] amarela
+#.......VP....#  G2 [..........] vermelha
+#....,.,,.....#  P1 [#######...] verde
+###############
+vivos: 6, ouro: 18
+-- rodada 8
+Ana (guerreiro) acerta G2 com espada: 9 de dano, vida 0
+G2 caiu!
+Vaqueira acerta P1 com laço: 3 de dano, vida 12
+Raizeira cuida de Vaqueira: vida 10
+P1 (pedra) acerta Vaqueira com punho: 6 de dano, vida 4
+Vaqueira perde o equilíbrio
+###############  Mariana [##########] verde
+#....,,.,.....#  Ana [###.......] vermelha
+#......A......#  Vaqueira [#.........] vermelha
+#......RM.....#  Raizeira [######....] amarela
+#.......VP....#  P1 [######....] amarela
+#....,.,,.....#
+###############
+vivos: 5, ouro: 22
+-- rodada 9
+Vaqueira está sem equilíbrio e perde a vez
+Raizeira cuida de Vaqueira: vida 10
+P1 (pedra) acerta Vaqueira com punho: 6 de dano, vida 4
+Vaqueira perde o equilíbrio
+###############  Mariana [##########] verde
+#....,,.,.....#  Ana [###.......] vermelha
+#........A....#  Vaqueira [#.........] vermelha
+#......R.M....#  Raizeira [######....] amarela
+#.......VP....#  P1 [######....] amarela
+#....,.,,.....#
+###############
+vivos: 5, ouro: 21
+-- rodada 10
+Ana (guerreiro) acerta P1 com espada: 4 de dano, vida 8
+Vaqueira está sem equilíbrio e perde a vez
+Raizeira cuida de Vaqueira: vida 10
+P1 (pedra) acerta Ana com punho: 5 de dano, vida 6
+###############  Mariana [##########] verde
+#....,,.,.....#  Ana [##........] vermelha
+#.............#  Vaqueira [###.......] vermelha
+#......R.A....#  Raizeira [######....] amarela
+#.......VP....#  P1 [####......] vermelha
+#....,.,,.....#
+###############
+vivos: 5, ouro: 20
+-- rodada 11
+Ana (guerreiro) acerta P1 com espada: 3 de dano, vida 5
+Vaqueira acerta P1 com laço: 2 de dano, vida 3
+Raizeira cuida de Ana: vida 12
+P1 (pedra) acerta Ana com punho: 7 de dano, vida 5
+Ana perde o equilíbrio
+###############  Mariana [##########] verde
+#....,,.,.....#  Ana [#.........] vermelha
+#.............#  Vaqueira [###.......] vermelha
+#......R.A....#  Raizeira [######....] amarela
+#.......VP....#  P1 [#.........] vermelha
+#....,.,,.....#
+###############
+vivos: 5, ouro: 19
+-- rodada 12
+Ana está sem equilíbrio e perde a vez
+Vaqueira acerta P1 com laço: 2 de dano, vida 1
+Raizeira cuida de Ana: vida 11
+P1 (pedra) acerta Ana com punho: 9 de dano, vida 2
+Ana perde o equilíbrio
+###############  Mariana [##########] verde
+#....,,.,.....#  Ana [..........] vermelha
+#.............#  Vaqueira [###.......] vermelha
+#......R.A....#  Raizeira [######....] amarela
+#.......VP....#  P1 [..........] vermelha
+#....,.,,.....#
+###############
+vivos: 5, ouro: 18
+-- rodada 13
+Ana está sem equilíbrio e perde a vez
+Vaqueira acerta P1 com laço: 3 de dano, vida 0
+P1 caiu!
+Raizeira cuida de Ana: vida 8
+###############  Mariana [##########] verde
+#....,,.,.....#  Ana [##........] vermelha
+#.............#  Vaqueira [###.......] vermelha
+#......R.A....#  Raizeira [######....] amarela
+#.......V.....#
+#....,.,,.....#
+###############
+vivos: 4, ouro: 27
+== fim: Mariana=10 Ana=8 Vaqueira=10 Raizeira=12 Bronze=0 Latão=0 G1=0 G2=0 P1=0
