@@ -21,6 +21,8 @@ jobs:
           java -cp target/classes rpg.Main sala-13 3 | grep -q 'Bronze atola na lama'
           java -cp target/classes rpg.Main sala-14 6 | grep -q 'o fogo queima G1: 8 de dano'
           { echo; echo Ana; yes '' | head -40; } | java -cp target/classes tela.Painel sala-10 12 | grep -q 'A sala é de vocês.'
+      - name: O terminal mostra o arraial, e uma casa fica acesa
+        run: yes '' | head -12 | java -cp target/classes tela.Painel sala-14 14 | grep -qxF 'arraial [ ][ ][ ][*][ ][ ]'
       - name: As barras e o sino escutam a batalha
         run: |
           yes '' | head -30 | java -cp target/classes tela.Painel sala-12 2 > escuta.txt

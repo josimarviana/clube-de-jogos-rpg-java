@@ -8,8 +8,9 @@ Aqui você recebe um jogo **pronto e mal arrumado**: o protótipo do Bruno, um R
 
 | Pasta | O que é |
 |---|---|
-| `src/main/java/rpg/` | o jogo: `Jogo` conduz a batalha; `Regras` faz as contas, `Tela` desenha, `Diario` registra e `Chao` cuida do mapa (aula 4). Cada tipo de personagem é uma classe que estende `Tipo`, e `Tipos` tem a lista (aula 5). `Dado`, `Alvo` e `Queda` são interfaces pequenas: o jogo só conhece o pedido, e `Sorteio`, `AlvoNaMesa` e `QuedaNaMesa` o cumprem (aula 6). `Ficha` guarda os números de um guardião, e `Fabrica` escolhe a classe dele (aula 7). `Heroi` é um herói pronto, `Heroi.Montagem` o monta, e `Oficios` tem as sete receitas (aula 8). `Marca` guarda uma cópia do jogo, para voltar a ela, e cada mesa tem o seu `Cofre` (aula 9). `Equipado` é uma camada por cima de um personagem, `ComFogo`, `ComAnel` e `ComBencao` são os itens, e `Itens` os empilha pelo nome (aula 10). `Parte` é uma pessoa (`Um`) ou um grupo (`Grupo`), e `Esquadroes` monta as árvores que a página pede (aula 11). `Chao` é o que o jogo pergunta ao mapa: `ChaoDeTexto` responde com o texto das salas, `MapaAntigo` traduz o tabuleiro das damas, e `Mapas` escolhe entre os dois (aula 12). `Partida` é a porta do motor: quem está fora do pacote só enxerga ela e o que sai por ela, `Quadro` e `Previsao` (aula 13). Cada personagem está num `Estado`: `Pronto`, `DeTocaia`, `Atordoado` ou `Caido`. O estado joga a vez e diz qual vem depois; `Vez` é o que ele pode pedir à mesa, e `VezNaMesa` cumpre (aula 14). `Jeito` decide a vez de cada um: olha a mesa pelo `Olhar` e devolve um `Plano`, que a mesa cumpre; `Caca`, `Mira`, `Foge`, `Guarda` e `AteFerir` são os jeitos, e `Jeitos` os acha pelo nome escrito na campanha (aula 16). `Evento` é algo que já aconteceu; quem é `Ouvinte` assina na `Partida`, recebe uma `Assinatura` para fechar, e o `Mural` repassa cada evento a todos (aula 17). `VezNaMesa` tem o roteiro da vez, um só para todos; `VezDeHeroi`, `VezDeGuardiao` e `VezDaFidalga` preenchem as partes que mudam (aula 18). `Golpe` diz do que é feito (`Elemento`), cada tipo diz do que é feito (`Materia`), e `Danos` lê em `campanha/danos.txt` o que um faz no outro (`Efeito`); `ComTempera` é a arma temperada no gelo ou na pedra (aula 19). |
-| `src/main/java/tela/` | o painel, que joga uma rodada por vez. Do motor, só conhece a `Partida` (aula 13). Desfaz uma vez, refaz igual e grava as jogadas (aula 15). As `Barras` e o `Sino` não perguntam nada durante a batalha: escutam (aula 17) |
+| `src/main/java/rpg/` | o jogo: `Jogo` conduz a batalha; `Regras` faz as contas, `Tela` desenha, `Diario` registra e `Chao` cuida do mapa (aula 4). Cada tipo de personagem é uma classe que estende `Tipo`, e `Tipos` tem a lista (aula 5). `Dado`, `Alvo` e `Queda` são interfaces pequenas: o jogo só conhece o pedido, e `Sorteio`, `AlvoNaMesa` e `QuedaNaMesa` o cumprem (aula 6). `Ficha` guarda os números de um guardião, e `Fabrica` escolhe a classe dele (aula 7). `Heroi` é um herói pronto, `Heroi.Montagem` o monta, e `Oficios` tem as sete receitas (aula 8). `Marca` guarda uma cópia do jogo, para voltar a ela, e cada mesa tem o seu `Cofre` (aula 9). `Equipado` é uma camada por cima de um personagem, `ComFogo`, `ComAnel` e `ComBencao` são os itens, e `Itens` os empilha pelo nome (aula 10). `Parte` é uma pessoa (`Um`) ou um grupo (`Grupo`), e `Esquadroes` monta as árvores que a página pede (aula 11). `Chao` é o que o jogo pergunta ao mapa: `ChaoDeTexto` responde com o texto das salas, `MapaAntigo` traduz o tabuleiro das damas, e `Mapas` escolhe entre os dois (aula 12). `Partida` é a porta do motor: quem está fora do pacote só enxerga ela e o que sai por ela, `Quadro` e `Previsao` (aula 13). Cada personagem está num `Estado`: `Pronto`, `DeTocaia`, `Atordoado` ou `Caido`. O estado joga a vez e diz qual vem depois; `Vez` é o que ele pode pedir à mesa, e `VezNaMesa` cumpre (aula 14). `Jeito` decide a vez de cada um: olha a mesa pelo `Olhar` e devolve um `Plano`, que a mesa cumpre; `Caca`, `Mira`, `Foge`, `Guarda` e `AteFerir` são os jeitos, e `Jeitos` os acha pelo nome escrito na campanha (aula 16). `Evento` é algo que já aconteceu; quem é `Ouvinte` assina na `Partida`, recebe uma `Assinatura` para fechar, e o `Mural` repassa cada evento a todos (aula 17). `VezNaMesa` tem o roteiro da vez, um só para todos; `VezDeHeroi`, `VezDeGuardiao` e `VezDaFidalga` preenchem as partes que mudam (aula 18). `Golpe` diz do que é feito (`Elemento`), cada tipo diz do que é feito (`Materia`), e `Danos` lê em `campanha/danos.txt` o que um faz no outro (`Efeito`); `ComTempera` é a arma temperada no gelo ou na pedra (aula 19). `Arraial` sabe o que acende cada casa, e o `Quadro` leva a rua, o diário e o lugar de cada um para quem desenha (aula 20). |
+| `src/main/java/controle/` | `Pedido` é o que se pode pedir, e `Controle` vê se cabe agora e passa ao motor. Não desenha nem escreve: serve ao painel e à janela (aula 20) |
+| `src/main/java/tela/` | a janela do jogo, em Swing, que já vem no JDK: `Janela` transforma o clique em pedido, `Mapa` e `Rua` só desenham (aula 20). E o painel, que joga uma rodada por vez no terminal. Do motor, só conhece a `Partida` (aula 13). Desfaz uma vez, refaz igual e grava as jogadas (aula 15). As `Barras` e o `Sino` não perguntam nada durante a batalha: escutam (aula 17) |
 | `src/main/java/damas/` | o tabuleiro do livro 1, passado de C++ para Java. Ele não conhece o RPG, e o RPG não mexe nele (aula 12) |
 | `campanha/` | o mapa e os personagens da entrada da mina, a primeira página das *Crônicas do Córrego Rico* |
 | `campanha/tipos.txt` | os guardiões, uma linha para cada tipo (aula 7) |
@@ -28,6 +29,7 @@ Aqui você recebe um jogo **pronto e mal arrumado**: o protótipo do Bruno, um R
 | `campanha/sala-13/` | a galeria da lama, em que a Mariana desce com o grupo (aula 18) |
 | `campanha/sala-14/` | a última parede, com guardiões de fogo, de gelo e de pedra (aula 19) |
 | `campanha/danos.txt` | a tabela da página 15: o que cada golpe faz em cada matéria (aula 19) |
+| `campanha/arraial.txt` | as casas do arraial e o que acende cada uma; uma sala pode trazer o arraial daquela noite, como a `sala-14` (aula 20) |
 | `src/test/java/` | os testes de cada aula |
 | `src/test/resources/aprovados/` | os textos aprovados (aula 2) |
 
@@ -56,7 +58,13 @@ java -cp target/classes rpg.Main sala-3 7  # a terceira, com a semente 7: sempre
 java -cp target/classes rpg.Main sala-6 14 10  # a sexta, semente 14, com até dez tentativas
 ```
 
-Para jogar uma rodada por vez, ver a ficha de cada um e voltar para o giz, abra o painel (aula 13):
+Para jogar na janela, com o arraial em cima (aula 20):
+
+```bash
+java -cp target/classes tela.Janela sala-14 14
+```
+
+Para jogar uma rodada por vez no terminal, ver a ficha de cada um e voltar para o giz, abra o painel (aula 13):
 
 ```bash
 java -cp target/classes tela.Painel sala-10 12
@@ -97,7 +105,10 @@ A batalha inteira fica gravada em `batalha.txt`.
 ./mvnw test -Dtest='MuralTest,EventosTest,BarrasTest,PainelTest'      # aula 17
 ./mvnw test -Dtest='RoteiroTest,LamaTest,DecimaTerceiraSalaTest'      # aula 18
 ./mvnw test -Dtest='DanosTest,TemperaTest,DecimaQuartaSalaTest'       # aula 19
+./mvnw test -Dtest='ArraialTest,ControleTest,JanelaTest,CamadasTest'  # aula 20
 ```
+
+Os testes da janela desenham numa imagem na memória. Rodam em qualquer computador, até sem monitor.
 
 Quando um texto aprovado muda, o teste falha e deixa um arquivo `.recebido.txt` ao lado do aprovado. Leia a diferença. Se a mudança foi de propósito, troque o aprovado pelo recebido. Se não foi, desfaça o que mudou.
 
@@ -109,7 +120,7 @@ Cada aula tem uma etiqueta (`aula-01`, `aula-02`...), com o código **no fim** d
 git switch -c minha-aula-02 aula-01
 ```
 
-Nas aulas 3 a 19, cada passo da refatoração é um commit. Veja-os em ordem:
+Nas aulas 3 a 20, cada passo da refatoração é um commit. Veja-os em ordem:
 
 ```bash
 git log --oneline --reverse aula-02..aula-03
@@ -129,6 +140,7 @@ git log --oneline --reverse aula-15..aula-16
 git log --oneline --reverse aula-16..aula-17
 git log --oneline --reverse aula-17..aula-18
 git log --oneline --reverse aula-18..aula-19
+git log --oneline --reverse aula-19..aula-20
 ```
 
 O jogo tem defeitos conhecidos, e alguns testes os registram de propósito. Não corrija antes de a aula pedir.
