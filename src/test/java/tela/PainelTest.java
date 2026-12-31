@@ -92,6 +92,11 @@ class PainelTest {
         assertFalse(saida.contains("A sala é de vocês.") || saida.contains("O grupo caiu."), saida);
     }
 
+    @Test
+    void semNadaParaDesfazerOPainelDiz() throws Exception {
+        assertTrue(jogar("desfazer\nsair\n").endsWith("não há o que desfazer\n"));
+    }
+
     // ---- caso inválido
     @Test
     void nomeQueNaoEstaNaSala() throws Exception {
