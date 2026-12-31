@@ -70,6 +70,25 @@ class CadernosTest {
         assertEquals(diarios.get(0), diarios.get(1));
     }
 
+    /** Na Arena, o jogo chega num arquivo .jar só. Lá dentro, um caminho com uma barra a mais não abre. */
+    @Test
+    void oPacoteAbreDentroDeUmJar(@TempDir Path lugar) throws Exception {
+        Path classes = Path.of("target", "classes"), jar = lugar.resolve("rpg.jar");
+        try (var saida = new java.util.jar.JarOutputStream(Files.newOutputStream(jar)); Stream<Path> arquivos = Files.walk(classes)) {
+            for (Path arquivo : arquivos.filter(Files::isRegularFile).toList()) {
+                saida.putNextEntry(new java.util.jar.JarEntry(classes.relativize(arquivo).toString().replace('\\', '/')));
+                Files.copy(arquivo, saida);
+            }
+        }
+        try (var outro = new java.net.URLClassLoader(new java.net.URL[] {jar.toUri().toURL()}, ClassLoader.getPlatformClassLoader())) {
+            Class<?> classe = outro.loadClass("arquivos.CadernoNoPacote");
+            Object caderno = classe.getConstructor().newInstance();
+            var pagina = classe.getMethod("pagina", String.class, String.class);
+            assertEquals(new CadernoNoPacote().pagina("", "campanha.txt"), pagina.invoke(caderno, "", "campanha.txt"));
+            assertEquals(new CadernoNoPacote().pagina("sala-14", "arraial.txt"), pagina.invoke(caderno, "sala-14", "arraial.txt"));
+        }
+    }
+
     // ---- quem escolhe
     @Test
     void comAPastaValeAPasta(@TempDir Path lugar) {

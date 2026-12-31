@@ -39,8 +39,11 @@ class HexagonoTest {
     void aTabelaDosDanosTambemEDeCadaUma() {
         List<String> tabela = new ArrayList<>(new CadernoCombinado().exigir("", "danos.txt"));
         tabela.set(1, "comum;dobro;normal;normal;normal;normal;normal");
-        Partida normal = Partida.abrir(new CadernoCombinado(), "", 7);
-        Partida dobro = Partida.abrir(new CadernoCombinado().com("", "danos.txt", tabela.toArray(new String[0])), "", 7);
+        String[] lado = {"guerreiro;Ana;1;1", "goblin;G1;2;1"};
+        Partida normal = Partida.abrir(new CadernoCombinado().com("", "campanha.txt", lado), "", 7);
+        Partida dobro = Partida.abrir(new CadernoCombinado().com("", "campanha.txt", lado)
+                .com("", "danos.txt", tabela.toArray(new String[0])), "", 7);
+        assertEquals(2, normal.previsao("G1").menor());
         assertEquals(2 * normal.previsao("G1").menor(), dobro.previsao("G1").menor());
         assertEquals(2 * normal.previsao("G1").maior(), dobro.previsao("G1").maior());
     }
@@ -67,10 +70,17 @@ class HexagonoTest {
     void quemPerdeTentaDeNovo() {
         Caderno dificil = new CadernoCombinado().com("", "tipos.txt", "goblin;comum;60;2;porrete;4;9;1");
         List<String> tela = new ArrayList<>();
-        Batalha.inteira(dificil, "", 1, 3, tela::add);
+        String texto = Batalha.inteira(dificil, "", 1, 3, tela::add);
         assertEquals(List.of("\n== os heróis voltam para o giz: tentativa 2", "\n== os heróis voltam para o giz: tentativa 3"),
                 tela.stream().filter(l -> l.contains("tentativa")).toList());
-        assertEquals(3, tela.stream().filter(l -> l.equals("-- rodada 1")).count());
+        assertEquals(2, texto.split("RPG do clube, batalha de", -1).length);   // o texto é só o da última
+    }
+
+    @Test
+    void quemVenceNaoTentaDeNovo() {
+        List<String> tela = new ArrayList<>();
+        Batalha.inteira(new CadernoCombinado(), "", 7, 3, tela::add);
+        assertFalse(tela.stream().anyMatch(l -> l.contains("tentativa")));
     }
 
     // ---- casos de limite
