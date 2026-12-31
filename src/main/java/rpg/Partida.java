@@ -71,15 +71,16 @@ public final class Partida {
     }
 
     /** Daqui em diante, cada evento chega a quem assinou. O que já passou não volta: comece pelo quadro. */
-    public void assinar(Ouvinte ouvinte) { mural.assinar(ouvinte); }
+    public Assinatura assinar(Ouvinte ouvinte) { return mural.assinar(ouvinte); }
 
     /** Os eventos que saíram quando ninguém ouvia. */
     public List<Evento> sobras() { return mural.sobras(); }
 
-    /** Desfazer e voltar ao giz trocam a mesa, e a nova avisa no mesmo mural. */
+    /** Desfazer e voltar ao giz trocam a mesa. Quem ouve continua, e fica sabendo. */
     private void trocarMesa(Jogo outra) {
         jogo = outra;
         jogo.avisar = mural;
+        mural.ouvir(new Evento.Voltou(quadro()));
     }
 
     /** Grava as jogadas feitas, da porta até aqui, uma por linha. As desfeitas não entram. */

@@ -6,6 +6,7 @@ import java.nio.file.Path;
 import java.util.List;
 import java.util.Random;
 import java.util.Scanner;
+import rpg.Assinatura;
 import rpg.Evento;
 import rpg.Partida;
 import rpg.Previsao;
@@ -16,12 +17,12 @@ public class Painel {
     static final String AJUDA = "Enter: mais uma rodada · vez: só a próxima · desfazer · gravar · um nome: a ficha · giz · voltar · sair";
     private final Partida partida;
     private final PrintStream saida;
-    private Barras barras;
+    private final Barras barras;
 
     Painel(Partida partida, PrintStream saida) {
         this.partida = partida;
         this.saida = saida;
-        barrasNovas();
+        this.barras = new Barras(saida, partida.quadro());
     }
 
     public static void main(String[] args) throws Exception {
@@ -36,6 +37,12 @@ public class Painel {
     }
 
     void jogar(Scanner teclado) {
+        try (Assinatura ouvindo = partida.assinar(barras)) {   // quem sai do jogo para de ouvir
+            conversar(teclado);
+        }
+    }
+
+    private void conversar(Scanner teclado) {
         partida.diario().forEach(saida::println);
         desenhar();
         saida.println(AJUDA);
@@ -50,21 +57,15 @@ public class Painel {
         }
     }
 
-    /** A mesa mudou inteira: barras novas, que começam do quadro de agora. -- B. */
-    private void barrasNovas() {
-        barras = new Barras(saida, partida.quadro());
-        partida.assinar(barras);
-    }
-
     private void atender(String pedido) {
         switch (pedido) {
             case "" -> { partida.rodada().forEach(saida::println); desenhar(); }
             case "vez" -> { partida.vez().forEach(saida::println); desenhar(); }
-            case "desfazer" -> { if (partida.desfazer()) { barrasNovas(); desenhar(); } else saida.println("não há o que desfazer"); }
+            case "desfazer" -> { if (partida.desfazer()) desenhar(); else saida.println("não há o que desfazer"); }
             case "sobras" -> { for (Evento e : partida.sobras()) saida.println(e); }
             case "gravar" -> gravar(Path.of("batalha.jogadas"));
             case "giz" -> { partida.riscarGiz(); saida.println("a porta está riscada"); }
-            case "voltar" -> { partida.voltarAoGiz(); barrasNovas(); desenhar(); }
+            case "voltar" -> { partida.voltarAoGiz(); desenhar(); }
             default -> saida.println(ficha(pedido));
         }
     }

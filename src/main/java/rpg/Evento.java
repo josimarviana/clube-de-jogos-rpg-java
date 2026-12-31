@@ -7,4 +7,7 @@ public sealed interface Evento {
 
     /** Uma fala da página da campanha. */
     record Fala(String texto) implements Evento {}
+
+    /** A mesa foi trocada inteira: alguém desfez uma vez ou voltou para o giz. */
+    record Voltou(Quadro quadro) implements Evento {}
 }

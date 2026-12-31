@@ -15,14 +15,20 @@ class Barras implements Ouvinte {
 
     Barras(PrintStream saida, Quadro comeco) {
         this.saida = saida;
-        for (Quadro.Pessoa p : comeco.pessoas()) vidas.put(p.nome(), new Evento.Vida(p.nome(), p.vida(), p.vidaCheia()));
+        copiar(comeco);
     }
 
     @Override public void ouvir(Evento evento) {
         switch (evento) {
             case Evento.Vida v -> { vidas.put(v.quem(), v); saida.println("    " + linha(v)); }
+            case Evento.Voltou v -> copiar(v.quadro());
             case Evento.Fala f -> { }
         }
+    }
+
+    private void copiar(Quadro quadro) {
+        vidas.clear();
+        for (Quadro.Pessoa p : quadro.pessoas()) vidas.put(p.nome(), new Evento.Vida(p.nome(), p.vida(), p.vidaCheia()));
     }
 
     /** As barras de quem está de pé. */
