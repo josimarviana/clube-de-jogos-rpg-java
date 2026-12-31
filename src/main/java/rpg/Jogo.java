@@ -178,8 +178,8 @@ class Jogo {
 
     boolean heroi(int i) { return tipoDe(i).heroi(); }
 
-    /** Cabe uma coisa só: a poção, o óleo ou a arma acesa. */
-    boolean maoLivre(int i) { return item.get(i).equals("") && !tipoDe(i).leva(item -> item instanceof ComFogo); }
+    /** Cabe uma coisa só: a poção, o óleo ou a arma acesa ou temperada. */
+    boolean maoLivre(int i) { return item.get(i).equals("") && !tipoDe(i).leva(Equipado::naArma); }
 
     /** O que está no chão é dos heróis que brigam: a Mariana passa e deixa para eles. */
     boolean pega(int i) { return heroi(i) && tipoDe(i).briga() && maoLivre(i); }

@@ -17,6 +17,9 @@ abstract class Equipado extends Tipo {
     /** O que é feito de ouro perde a força quando o cofre esvazia. */
     boolean deOuro() { return false; }
 
+    /** O fogo e a têmpera ficam na arma, e nela só cabe um. */
+    boolean naArma() { return false; }
+
     @Override boolean leva(Predicate<Equipado> qual) { return qual.test(this) || dentro.leva(qual); }
 
     /** Desmonta a pilha até o fim e a refaz sem as camadas escolhidas. */

@@ -10,7 +10,9 @@ class Itens {
     private static final Map<String, UnaryOperator<Tipo>> CAMADAS = Map.of(
             "fogo", ComFogo::new,
             "anel", ComAnel::new,
-            "bênção", ComBencao::new);
+            "bênção", ComBencao::new,
+            "gelo", tipo -> new ComTempera("gelo", tipo),
+            "pedra", tipo -> new ComTempera("pedra", tipo));
 
     private Itens() {}
 
@@ -30,9 +32,12 @@ class Itens {
         for (String nome : itens.split(",")) {
             UnaryOperator<Tipo> camada = CAMADAS.get(nome.strip());
             if (camada == null) throw new IllegalArgumentException("item desconhecido: " + nome.strip());
-            Tipo nova = camada.apply(pilha);
-            if (pilha.leva(item -> item.getClass() == nova.getClass())) {
+            Equipado nova = (Equipado) camada.apply(pilha);
+            if (pilha.leva(item -> item.nome().equals(nova.nome()))) {
                 throw new IllegalArgumentException("item repetido: " + nome.strip());
+            }
+            if (nova.naArma() && pilha.leva(Equipado::naArma)) {
+                throw new IllegalArgumentException("a arma já tem outro: " + nome.strip());
             }
             pilha = nova;
         }

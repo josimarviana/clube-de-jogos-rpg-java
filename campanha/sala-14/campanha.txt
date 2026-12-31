@@ -1,0 +1,14 @@
+# Crônicas do Córrego Rico, página 15: a última parede. Escrito pela Carla.
+# o fogo derrete o gelo; o gelo racha a pedra; a pedra abafa o fogo
+cofre;12
+guerreiro;Ana;1;2;fogo
+vaqueira;Vaqueira;1;4;gelo
+ferreira;Ferreira;2;3;pedra
+raizeira;Raizeira;1;3
+labareda;L1;11;2
+geada;G1;11;4
+geada;G2;12;3
+granito;P1;12;2
+labareda;L2;12;4
+grupo;Geadas;G1, G2
+> Esta é a última parede.

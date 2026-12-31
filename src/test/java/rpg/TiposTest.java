@@ -40,9 +40,9 @@ class TiposTest {
     }
 
     @Test
-    void quarentaDaPaginaCincoEAFidalga() {
+    void quarentaDaPaginaCincoDoisDaQuinzeEAFidalga() {
         long quantos = Tipos.TODOS.values().stream().filter(t -> t instanceof Guardiao).count();
-        assertEquals(41, quantos);
+        assertEquals(43, quantos);
     }
 
     // ---- casos de limite
