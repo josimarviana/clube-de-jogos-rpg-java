@@ -88,7 +88,7 @@ public final class FilaNoRabbit implements Fila {
     }
 
     private void ligar() throws IOException, TimeoutException {
-        naMao = null;
+        desligar();
         canal = servidor.newConnection().createChannel();
         canal.exchangeDeclare(assunto, "fanout", true);      // entrega uma cópia a cada fila ligada a ele
         canal.queueDeclare(fila, true, false, false, Map.of(

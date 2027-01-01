@@ -18,6 +18,7 @@ $compose down
 $compose up -d --wait
 avisos entregar
 avisos acabou sexta/mesa-1 "Ana e Carla"
+avisos acabou sexta/mesa-2 "Ana e Carla"
 avisos entregar
 avisos telao
 cat placar.txt
@@ -29,12 +30,15 @@ o servidor de mensagens não respondeu
 avisos na fila: 3
 avisos que saíram: 3
 avisos na fila: 1
-avisos que saíram: 1
+avisos na fila: 2
+avisos que saíram: 2
+recusados, para alguém olhar: 1
 no telão: Ana e Carla (sexta/mesa-1/fim)
 no telão: Bruno e Davi (sexta/mesa-2/fim)
 no telão: Ana e Carla (sexta/mesa-3/fim)
 no telão: Ana e Carla (sexta/mesa-1/fim)
-avisos para o telão: 4
+no telão: Ana e Carla (sexta/mesa-2/fim)
+avisos para o telão: 5
 FIM
 test "$(wc -l < placar.txt)" -eq 3
 echo "-- o que a tela de administração mostra --"

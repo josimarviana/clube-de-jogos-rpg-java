@@ -2,6 +2,7 @@ package arena;
 
 import static java.nio.charset.StandardCharsets.UTF_8;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -13,9 +14,11 @@ import com.rabbitmq.client.GetResponse;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.concurrent.TimeoutException;
 import java.util.function.BooleanSupplier;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
@@ -153,8 +156,30 @@ class FilaNoRabbitTest extends FilaTest {
         }
     }
 
+    /** O servidor desliga sem que ninguém tenha pedido nada. O que estava na mão já voltou para a fila dele. */
     @Test
-    void aLigacaoCaiEOPedidoSeguinteLigaDeNovo() throws Exception {
+    void aLigacaoCaiEntreDoisPedidos() throws Exception {
+        List<Connection> ligacoes = new ArrayList<>();
+        ConnectionFactory anota = new ConnectionFactory() {
+            @Override public Connection newConnection() throws IOException {
+                try { ligacoes.add(SERVIDOR.newConnection()); } catch (TimeoutException e) { throw new IOException(e); }
+                return ligacoes.getLast();
+            }
+        };
+        try (Fila fila = new FilaNoRabbit(anota, assunto, "placar")) {
+            fila.guardar(UM);
+            assertEquals(Optional.of(UM), fila.proxima());
+            ligacoes.getLast().close();
+            espere("conta uma vez só", () -> fila.tamanho() == 1);
+            fila.confirmar(UM);
+            assertEquals(0, fila.tamanho());
+            assertEquals(2, ligacoes.size());
+        }
+        for (Connection ligacao : ligacoes) assertFalse(ligacao.isOpen(), "ninguém esqueceu uma ligação aberta");
+    }
+
+    @Test
+    void semAFilaOPedidoFalhaEOSeguinteLigaDeNovo() throws Exception {
         try (Fila fila = nova()) {
             fila.guardar(UM);
             assertEquals(Optional.of(UM), fila.proxima());
