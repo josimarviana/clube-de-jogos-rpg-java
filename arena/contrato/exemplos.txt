@@ -1,0 +1,46 @@
+# O contrato em exemplos. ">" é o pedido, "<" é a resposta.
+# Os testes dos dois lados leem este arquivo: o de quem pergunta e o de quem responde.
+
+## damas
+> 1;1;damas;;22-18
+< 1;1;sim;pretas
+> 1;2;damas;22-18;11-15
+< 1;2;sim;brancas
+> 1;3;damas;22-18 11-15;18x11
+< 1;3;sim;pretas
+> 1;4;damas;22-18 11-15;21-17
+< 1;4;não;a captura é obrigatória
+> 1;5;damas;22-18 11-15;18-11
+< 1;5;não;o certo é 18x11
+> 1;6;damas;;22-14
+< 1;6;não;não vale: 22-14
+> 1;7;damas;;11-15
+< 1;7;não;não vale: 11-15
+> 1;8;damas;;vinte
+< 1;8;erro;não é um lance: vinte
+> 1;9;damas;22-18 22-18;9-14
+< 1;9;erro;a história não fecha: não vale: 22-18
+> 1;10;truco;mineiro;4♣ 7♠ 3♥ K♦
+< 1;10;erro;aqui só se joga damas
+
+## truco
+> 1;11;truco;mineiro;4♣ 7♠ 3♥ K♦
+< 1;11;sim;0
+> 1;12;truco;paulista 6♥;4♣ 7♠ 3♥ K♦
+< 1;12;sim;1
+> 1;13;truco;mineiro;3♥ 3♠ K♦ A♥
+< 1;13;sim;cangou
+> 1;14;truco;mineiro;2♥ 5♠ 2♠ Q♦
+< 1;14;sim;0
+> 1;15;truco;mineiro;4♣ 4♣ 3♥ K♦
+< 1;15;não;carta repetida: 4♣
+> 1;16;truco;paulista 4♣;4♣ 7♠ 3♥ K♦
+< 1;16;não;carta repetida: 4♣
+> 1;17;truco;mineiro;4♣ 7♠
+< 1;17;não;a vaza tem 4 cartas, e vieram 2
+> 1;18;truco;mineiro;9♥ 7♠ 3♥ K♦
+< 1;18;erro;não é carta do truco: 9♥
+> 1;19;truco;paulista;4♣ 7♠ 3♥ K♦
+< 1;19;erro;a mesa é mineiro, ou paulista e a vira
+> 1;20;damas;;22-18
+< 1;20;erro;aqui só se joga truco
