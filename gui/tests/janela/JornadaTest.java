@@ -21,7 +21,7 @@ class JornadaTest {
     @TempDir Path pasta;
 
     @BeforeAll
-    static void ligarATela() { ComandosTest.ligarATela(); }
+    static void precisaDeTela() { ComandosTest.precisaDeTela(); }
 
     private Campanha campanha(Path cronica) { return new Campanha(Nos.CADERNO, new CronicaEmArquivo(cronica), n -> 7 + n); }
 

@@ -36,7 +36,12 @@ class CampanhaTest {
 
     Campanha abrir(long semente) { return new Campanha(CADERNO, memoria, n -> semente + n); }
 
-    static void lutar(Campanha campanha) { while (!campanha.partida().acabou()) campanha.partida().rodada(); }
+    static void lutar(Campanha campanha) {
+        for (int r = 0; !campanha.partida().acabou(); r++) {
+            assertTrue(r < 300, "a batalha não acaba: " + campanha.pagina().sala());
+            campanha.partida().rodada();
+        }
+    }
 
     /** Devolve as salas abertas, na ordem. */
     static List<String> ateOFim(Campanha campanha) {

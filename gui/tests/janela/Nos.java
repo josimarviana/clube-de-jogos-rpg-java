@@ -4,6 +4,7 @@ import arquivos.CadernoEmPasta;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import javafx.application.Platform;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.shape.Rectangle;
@@ -13,7 +14,18 @@ import rpg.Partida;
 /** A janela é uma árvore de nós (aula 11). Aqui estão as perguntas que os testes fazem a ela. */
 final class Nos {
     static final Caderno CADERNO = new CadernoEmPasta(Path.of("campanha"));
+    static final boolean TELA = ligarATela();   // uma vez só: o JavaFX não liga duas
+
     private Nos() {}
+
+    private static boolean ligarATela() {
+        try {
+            Platform.startup(() -> { });
+            return true;
+        } catch (UnsupportedOperationException semMonitor) {
+            return false;
+        }
+    }
 
     static <T> List<T> achar(Parent onde, Class<T> tipo) {
         List<T> achados = new ArrayList<>();

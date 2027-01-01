@@ -48,6 +48,19 @@ class RegrasTest {
         assertEquals("#.....#", jogo.chao.linhas().get(1));
     }
 
+    /** Achado na aula 26, ao plantar o mesmo defeito no protótipo e aqui: nenhum teste olhava para isto. */
+    @Test
+    void aAguaCansaQuemAndaENaoQuemVoa() {
+        Jogo jogo = mesa("##########", "#~~~~~~~.#", "#~~~~~~~.#", "##########");
+        jogo.adicionar("guerreiro", "Ana", 8, 1);
+        jogo.adicionar("morcego", "M1", 1, 1);
+        jogo.adicionar("goblin", "G1", 1, 2);
+        turno(jogo);
+        assertEquals(7, jogo.x.get(0));   // eram dois passos, e a água comeu o segundo
+        assertEquals(4, jogo.x.get(1));   // três passos inteiros
+        assertEquals(2, jogo.x.get(2));
+    }
+
     // ---- casos de limite
     @Test
     void umTercoExatoDaVidaAindaNaoEhMalFerido() {

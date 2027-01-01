@@ -7,7 +7,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 import controle.Controle;
-import javafx.application.Platform;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextArea;
@@ -23,15 +22,9 @@ class ComandosTest {
     ComandosTest() { partida.assinar(comandos); }
 
     @BeforeAll
-    static void ligarATela() {
-        boolean ligou = true;
-        try {
-            Platform.startup(() -> { });
-        } catch (UnsupportedOperationException semMonitor) {
-            ligou = false;
-        } catch (IllegalStateException jaEstavaLigada) { /* outra classe de teste ligou */ }
-        if (Boolean.getBoolean("exige.tela")) assertTrue(ligou, "esta máquina devia ter um monitor");
-        assumeTrue(ligou, "sem monitor");
+    static void precisaDeTela() {
+        if (Boolean.getBoolean("exige.tela")) assertTrue(Nos.TELA, "esta máquina devia ter um monitor");
+        assumeTrue(Nos.TELA, "sem monitor");
     }
 
     private Button botao(String texto) {
