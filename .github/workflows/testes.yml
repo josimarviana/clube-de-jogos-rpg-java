@@ -51,3 +51,31 @@ jobs:
           { yes '' | head -40; echo gravar; echo sair; } | java -cp target/classes tela.Painel sala-11 9 > jogada.txt
           yes '' | head -40 | java -cp target/classes tela.Painel rever sala-11 batalha.jogadas > revista.txt
           grep -q 'O grupo caiu.' revista.txt && diff <(grep -v '^Enter\|^as jogadas' jogada.txt) <(grep -v '^Enter' revista.txt)
+  arena:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Com que C++ e com que Python
+        run: g++ --version | head -1; python3 --version || python --version
+      - name: A Arena fala com o motor em C++ e com o motor em Python
+        run: ./mvnw -B -f arena/pom.xml test
+      - name: A conferência do livro, com os três jogos
+        if: runner.os == 'Linux'
+        run: |
+          g++ -std=c++20 -O2 -o arena/target/damas arena/motores/damas/conversa.cpp arena/motores/damas/juiz-do-caderno.cpp
+          java -cp arena/target/classes:arena/lib/motores-referencia.jar arena.Conferencia arena/target/damas python3 | tee conferencia.txt
+          grep -qx 'damas 21-17: não vale (a captura é obrigatória)' conferencia.txt
+          grep -q '^damas 22-18: a mesa espera' conferencia.txt
+          tail -1 conferencia.txt | grep -qx 'xadrez e2e5: não vale (não vale: e2e5)'

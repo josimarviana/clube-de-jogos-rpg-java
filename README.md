@@ -13,6 +13,7 @@ Aqui você recebe um jogo **pronto e mal arrumado**: o protótipo do Bruno, um R
 | `src/main/java/controle/` | `Pedido` é o que se pode pedir, e `Controle` vê se cabe agora e passa ao motor. Não desenha nem escreve: serve ao painel e à janela (aula 20) |
 | `src/main/java/tela/` | `Corrida` joga a batalha de uma vez; até a aula 20, era o `rpg.Main`. O painel joga uma rodada por vez no terminal. Do motor, só conhece a `Partida` (aula 13). Desfaz uma vez, refaz igual e grava as jogadas (aula 15). As `Barras` e o `Sino` não perguntam nada durante a batalha: escutam (aula 17). A `Cronica` conta como história as batalhas guardadas (aula 22) |
 | `gui/` | a janela do jogo, em JavaFX, com `pom.xml` próprio: `Cena` mostra o arraial e a sala, `Comandos` transforma o clique em pedido, e `Programa` abre tudo (aula 20). Veja o [README dela](gui/README.md) |
+| `arena/` | a Arena pergunta se uma jogada vale: damas ao motor em C++ do livro 1, truco ao motor em Python do livro 3, e xadrez ao motor em Java, que mora com ela. Tem `pom.xml` próprio. Veja o [README dela](arena/README.md) (aula 24) |
 | `src/main/java/damas/` | o tabuleiro do livro 1, passado de C++ para Java. Ele não conhece o RPG, e o RPG não mexe nele (aula 12) |
 | `campanha/` | o mapa e os personagens da entrada da mina, a primeira página das *Crônicas do Córrego Rico* |
 | `campanha/tipos.txt` | os guardiões, uma linha para cada tipo (aula 7) |
@@ -122,6 +123,7 @@ A batalha inteira fica gravada em `batalha.txt`.
 ./mvnw test -Dtest='FatosTest,SituacaoTest,CronicasTest,CronicaTest'  # aula 22
 ./mvnw test -Dtest=DecisoesTest                                      # aula 23
 ./mvnw -f gui/pom.xml test               # aula 20, a janela
+./mvnw -f arena/pom.xml test             # aula 24, os motores como serviços (pede o g++ e o Python 3)
 ```
 
 Os testes da janela não abrem janela nenhuma. Sem ambiente gráfico, os dos botões são pulados, e os outros rodam.
@@ -138,7 +140,7 @@ git switch -c minha-aula-02 aula-01
 
 Só quer ver ou rodar o código de uma aula? `git switch --detach aula-09` leva você até ele, e `git switch main` traz de volta. Os comandos de cada aula do livro começam assim, porque os nomes mudam: até a aula 20, a batalha inteira era `rpg.Main`; desde a 21, é `tela.Corrida`.
 
-Nas aulas 3 a 23, cada passo da refatoração é um commit. Veja-os em ordem:
+Nas aulas 3 a 24, cada passo da refatoração é um commit. Veja-os em ordem:
 
 ```bash
 git log --oneline --reverse aula-02..aula-03
@@ -162,6 +164,7 @@ git log --oneline --reverse aula-19..aula-20
 git log --oneline --reverse aula-20..aula-21
 git log --oneline --reverse aula-21..aula-22
 git log --oneline --reverse aula-22..aula-23
+git log --oneline --reverse aula-23..aula-24
 ```
 
 Na aula 20, a janela do Bruno que o livro mostra está no passo 4.
