@@ -19,16 +19,27 @@ final class LinhasNoDisco implements AutoCloseable {
     private final FileChannel canal;
     private final List<String> lidas;
 
-    LinhasNoDisco(Path arquivo) {
+    LinhasNoDisco(Path arquivo) { this(abrir(arquivo), "" + arquivo.getFileName()); }
+
+    /** Os testes entregam um canal que falha quando eles mandam. */
+    LinhasNoDisco(FileChannel canal, String nome) {
+        this.canal = canal;
         try {
-            canal = FileChannel.open(arquivo, StandardOpenOption.CREATE, StandardOpenOption.READ, StandardOpenOption.WRITE);
             try {
                 if (canal.tryLock() == null) throw new OverlappingFileLockException();
                 lidas = ler();
             } catch (OverlappingFileLockException e) {
                 canal.close();
-                throw new IllegalStateException("outro programa está usando " + arquivo.getFileName());
+                throw new IllegalStateException("outro programa está usando " + nome);
             }
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+    }
+
+    private static FileChannel abrir(Path arquivo) {
+        try {
+            return FileChannel.open(arquivo, StandardOpenOption.CREATE, StandardOpenOption.READ, StandardOpenOption.WRITE);
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }

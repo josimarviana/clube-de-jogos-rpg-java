@@ -72,7 +72,7 @@ class PorteiroTest {
                 for (int queda = 1; queda < Porteiro.QUEDAS; queda++) assertInstanceOf(Parecer.SemResposta.class, arbitro.conferir(lance("cai")));
                 assertEquals(new Parecer.Vale("" + p.motor().pid()), arbitro.conferir(lance("fica")), "ainda há quem responda");
             }
-            for (int queda = 1; queda <= Porteiro.QUEDAS; queda++) assertInstanceOf(Parecer.SemResposta.class, arbitro.conferir(lance("cai")));
+            for (int queda = 1; queda <= Porteiro.QUEDAS; queda++) assertEquals(new Parecer.SemResposta("desligou sem responder"), arbitro.conferir(lance("cai")));
             Parecer parecer = null;
             for (int vez = 0; vez < 200 && !new Parecer.SemResposta("a ligação caiu").equals(parecer); vez++) {      // o sistema leva um instante para fechar a porta
                 parecer = assertInstanceOf(Parecer.SemResposta.class, arbitro.conferir(lance("fica")));
