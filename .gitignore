@@ -7,3 +7,4 @@ batalha.txt
 batalha.jogadas
 cronica.fatos
 *.recebido.txt
+__pycache__/
