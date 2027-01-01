@@ -4,4 +4,6 @@ target/
 *.iml
 .vscode/
 batalha.txt
+batalha.jogadas
+cronica.fatos
 *.recebido.txt
