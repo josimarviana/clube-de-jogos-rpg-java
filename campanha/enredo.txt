@@ -1,0 +1,37 @@
+# Crônicas do Córrego Rico: a ordem das páginas. Escrito pela Carla.
+# ato;nome      sala;pasta (a entrada da mina não tem pasta)      rua;pasta (a última cena)
+# as linhas com > são lidas antes da sala que vem logo depois
+ato;A bateia vazia
+> O ouro do córrego acendia as lamparinas. Um dia, a bateia voltou vazia.
+> A Fidalga Mariana mandou chamar os heróis.
+sala;
+sala;sala-1
+sala;sala-2
+sala;sala-3
+> Atrás da porta, barulho de água.
+sala;sala-4
+sala;sala-5
+sala;sala-6
+ato;Quem levou?
+> As luzes do arraial caíram todas juntas. No escuro, uma chaminé soltava fumaça.
+sala;sala-7
+sala;sala-8
+sala;sala-9
+> No mapa antigo, alguém fez uma cruz de carvão em cima da vereda.
+sala;sala-10
+> Na oficina da ferreira não havia ouro. Havia uma bomba-d'água pela metade.
+> E alguém continua saindo da mina, de madrugada, com um saco pesado.
+sala;sala-11
+> O capuz caiu. Era o Zinabre, e ele segurava o morro.
+sala;sala-12
+> As pedras voltaram para a coluna. Não foram atrás de ninguém.
+sala;sala-13
+> Os guardiões abriram caminho para a Mariana. Atrás dela veio a ferreira, com a bomba pronta.
+sala;sala-14
+ato;O que acende uma cidade
+> Atrás da pedra, pedra. Ninguém levou o ouro. Ele acabou.
+> A carta foi lida inteira, em voz alta.
+> O arraial votou com milho e feijão. Deu milho: ficar.
+> O Zinabre tirou a mão da pedra, e o morro não caiu.
+> Hoje é noite de feira.
+rua;feira

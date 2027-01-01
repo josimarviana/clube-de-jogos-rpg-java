@@ -1,0 +1,8 @@
+# Crônicas do Córrego Rico: o arraial, na noite da feira. Escrito pela Carla.
+# casa;o que acende a lamparina
+igreja;óleo
+venda;óleo
+rancho;óleo
+sobrado;óleo
+forja;água
+moinho;água
