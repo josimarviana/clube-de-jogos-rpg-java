@@ -1,6 +1,6 @@
 """caderno.py: quem leva a vaza, como está impresso no livro 3.
 
-De onde veio: o programa completo da aula 27 ("Quem vence a vaza"), copiado sem mudar.
+De onde veio: o programa completo da aula 27 ("Quem vence a vaza"), copiado sem mudar. Ficaram só as regras.
 """
 from dataclasses import dataclass, replace
 
