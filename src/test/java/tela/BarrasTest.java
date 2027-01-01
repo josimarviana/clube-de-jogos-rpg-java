@@ -119,7 +119,9 @@ class BarrasTest {
     @Test
     void asSobrasMostramAFalaQueNinguemOuviu() throws Exception {
         new Painel(Partida.abrir(CADERNO, "", 7), saida).jogar(new Scanner("\nsobras\nsair\n"));
-        assertTrue(escrito().endsWith("Fala[texto=Desçam a mina.]\nFala[texto=Ainda dá tempo.]\n"), escrito());
+        assertTrue(escrito().endsWith("Fala[texto=Desçam a mina.]\nFala[texto=Não procurem ladrão.]\n"
+                + "Fala[texto=O ouro está no fim, e o morro está cansado.]\nFala[texto=Olhem a água, o campo e a estrada.]\n"
+                + "Fala[texto=Ainda dá tempo.]\n"), escrito());
         assertFalse(escrito().contains("Vida["));
     }
 }

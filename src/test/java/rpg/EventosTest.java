@@ -147,7 +147,9 @@ class EventosTest {
     // ---- as falas da página
     @Test
     void asFalasSaemAntesDeAlguemPoderAssinar() throws Exception {
-        assertEquals(List.of(new Evento.Fala("Desçam a mina."), new Evento.Fala("Ainda dá tempo.")),
+        assertEquals(List.of(new Evento.Fala("Desçam a mina."), new Evento.Fala("Não procurem ladrão."),
+                        new Evento.Fala("O ouro está no fim, e o morro está cansado."), new Evento.Fala("Olhem a água, o campo e a estrada."),
+                        new Evento.Fala("Ainda dá tempo.")),
                 Partida.abrir(Mesas.CADERNO, "", 7).sobras());
     }
 

@@ -50,6 +50,13 @@ class FatosTest {
         assertEquals(partida.diario(), frases.stream().filter(f -> !falas.contains(f)).toList());
     }
 
+    @Test
+    void aCartaInteiraEstaNosFatos() {
+        assertEquals(List.of("Desçam a mina.", "Não procurem ladrão.", "O ouro está no fim, e o morro está cansado.",
+                        "Olhem a água, o campo e a estrada.", "Ainda dá tempo."),
+                so(Fato.Falou.class, Partida.abrir(Mesas.CADERNO, "", 7).fatos()).stream().map(Fato.Falou::texto).toList());
+    }
+
     // ---- no limite
     @Test
     void antesDaPrimeiraVezJaHaFatos() {
