@@ -41,8 +41,12 @@ class PorteiroTest {
         try (Porteiro damas = Motores.abrir(Motores.damas()); Porteiro truco = Motores.abrir(Motores.truco())) {
             Arena arena = new Arena(Map.of("damas", para(damas), "truco", para(truco), "xadrez", new ArbitroDeXadrez()));
             damas.motor().destroyForcibly().waitFor();
-            assertInstanceOf(Parecer.SemResposta.class, arena.conferir(lance("22-18")));
-            assertEquals(new Parecer.SemResposta("a ligação caiu"), arena.conferir(lance("22-18")), "sem motor, a porta fecha");
+            Parecer parecer = null;
+            for (int vez = 0; vez < 100 && !new Parecer.SemResposta("a ligação caiu").equals(parecer); vez++) {      // o sistema leva um instante para fechar a porta
+                parecer = assertInstanceOf(Parecer.SemResposta.class, arena.conferir(lance("22-18")));
+                Thread.sleep(10);
+            }
+            assertEquals(new Parecer.SemResposta("a ligação caiu"), parecer, "sem motor, a porta fecha");
             assertEquals(new Parecer.Vale("0"), arena.conferir(new Pergunta("truco", "mineiro", "4♣ 7♠ 3♥ K♦")));
             assertEquals(new Parecer.Vale("pretas"), arena.conferir(new Pergunta("xadrez", "", "e2e4")));
         }
