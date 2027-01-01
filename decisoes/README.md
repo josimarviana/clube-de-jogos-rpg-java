@@ -14,3 +14,4 @@ Depois de aceita ou recusada, a decisão não se reescreve. Mudou de ideia? Escr
 | [0006](0006-as-paginas-chegam-por-uma-porta.md) | As páginas chegam por uma porta | aceita |
 | [0007](0007-a-janela-e-em-javafx.md) | A janela é em JavaFX | aceita |
 | [0008](0008-o-diario-sai-dos-fatos.md) | O diário sai dos fatos | aceita |
+| [0009](0009-quem-anda-procura-o-caminho.md) | Quem anda procura o caminho | recusada |
