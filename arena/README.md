@@ -7,6 +7,7 @@ Uma jogada vale? A Arena, em Java, pergunta a quem sabe: as damas a um programa 
 | `contrato/` | [o combinado](contrato/README.md) entre quem pergunta e quem responde, com [exemplos](contrato/exemplos.txt) que os testes leem, e [o do placar](contrato/placar.md) |
 | `src/arena/` | `Arbitro` é a porta, `ArbitroDeXadrez` e `ArbitroNaRede` a cumprem, `Arena` escolhe, e `Parecer` é o que volta. `Porteiro` põe na rede um programa que só lê e escreve linhas |
 | `src/arena/`, desde a aula 25 | `ArbitroQueInsiste` repete a pergunta sem resposta, `MesaDeTruco` espera o juiz, `Fila` guarda os avisos (`FilaNaMemoria` e `FilaEmArquivo`), `Entregador` os leva ao `Destino`, e `ServicoDePlacar` os anota |
+| `src/arena/`, desde a aula 26 | `FimDaCampanha` lê a crônica do RPG e põe o resultado na fila. A Arena conhece o RPG, e o RPG não sabe que ela existe |
 | `motores/damas/` | o serviço em C++: `conversa.cpp` lê e responde, e um dos dois `juiz-do-*.cpp` decide |
 | `motores/truco/` | o serviço em Python: `conversa.py` lê e responde, com o `caderno.py` ou com o `do_motor.py` |
 | `tests/` | os testes, quatro motores de mentira e a `Medida`, que compara o xadrez com rede e sem rede |
@@ -40,6 +41,15 @@ java -cp arena/target/classes arena.Noite python3
 ```
 
 Os arquivos dela ficam numa pasta temporária e são apagados no fim. O porquê da fila está na [decisão 0011](../decisoes/0011-o-fim-da-partida-passa-por-uma-fila.md).
+
+Quando a campanha do RPG acaba, o resultado vai para o placar pela mesma fila. Rode da pasta em que está a `cronica.fatos`:
+
+```bash
+java -cp arena/target/classes arena.FimDaCampanha guardar sexta "Ana e Carla"
+java -cp arena/target/classes arena.FimDaCampanha entregar
+```
+
+O primeiro comando não precisa do placar: o aviso fica em `fila.txt`. O segundo abre o placar e entrega.
 
 ## Com os motores que você escreveu
 

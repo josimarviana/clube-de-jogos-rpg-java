@@ -46,6 +46,14 @@ jobs:
           java -cp "$classes" tela.Cronica | tee historia.txt
           grep -qx 'Ana caiu sem que ninguém encostasse: pedra do teto, na rodada 10.' historia.txt
           tail -1 historia.txt | grep -q '^Até aqui: vencidas sala-3; ouro no cofre: '
+      - name: A campanha inteira no terminal, com uma pausa no meio
+        run: |
+          classes=$PWD/target/classes; aqui=$(mktemp -d); cd "$aqui"
+          sala() { yes '' | head -60; echo seguir; }
+          for n in 1 2 3 4 5; do sala; done | java -cp "$classes" tela.Jornada 7 > /dev/null
+          for n in $(seq 20); do sala; done | java -cp "$classes" tela.Jornada 7 > resto.txt
+          grep -qx 'arraial \[\*\]\[\*\]\[\*\]\[\*\]\[\*\]\[\*\]' resto.txt
+          tail -1 resto.txt | grep -qx '15 salas em 17 batalhas'
       - name: A batalha gravada se revê sem a semente
         run: |
           { yes '' | head -40; echo gravar; echo sair; } | java -cp target/classes tela.Painel sala-11 9 > jogada.txt
@@ -85,3 +93,12 @@ jobs:
           java -cp arena/target/classes arena.Noite "$python" | tr -d '\r' | tee noite.txt
           grep -qx '  esperando o juiz...' noite.txt
           tail -2 noite.txt | head -1 | grep -qx 'Ana e Carla: 2'
+      - name: O fim da campanha espera na fila e vai para o placar uma vez só
+        run: |
+          classes=arena/target/classes
+          sala() { yes '' | head -60; echo seguir; }
+          for n in $(seq 20); do sala; done | java -cp $classes tela.Jornada 7 | tr -d '\r' | tail -1 | grep -qx '15 salas em 17 batalhas'
+          java -cp $classes arena.FimDaCampanha guardar sexta Ana
+          java -cp $classes arena.FimDaCampanha guardar sexta Ana
+          java -cp $classes arena.FimDaCampanha entregar | tr -d '\r' | grep -qx 'avisos que saíram: 2'
+          test "$(wc -l < placar.txt)" -eq 1 && grep -q '^campanha/sexta;Ana' placar.txt

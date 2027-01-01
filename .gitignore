@@ -8,3 +8,6 @@ batalha.jogadas
 cronica.fatos
 *.recebido.txt
 __pycache__/
+fila.txt
+placar.txt
+recusadas.txt

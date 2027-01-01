@@ -34,7 +34,29 @@
     <build>
         <sourceDirectory>src</sourceDirectory>
         <testSourceDirectory>tests</testSourceDirectory>
+        <resources>
+            <resource>   <!-- a campanha viaja com as classes: é o que CadernoNoPacote lê -->
+                <directory>${project.basedir}/../campanha</directory>
+                <targetPath>campanha</targetPath>
+            </resource>
+        </resources>
         <plugins>
+            <plugin>   <!-- a Arena conhece o RPG, e o RPG não sabe que ela existe -->
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+                <executions>
+                    <execution>
+                        <id>default-compile</id>
+                        <configuration>
+                            <compileSourceRoots>
+                                <raiz>${project.basedir}/src</raiz>
+                                <raiz>${project.basedir}/../src/main/java</raiz>
+                            </compileSourceRoots>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>

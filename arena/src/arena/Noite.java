@@ -82,7 +82,7 @@ public final class Noite {
     }
 
     /** Um programa demora a abrir, e isso não é culpa da primeira pergunta. */
-    private static Arbitro acordado(Porteiro porteiro, Duration prazo) {
+    static Arbitro acordado(Porteiro porteiro, Duration prazo) {
         new ArbitroNaRede(porteiro.porta(), Duration.ofSeconds(10)).conferir(new Pergunta("oi", "", ""));
         return new ArbitroNaRede(porteiro.porta(), prazo);
     }
