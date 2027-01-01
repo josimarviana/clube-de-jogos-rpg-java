@@ -102,3 +102,21 @@ jobs:
           java -cp $classes arena.FimDaCampanha guardar sexta Ana
           java -cp $classes arena.FimDaCampanha entregar | tr -d '\r' | grep -qx 'avisos que saíram: 2'
           test "$(wc -l < placar.txt)" -eq 1 && grep -q '^campanha/sexta;Ana' placar.txt
+  rabbit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Liga o servidor de mensagens, com uma senha só desta execução
+        run: |
+          echo "RABBIT_SENHA=$(openssl rand -hex 16)" > rabbit/.env
+          time docker compose -f rabbit/compose.yaml up -d --wait
+          docker compose -f rabbit/compose.yaml ps
+      - name: A fila do servidor passa nos testes de toda fila, e nos dela
+        run: ./mvnw -B -f rabbit/pom.xml package
+      - name: O servidor cai com avisos na fila, e eles voltam
+        run: bash .github/queda-do-servidor.sh

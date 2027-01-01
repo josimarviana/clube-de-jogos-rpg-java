@@ -1,0 +1,20 @@
+services:
+  mensagens:
+    image: rabbitmq:4.4.2-management-alpine
+    hostname: mensagens                       # o servidor guarda os dados sob este nome
+    environment:
+      RABBITMQ_DEFAULT_USER: clube
+      RABBITMQ_DEFAULT_PASS: ${RABBIT_SENHA:?escreva no rabbit/.env}
+    ports:
+      - "127.0.0.1:5672:5672"                 # os programas
+      - "127.0.0.1:15672:15672"               # a tela de administração
+    volumes:
+      - dados:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_port_connectivity"]
+      interval: 5s
+      timeout: 10s
+      retries: 20
+
+volumes:
+  dados:

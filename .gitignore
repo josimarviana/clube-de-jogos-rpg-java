@@ -11,3 +11,4 @@ __pycache__/
 fila.txt
 placar.txt
 recusadas.txt
+.env
