@@ -48,6 +48,12 @@ class EnredoTest {
         assertTrue(enredo.proxima(vencidas("", "x")).isEmpty());
     }
 
+    @Test
+    void aFalaEscritaAntesDoAtoTambemVaiComASala() {
+        Enredo enredo = Enredo.doCaderno(caderno("> Antes.", "ato;Um", "> Depois.", "sala;", "rua;festa"));
+        assertEquals(new Enredo.Pagina("Um", List.of("Antes.", "Depois."), ""), enredo.proxima(vencidas()).orElseThrow());
+    }
+
     /** O cofre está vazio na última cena: nenhuma casa pode depender dele. */
     @Test
     void naNoiteDaFeiraARuaInteiraTemLuzSemOuro() {

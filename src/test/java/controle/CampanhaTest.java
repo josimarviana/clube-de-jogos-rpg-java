@@ -141,4 +141,13 @@ class CampanhaTest {
         campanha.seguir();
         assertEquals(1, guardados.stream().filter(Fato.AcabouSala.class::isInstance).count());
     }
+
+    @Test
+    void aSalaDeForaDoEnredoNaoEntraNaConta() {
+        guardados.add(new Fato.AbriuSala("sala-99", 1));
+        guardados.add(new Fato.AcabouSala(true, 1));
+        Campanha campanha = abrir(7);
+        assertEquals(0, campanha.vencidas());
+        assertEquals("", campanha.pagina().sala());
+    }
 }

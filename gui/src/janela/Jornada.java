@@ -34,6 +34,7 @@ class Jornada extends BorderPane {
         try {
             campanha.seguir();
             mostrar();
+            if (getScene() != null && getScene().getWindow() != null) getScene().getWindow().sizeToScene();   // cada sala tem um tamanho
         } catch (UncheckedIOException e) {
             ler(e.getMessage() + "; a batalha continua aqui", List.of());
         }
