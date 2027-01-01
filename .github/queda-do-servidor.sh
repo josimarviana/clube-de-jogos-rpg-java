@@ -4,7 +4,7 @@ compose="docker compose --progress quiet -f rabbit/compose.yaml"
 avisos() { echo "\$ avisos $*"; java -jar rabbit/target/avisos.jar "$@" | tee -a saida.txt; }
 rm -f placar.txt saida.txt
 avisos preparar
-sleep 10      # fila nova: se o servidor cair nos primeiros segundos, ele a esquece (github.com/rabbitmq/ra, 714)
+sleep 3       # fila nova: se o servidor cair logo que ela nasce, ele a esquece (github.com/rabbitmq/ra, 714)
 avisos acabou sexta/mesa-1 "Ana e Carla"
 avisos acabou sexta/mesa-2 "Bruno e Davi"
 echo "-- o servidor é derrubado --"

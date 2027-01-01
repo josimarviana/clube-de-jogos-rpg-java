@@ -31,7 +31,7 @@ java -jar rabbit/target/avisos.jar entregar
 java -jar rabbit/target/avisos.jar telao
 ```
 
-O `preparar` cria as filas, e basta uma vez. Espere uns dez segundos depois dele: se o servidor for derrubado logo que uma fila nasce, ela volta vazia, mesmo que ele já tenha confirmado os avisos ([defeito aberto](https://github.com/rabbitmq/ra/issues/714), visto em 1º de janeiro de 2027).
+O `preparar` cria as filas, e basta uma vez. Espere uns segundos depois dele: se o servidor for derrubado logo que uma fila nasce (até 0,8 segundo, nas nossas medidas), ela volta vazia, mesmo que ele já tenha confirmado os avisos ([defeito aberto](https://github.com/rabbitmq/ra/issues/714), visto em 1º de janeiro de 2027).
 
 A primeira vez baixa o servidor (perto de 95 MB) e o cliente dele. O `package` também roda os testes, e eles precisam do servidor ligado.
 
