@@ -3,6 +3,7 @@ package arena;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -40,15 +41,45 @@ class PorteiroTest {
     void umMotorCaiEOsOutrosContinuam() throws Exception {
         try (Porteiro damas = Motores.abrir(Motores.damas()); Porteiro truco = Motores.abrir(Motores.truco())) {
             Arena arena = new Arena(Map.of("damas", para(damas), "truco", para(truco), "xadrez", new ArbitroDeXadrez()));
-            damas.motor().destroyForcibly().waitFor();
-            Parecer parecer = null;
-            for (int vez = 0; vez < 100 && !new Parecer.SemResposta("a ligação caiu").equals(parecer); vez++) {      // o sistema leva um instante para fechar a porta
-                parecer = assertInstanceOf(Parecer.SemResposta.class, arena.conferir(lance("22-18")));
-                Thread.sleep(10);
-            }
-            assertEquals(new Parecer.SemResposta("a ligação caiu"), parecer, "sem motor, a porta fecha");
+            Process antes = damas.motor();
+            antes.destroyForcibly().waitFor();
+            assertInstanceOf(Parecer.SemResposta.class, arena.conferir(lance("22-18")), "a pergunta que achou o motor morto não tem resposta");
             assertEquals(new Parecer.Vale("0"), arena.conferir(new Pergunta("truco", "mineiro", "4♣ 7♠ 3♥ K♦")));
             assertEquals(new Parecer.Vale("pretas"), arena.conferir(new Pergunta("xadrez", "", "e2e4")));
+            assertEquals(new Parecer.Vale("pretas"), arena.conferir(lance("22-18")), "e a seguinte acha um motor novo");
+            assertNotEquals(antes.pid(), damas.motor().pid());
+        }
+    }
+
+    @Test
+    void quemInsisteNemPercebeAQueda() throws Exception {
+        try (Porteiro truco = Motores.abrir(Motores.truco())) {
+            List<Pergunta> esperando = new ArrayList<>();
+            Arbitro juiz = new ArbitroQueInsiste(para(truco), Pausa.DE_VERDADE, esperando::add);
+            Pergunta vaza = new Pergunta("truco", "mineiro", "4♣ 7♠ 3♥ K♦");
+            truco.motor().destroyForcibly().waitFor();
+            assertEquals(new Parecer.Vale("0"), juiz.conferir(vaza));
+            assertEquals(List.of(vaza), esperando);
+        }
+    }
+
+    /** Uma resposta no meio zera a conta: cinco quedas numa noite inteira não são cinco seguidas. */
+    @Test
+    void cincoQuedasSeguidasFechamAPorta() throws Exception {
+        try (Porteiro p = Motores.abrir(Motores.deMentira("cai"))) {
+            Arbitro arbitro = para(p);
+            for (int noite = 0; noite < 2; noite++) {
+                for (int queda = 1; queda < Porteiro.QUEDAS; queda++) assertInstanceOf(Parecer.SemResposta.class, arbitro.conferir(lance("cai")));
+                assertEquals(new Parecer.Vale("" + p.motor().pid()), arbitro.conferir(lance("fica")), "ainda há quem responda");
+            }
+            for (int queda = 1; queda <= Porteiro.QUEDAS; queda++) assertInstanceOf(Parecer.SemResposta.class, arbitro.conferir(lance("cai")));
+            Parecer parecer = null;
+            for (int vez = 0; vez < 200 && !new Parecer.SemResposta("a ligação caiu").equals(parecer); vez++) {      // o sistema leva um instante para fechar a porta
+                parecer = assertInstanceOf(Parecer.SemResposta.class, arbitro.conferir(lance("fica")));
+                Thread.sleep(10);
+            }
+            assertEquals(new Parecer.SemResposta("a ligação caiu"), parecer);
+            assertFalse(p.motor().isAlive());
         }
     }
 
@@ -115,6 +146,21 @@ class PorteiroTest {
         assertEquals(0, motor.exitValue(), "saiu por conta própria, quando a entrada fechou");
         assertEquals(new Parecer.SemResposta("a ligação caiu"), para(truco).conferir(lance("22-18")));
         truco.close();      // fechar de novo não faz mal
+    }
+
+    /** Fechar encerra o motor, e o porteiro não pode confundir isso com uma queda. */
+    @Test
+    void quemFechaNoMeioDeUmaPerguntaNaoAbreOutroMotor() throws Exception {
+        Porteiro p = Motores.abrir(Motores.deMentira("demora"));
+        Process motor = p.motor();
+        try (var mesa = Executors.newVirtualThreadPerTaskExecutor()) {
+            Future<Parecer> parecer = mesa.submit(() -> para(p).conferir(lance("nunca")));
+            Thread.sleep(300);      // a pergunta chega ao motor
+            p.close();
+            assertInstanceOf(Parecer.SemResposta.class, parecer.get());
+        }
+        assertEquals(motor.pid(), p.motor().pid());
+        assertFalse(p.motor().isAlive());
     }
 
     @Test

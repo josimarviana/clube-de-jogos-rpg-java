@@ -52,6 +52,10 @@ final class Motores {
     /** Um motor de mentira, em tests/motores-de-mentira. */
     static List<String> deMentira(String nome) { return List.of(python(), pasta("tests/motores-de-mentira/" + nome + ".py").toString()); }
 
+    static List<String> placar(Path arquivo) {
+        return List.of(Path.of(System.getProperty("java.home"), "bin", "java").toString(), "-cp", pasta("target/classes").toString(), "arena.ServicoDePlacar", arquivo.toString());
+    }
+
     static Porteiro abrir(List<String> comando) throws IOException {
         Porteiro porteiro = new Porteiro(comando);
         new ArbitroNaRede(porteiro.porta(), FOLGA).conferir(new Pergunta("oi", "", ""));      // espera o programa abrir

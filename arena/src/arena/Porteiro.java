@@ -17,28 +17,40 @@ import java.util.concurrent.locks.ReentrantLock;
 /**
  * Põe na rede um programa que só sabe ler uma linha e escrever outra. Não entende de jogo nenhum.
  * Só atende este computador (127.0.0.1): não há senha, e qualquer um que alcançasse a porta poderia usá-la.
+ * Se o motor cai, abre outro. Não repete a pergunta: quem perguntou é que sabe se pode.
  */
 public final class Porteiro implements AutoCloseable {
     private static final int FILA = 50;      // quantos podem bater na porta ao mesmo tempo
+    static final int QUEDAS = 5;             // seguidas, sem nenhuma resposta: o defeito não é passageiro
 
-    private final Process motor;
-    private final BufferedReader doMotor;
-    private final OutputStream paraOMotor;
+    private final List<String> comando;
     private final ServerSocket entrada;
+    private volatile Process motor;
+    private BufferedReader doMotor;
+    private OutputStream paraOMotor;
+    private int quedas;
+    private boolean fechado;
     private final ReentrantLock umPorVez = new ReentrantLock();
 
     /** Abre o programa e uma porta livre, que o sistema escolhe. */
     public Porteiro(List<String> comando) throws IOException {
+        this.comando = List.copyOf(comando);
         entrada = new ServerSocket(0, FILA, InetAddress.getLoopbackAddress());
         try {
-            motor = new ProcessBuilder(comando).redirectError(ProcessBuilder.Redirect.INHERIT).start();
+            abrirMotor();
         } catch (IOException e) {
             entrada.close();
             throw e;
         }
+        Thread.ofVirtual().start(this::receber);
+    }
+
+    /** Depois de fechado, não abre mais nada: senão sobraria um motor sem dono. */
+    private synchronized void abrirMotor() throws IOException {
+        if (fechado) throw new IOException("o porteiro já foi embora");
+        motor = new ProcessBuilder(comando).redirectError(ProcessBuilder.Redirect.INHERIT).start();
         doMotor = leitor(motor.getInputStream());
         paraOMotor = motor.getOutputStream();
-        Thread.ofVirtual().start(this::receber);
     }
 
     public int porta() { return entrada.getLocalPort(); }
@@ -60,7 +72,7 @@ public final class Porteiro implements AutoCloseable {
         try (quem; BufferedReader pedidos = leitor(quem.getInputStream())) {
             for (String pedido; (pedido = pedidos.readLine()) != null; ) {
                 String resposta = perguntar(pedido);
-                if (resposta == null) { close(); return; }      // o motor morreu: fecha a porta também
+                if (resposta == null) return;      // desliga sem responder, e quem perguntou decide o que fazer
                 quem.getOutputStream().write((resposta + "\n").getBytes(UTF_8));
             }
         } catch (IOException e) {
@@ -74,11 +86,25 @@ public final class Porteiro implements AutoCloseable {
         try {
             paraOMotor.write((pedido + "\n").getBytes(UTF_8));
             paraOMotor.flush();
-            return doMotor.readLine();
+            String resposta = doMotor.readLine();
+            if (resposta != null) quedas = 0;
+            else trocarMotor();
+            return resposta;
         } catch (IOException e) {
+            trocarMotor();
             return null;
         } finally {
             umPorVez.unlock();
+        }
+    }
+
+    private void trocarMotor() {
+        motor.destroyForcibly();
+        try {
+            if (++quedas < QUEDAS) abrirMotor();
+            else close();      // abrir de novo não está adiantando: fecha a porta, e alguém vem olhar
+        } catch (IOException e) {
+            close();
         }
     }
 
@@ -86,12 +112,17 @@ public final class Porteiro implements AutoCloseable {
 
     /** Fecha a porta e a entrada do motor, que entende isso como o fim. Se não entender, é encerrado. */
     @Override public void close() {
+        Process ultimo;
+        synchronized (this) {
+            fechado = true;
+            ultimo = motor;
+        }
         try { entrada.close(); } catch (IOException e) { /* já estava fechada */ }
-        try { paraOMotor.close(); } catch (IOException e) { /* o motor já tinha ido */ }
+        try { ultimo.getOutputStream().close(); } catch (IOException e) { /* o motor já tinha ido */ }
         try {
-            if (!motor.waitFor(2, TimeUnit.SECONDS)) motor.destroyForcibly().waitFor();
+            if (!ultimo.waitFor(2, TimeUnit.SECONDS)) ultimo.destroyForcibly().waitFor();
         } catch (InterruptedException e) {
-            motor.destroyForcibly();
+            ultimo.destroyForcibly();
             Thread.currentThread().interrupt();
         }
     }
