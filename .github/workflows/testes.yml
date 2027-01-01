@@ -79,3 +79,9 @@ jobs:
           grep -qx 'damas 21-17: não vale (a captura é obrigatória)' conferencia.txt
           grep -q '^damas 22-18: a mesa espera' conferencia.txt
           tail -1 conferencia.txt | grep -qx 'xadrez e2e5: não vale (não vale: e2e5)'
+      - name: A noite de truco, com as três quedas
+        run: |
+          python=python3; python3 --version > /dev/null 2>&1 || python=python
+          java -cp arena/target/classes arena.Noite "$python" | tr -d '\r' | tee noite.txt
+          grep -qx '  esperando o juiz...' noite.txt
+          tail -2 noite.txt | head -1 | grep -qx 'Ana e Carla: 2'

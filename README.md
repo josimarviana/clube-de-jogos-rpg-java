@@ -123,7 +123,7 @@ A batalha inteira fica gravada em `batalha.txt`.
 ./mvnw test -Dtest='FatosTest,SituacaoTest,CronicasTest,CronicaTest'  # aula 22
 ./mvnw test -Dtest=DecisoesTest                                      # aula 23
 ./mvnw -f gui/pom.xml test               # aula 20, a janela
-./mvnw -f arena/pom.xml test             # aula 24, os motores como serviços (pede o g++ e o Python 3)
+./mvnw -f arena/pom.xml test             # aulas 24 e 25, os serviços e a fila (pede o g++ e o Python 3)
 ```
 
 Os testes da janela não abrem janela nenhuma. Sem ambiente gráfico, os dos botões são pulados, e os outros rodam.
@@ -140,7 +140,7 @@ git switch -c minha-aula-02 aula-01
 
 Só quer ver ou rodar o código de uma aula? `git switch --detach aula-09` leva você até ele, e `git switch main` traz de volta. Os comandos de cada aula do livro começam assim, porque os nomes mudam: até a aula 20, a batalha inteira era `rpg.Main`; desde a 21, é `tela.Corrida`.
 
-Nas aulas 3 a 24, cada passo da refatoração é um commit. Veja-os em ordem:
+Nas aulas 3 a 25, cada passo da refatoração é um commit. Veja-os em ordem:
 
 ```bash
 git log --oneline --reverse aula-02..aula-03
@@ -165,6 +165,7 @@ git log --oneline --reverse aula-20..aula-21
 git log --oneline --reverse aula-21..aula-22
 git log --oneline --reverse aula-22..aula-23
 git log --oneline --reverse aula-23..aula-24
+git log --oneline --reverse aula-24..aula-25
 ```
 
 Na aula 20, a janela do Bruno que o livro mostra está no passo 4.

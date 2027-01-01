@@ -4,11 +4,12 @@ Uma jogada vale? A Arena, em Java, pergunta a quem sabe: as damas a um programa 
 
 | Pasta | O que é |
 |---|---|
-| `contrato/` | [o combinado](contrato/README.md) entre quem pergunta e quem responde, com [exemplos](contrato/exemplos.txt) que os testes leem |
+| `contrato/` | [o combinado](contrato/README.md) entre quem pergunta e quem responde, com [exemplos](contrato/exemplos.txt) que os testes leem, e [o do placar](contrato/placar.md) |
 | `src/arena/` | `Arbitro` é a porta, `ArbitroDeXadrez` e `ArbitroNaRede` a cumprem, `Arena` escolhe, e `Parecer` é o que volta. `Porteiro` põe na rede um programa que só lê e escreve linhas |
+| `src/arena/`, desde a aula 25 | `ArbitroQueInsiste` repete a pergunta sem resposta, `MesaDeTruco` espera o juiz, `Fila` guarda os avisos (`FilaNaMemoria` e `FilaEmArquivo`), `Entregador` os leva ao `Destino`, e `ServicoDePlacar` os anota |
 | `motores/damas/` | o serviço em C++: `conversa.cpp` lê e responde, e um dos dois `juiz-do-*.cpp` decide |
 | `motores/truco/` | o serviço em Python: `conversa.py` lê e responde, com o `caderno.py` ou com o `do_motor.py` |
-| `tests/` | os testes, três motores de mentira e a `Medida`, que compara o xadrez com rede e sem rede |
+| `tests/` | os testes, quatro motores de mentira e a `Medida`, que compara o xadrez com rede e sem rede |
 | `lib/` | `motores-referencia.jar`, o mesmo do [repositório da Arena do livro 4](https://github.com/josimarviana/clube-de-jogos-arena-backend-java), do mesmo autor e com a mesma licença. Daqui só se usa o xadrez |
 
 ## Como rodar
@@ -31,6 +32,14 @@ echo '1;1;truco;mineiro;4♣ 7♠ 3♥ K♦' | python3 arena/motores/truco/conve
 ```
 
 O Maven avisa que o `.jar` está dentro do projeto. É de propósito: assim ele viaja junto, como no livro 4.
+
+A noite de truco, em que o juiz cai, o placar demora a abrir e a Arena cai também, só pede o Python:
+
+```bash
+java -cp arena/target/classes arena.Noite python3
+```
+
+Os arquivos dela ficam numa pasta temporária e são apagados no fim. O porquê da fila está na [decisão 0011](../decisoes/0011-o-fim-da-partida-passa-por-uma-fila.md).
 
 ## Com os motores que você escreveu
 
