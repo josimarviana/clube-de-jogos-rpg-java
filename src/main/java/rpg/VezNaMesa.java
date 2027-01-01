@@ -1,6 +1,6 @@
 package rpg;
 
-/** A vez de verdade: mexe nas listas da mesa e conta no diário. A ordem está aqui; os detalhes, em quem estende. */
+/** A vez de verdade: mexe nas listas da mesa e conta o que aconteceu. A ordem está aqui; os detalhes, em quem estende. */
 abstract class VezNaMesa implements Vez {
     final Jogo mesa;
     final int quem;
@@ -49,13 +49,13 @@ abstract class VezNaMesa implements Vez {
 
     @Override public void saltar() {
         int alvo = alvo();
-        mesa.diario.dizer(mesa.nome.get(quem) + " sai da tocaia");
+        mesa.aconteceu(new Fato.SaiuDaTocaia(mesa.nome.get(quem)));
         mesa.atacar(quem, alvo, dado);
         if (mesa.vida.get(alvo) > 0) mesa.atacar(quem, alvo, dado);
     }
 
     @Override public void perder() {
-        mesa.diario.dizer(mesa.nome.get(quem) + " está sem equilíbrio e perde a vez");
+        mesa.aconteceu(new Fato.PerdeuAVez(mesa.nome.get(quem)));
     }
 
     private int alvo() {

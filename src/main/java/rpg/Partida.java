@@ -127,6 +127,7 @@ public final class Partida {
         } else {
             feitas.push(Jogada.nova(jogo, sorte));
         }
+        if (jogo.acabou()) jogo.aconteceu(new Fato.AcabouSala(jogo.venceram(), jogo.rodada));
         mural.ouvir(new Evento.Vez(quadro()));
         return true;
     }
@@ -137,6 +138,9 @@ public final class Partida {
 
     /** Tudo o que o diário já anotou. */
     public List<String> diario() { return List.copyOf(jogo.diario.linhas); }
+
+    /** Tudo o que aconteceu, da porta da sala até aqui. O que se desfez não está na lista. */
+    public List<Fato> fatos() { return List.copyOf(jogo.fatos); }
 
     /** A mesa como está agora. */
     public Quadro quadro() {

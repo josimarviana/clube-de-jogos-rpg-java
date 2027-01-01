@@ -2,7 +2,7 @@ package rpg;
 
 import java.util.List;
 
-/** A queda de verdade: muda a mesa e conta no diário. */
+/** A queda de verdade: muda a mesa e conta o que aconteceu. */
 class QuedaNaMesa implements Queda {
     private final Jogo mesa;
     private final int quem;
@@ -12,7 +12,10 @@ class QuedaNaMesa implements Queda {
         this.quem = quem;
     }
 
-    @Override public void deixarOuro(int quanto) { mesa.cofre.guardar(quanto); }
+    @Override public void deixarOuro(int quanto) {
+        mesa.cofre.guardar(quanto);
+        mesa.aconteceu(new Fato.GuardouOuro(quanto));
+    }
 
     @Override public void dividirEm(String tipo) {
         String nome = mesa.nome.get(quem);
@@ -24,11 +27,11 @@ class QuedaNaMesa implements Queda {
                 List.of(new Um(primeiro, nome + "a"), new Um(primeiro + 1, nome + "b"))));
         mesa.avisarVida(primeiro);
         mesa.avisarVida(primeiro + 1);
-        mesa.diario.dizer(nome + " se divide em dois");
+        mesa.aconteceu(new Fato.DividiuSe(nome));
     }
 
     @Override public void tremer() {
-        mesa.diario.dizer("o morro treme");
+        mesa.aconteceu(new Fato.TremeuOMorro());
         mesa.chao.soltarTeto(mesa.x.get(quem), mesa.y.get(quem));
     }
 }

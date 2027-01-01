@@ -142,7 +142,7 @@ class PainelTest {
         try (Stream<Path> arquivos = Files.list(Path.of("src/main/java/rpg"))) {
             publicas = arquivos.filter(PainelTest::publica).map(a -> a.getFileName().toString()).sorted().toList();
         }
-        assertEquals(List.of("Assinatura.java", "Batalha.java", "Caderno.java", "Evento.java", "Ouvinte.java", "Partida.java", "Previsao.java",
+        assertEquals(List.of("Assinatura.java", "Batalha.java", "Caderno.java", "Evento.java", "Fato.java", "Ouvinte.java", "Partida.java", "Previsao.java",
                 "Quadro.java"), publicas);
     }
 

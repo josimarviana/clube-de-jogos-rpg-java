@@ -2,6 +2,7 @@ package rpg;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.IntFunction;
 
 // A batalha: quem joga, quando e contra quem. Antes de mexer, rode os testes. -- B.
 class Jogo {
@@ -24,6 +25,7 @@ class Jogo {
 
     Esquadroes esquadroes = new Esquadroes();
     Diario diario;
+    final List<Fato> fatos = new ArrayList<>();   // tudo o que já aconteceu nesta mesa, na ordem
     Ouvinte avisar = evento -> { };   // quem quer saber o que acontece; a cópia nasce sem ninguém
     String fala = "";
     int rodada = 0;
@@ -67,9 +69,23 @@ class Jogo {
         chao = outro.chao.copia();      // o chão muda: a poção sai do lugar
         esquadroes = outro.esquadroes.copia();
         diario = outro.diario.copia();
+        fatos.addAll(outro.fatos);      // os fatos não mudam: dá para dividir
         fala = outro.fala;
         rodada = outro.rodada;
         proxima = outro.proxima;
+    }
+
+    /** O que aconteceu entra na lista, e a frase dele sai no diário. Não há outro jeito de escrever nele durante a batalha. */
+    void aconteceu(Fato fato) {
+        fatos.add(fato);
+        String frase = Frases.de(fato);
+        if (!frase.isEmpty()) diario.dizer(frase);
+    }
+
+    /** O mesmo, enquanto a mesa ainda está sendo montada: o diário guarda a frase e não a mostra. */
+    private void antesDeAbrir(Fato fato) {
+        fatos.add(fato);
+        diario.anotar(Frases.de(fato));
     }
 
     // ------------------------------------------------------------ montar a mesa
@@ -92,6 +108,7 @@ class Jogo {
         jeito.add(new Caca());
         vidaCheia.add(r.vidaCheia());
         vida.add(r.vidaCheia());
+        if (px >= 0) aconteceu(new Fato.Chegou(n, r.heroi(), r.vidaCheia()));   // sem casa, ainda não entrou
     }
 
     /** Toda mudança de vida passa por aqui, e quem ouve fica sabendo. */
@@ -106,7 +123,7 @@ class Jogo {
     /** Põe itens por cima do personagem: "anel, bênção". */
     void vestir(int i, String itens) {
         regra.set(i, Itens.vestir(tipoDe(i), itens));
-        diario.anotar(nome.get(i) + " leva " + itens);
+        antesDeAbrir(new Fato.Levou(nome.get(i), itens));
     }
 
     /** Pelo nome dos jeitos: o de sempre e o de quando estiver mal ferido. */
@@ -125,6 +142,7 @@ class Jogo {
     /** Põe na mesa o mapa e a página de uma sala do caderno. */
     void abrirSala(String sala) {
         chao = Mapas.daSala(caderno, sala);
+        aconteceu(new Fato.AbriuSala(sala, cofre.ouro()));
         carregarCampanha(caderno.exigir(sala, "campanha.txt"));
     }
 
@@ -133,8 +151,10 @@ class Jogo {
             String linha = linhas.get(n);
             if (linha.isBlank() || linha.startsWith("#")) continue;
             if (linha.startsWith(">")) {
-                // a primeira fala abre a batalha
-                if (fala.equals("")) diario.anotar(linha.substring(2));
+                // a primeira fala abre a batalha; as outras ficam nos fatos
+                Fato falou = new Fato.Falou(linha.substring(2));
+                if (fala.equals("")) antesDeAbrir(falou);
+                else fatos.add(falou);
                 fala = linha.substring(2);   // não mexa: sem isto a batalha não abre
                 avisar.ouvir(new Evento.Fala(fala));
                 continue;
@@ -143,6 +163,7 @@ class Jogo {
             try {
                 if (campos[0].equals("cofre")) {
                     cofre.deixarCom(Integer.parseInt(campos[1]));
+                    aconteceu(new Fato.ContouOCofre(cofre.ouro()));
                     continue;
                 }
                 if (campos[0].equals("tocaia")) {
@@ -212,11 +233,6 @@ class Jogo {
         if (!acabou()) return false;
         for (int i = 0; i < tipo.size(); i++) if (vida.get(i) > 0 && heroi(i) && tipoDe(i).briga()) return true;
         return false;
-    }
-
-    /** Ana (guerreiro). Quem se chama pelo ofício não se repete. */
-    String apresentar(int i) {
-        return nome.get(i).equalsIgnoreCase(tipo.get(i)) ? nome.get(i) : nome.get(i) + " (" + tipo.get(i) + ")";
     }
 
     Casa casa(int i) { return new Casa(x.get(i), y.get(i)); }
@@ -292,7 +308,9 @@ class Jogo {
     String vezSeguinte(Dado dado) {
         if (proxima == 0) {
             rodada++;
-            gastarLamparinas();
+            boolean esvaziou = cofre.acenderLamparinas();
+            aconteceu(new Fato.ComecouRodada(rodada, cofre.ouro()));
+            if (esvaziou) apagarLamparinas();
         }
         pularQuemNaoJoga();
         if (proxima == tipo.size()) {
@@ -318,9 +336,8 @@ class Jogo {
         while (proxima < tipo.size() && (vida.get(proxima) <= 0 || x.get(proxima) < 0)) proxima++;
     }
 
-    void gastarLamparinas() {
-        if (!cofre.acenderLamparinas()) return;
-        diario.dizer("o cofre está vazio: as lamparinas de ouro se apagam");
+    private void apagarLamparinas() {
+        aconteceu(new Fato.EsvaziouOCofre());
         for (int i = 0; i < tipo.size(); i++) perderOOuro(i);
     }
 
@@ -328,22 +345,23 @@ class Jogo {
     void perderOOuro(int i) {
         if (!tipoDe(i).leva(Equipado::deOuro)) return;
         regra.set(i, tipoDe(i).sem(Equipado::deOuro));
-        diario.dizer("o ouro de " + nome.get(i) + " perde a força");
+        aconteceu(new Fato.PerdeuOOuro(nome.get(i)));
     }
 
-    /** Tira vida e conta o que houve. O golpe, o veneno e a armadilha passam por aqui. */
-    void ferir(int i, int dano, String oQueHouve) {
+    /** Tira vida e conta o que houve, já com a vida que sobrou. O golpe, o veneno e a armadilha passam por aqui. */
+    void ferir(int i, int dano, IntFunction<Fato.Ferimento> comVida) {
         mudarVida(i, vida.get(i) - dano);
-        diario.dizer(oQueHouve + ": " + dano + " de dano, vida " + Math.max(0, vida.get(i)));
+        Fato.Ferimento houve = comVida.apply(Math.max(0, vida.get(i)));
+        aconteceu(houve);
         if (vida.get(i) > 0) return;
-        diario.dizer(nome.get(i) + " caiu!");
+        aconteceu(new Fato.Caiu(nome.get(i), houve.de(), houve.com()));
         estado.set(i, new Caido());   // de qualquer estado: o veneno, o golpe e a pedra também derrubam
     }
 
     void sofrerVeneno(int i) {
         if (veneno.get(i) == 0) return;
         veneno.set(i, veneno.get(i) - 1);
-        ferir(i, 1, nome.get(i) + " sofre com o veneno");
+        ferir(i, 1, resta -> new Fato.SofreuVeneno(nome.get(i), 1, resta));
     }
 
     /** Perde a próxima vez. Quem já estava atordoado continua como estava. */
@@ -356,7 +374,7 @@ class Jogo {
         mudarVida(i, vida.get(i) + cura);
         veneno.set(i, 0);
         item.set(i, "");
-        diario.dizer(nome.get(i) + " bebe a poção: vida " + vida.get(i));
+        aconteceu(new Fato.BebeuPocao(nome.get(i), vida.get(i)));
         return true;
     }
 
@@ -369,7 +387,7 @@ class Jogo {
             if (distancia(i, j) > 2 || !malFerido(j)) continue;
             mudarVida(j, Math.min(vidaCheia.get(j), vida.get(j) + cura));
             veneno.set(j, 0);
-            diario.dizer(nome.get(i) + " cuida de " + nome.get(j) + ": vida " + vida.get(j));
+            aconteceu(new Fato.Cuidou(nome.get(i), nome.get(j), vida.get(j)));
             return true;
         }
         return false;
@@ -382,27 +400,27 @@ class Jogo {
         if (!item.get(i).equals("óleo") || distancia(i, alvo) > 3) return false;
         item.set(i, "");
         Parte esquadrao = esquadraoDe(alvo);
-        diario.dizer(apresentar(i) + " joga o óleo aceso, e o fogo corre: " + esquadrao.nome());
+        aconteceu(new Fato.JogouOleo(nome.get(i), tipo.get(i), esquadrao.nome()));
         Golpe fogo = new Golpe("óleo aceso", dado.entre(4, 8), Elemento.FOGO);   // um número só, para todos
-        esquadrao.cada(j -> queimar(j, fogo));
+        esquadrao.cada(j -> queimar(j, i, fogo));
         return true;
     }
 
-    void queimar(int j, Golpe fogo) {
+    void queimar(int j, int quemJogou, Golpe fogo) {
         if (vida.get(j) <= 0 || x.get(j) < 0) return;
         int dano = Regras.dano(danos, fogo, false, tipoDe(j));
         if (dano == 0) {
-            diario.dizer("o fogo não pega em " + nome.get(j));
+            aconteceu(new Fato.EscapouDoFogo(nome.get(j)));
             return;
         }
-        ferir(j, dano, "o fogo queima " + nome.get(j));
+        ferir(j, dano, resta -> new Fato.Queimou(nome.get(j), nome.get(quemJogou), dano, resta));
         if (vida.get(j) <= 0) tipoDe(j).aoCair(new QuedaNaMesa(this, j));
     }
 
     /** Quem começa a vez na lama atola: não anda nesta vez, e o chão embaixo dele firma. Quem voa passa por cima. */
     boolean atolar(int i) {
         if (chao.em(x.get(i), y.get(i)) != ',' || tipoDe(i).voa()) return false;
-        diario.dizer(nome.get(i) + " atola na lama");
+        aconteceu(new Fato.Atolou(nome.get(i)));
         chao.limpar(x.get(i), y.get(i));
         return true;
     }
@@ -417,7 +435,7 @@ class Jogo {
                 achou = true;
             }
         }
-        if (achou) diario.dizer(nome.get(i) + " mostra onde pisar, e a lama firma");
+        if (achou) aconteceu(new Fato.MostrouOndePisar(nome.get(i)));
     }
 
     /** Anda até ficar do lado do alvo, ou até acabarem os passos do tipo. */
@@ -455,28 +473,28 @@ class Jogo {
     boolean pisar(int i) {
         int cx = x.get(i), cy = y.get(i);
         if (chao.em(cx, cy) == '^' && tipoDe(i).desarma()) {
-            diario.dizer(nome.get(i) + " desmonta a armadilha");
+            aconteceu(new Fato.DesmontouArmadilha(nome.get(i)));
             chao.limpar(cx, cy);
             return true;
         }
         if (chao.em(cx, cy) == '^' && !tipoDe(i).voa()) {
-            ferir(i, 3, nome.get(i) + " pisa na armadilha");
+            ferir(i, 3, resta -> new Fato.PisouNaArmadilha(nome.get(i), 3, resta));
             chao.limpar(cx, cy);
             return vida.get(i) > 0;
         }
         if (chao.em(cx, cy) == 'p' && pega(i)) {
             item.set(i, "poção");
-            diario.dizer(nome.get(i) + " pega uma poção");
+            aconteceu(new Fato.PegouPocao(nome.get(i)));
             chao.limpar(cx, cy);
         }
         if (chao.em(cx, cy) == 'o' && pega(i)) {
             item.set(i, "óleo");
-            diario.dizer(nome.get(i) + " pega a jarra de óleo");
+            aconteceu(new Fato.PegouOleo(nome.get(i)));
             chao.limpar(cx, cy);
         }
         if (chao.em(cx, cy) == 'f' && pega(i)) {
             regra.set(i, new ComFogo(tipoDe(i)));
-            diario.dizer(nome.get(i) + " acende a espada no braseiro");
+            aconteceu(new Fato.AcendeuAEspada(nome.get(i)));
             chao.limpar(cx, cy);
         }
         return true;
@@ -485,7 +503,7 @@ class Jogo {
     /** Teto solto: quem termina a vez embaixo dele leva 2. O teto continua solto. */
     void cairPedra(int i) {
         if (vida.get(i) <= 0 || chao.em(x.get(i), y.get(i)) != '!') return;
-        ferir(i, 2, nome.get(i) + " leva uma pedra do teto");
+        ferir(i, 2, resta -> new Fato.LevouPedra(nome.get(i), 2, resta));
     }
 
     /** Quem conhece a correnteza bate mais forte dentro dela. */
@@ -517,21 +535,20 @@ class Jogo {
         int distancia = distancia(i, alvo);
         Golpe golpe = golpeDaVez(i, alvo, dado);
         if (golpe.dano() > 0 && tipoDe(i).naAgua() > 0 && chao.em(x.get(i), y.get(i)) == '~') {
-            diario.dizer("a correnteza ajuda " + nome.get(i));
+            aconteceu(new Fato.TeveAjudaDaAgua(nome.get(i)));
         }
         int dano = Regras.dano(danos, golpe, malFerido(i), tipoDe(alvo));
         // água apaga o fogo
         if (golpe.elemento() == Elemento.FOGO && chao.em(x.get(i), y.get(i)) == '~') {
             regra.set(i, tipoDe(i).sem(item -> item instanceof ComFogo));
-            diario.dizer("a água apaga a espada de " + nome.get(i));
+            aconteceu(new Fato.ApagouAEspada(nome.get(i)));
         }
-        String quem = apresentar(i);
         if (dano > 0) {
-            ferir(alvo, dano, quem + " acerta " + nome.get(alvo) + " com " + golpe.arma());
+            ferir(alvo, dano, resta -> new Fato.LevouGolpe(nome.get(alvo), nome.get(i), tipo.get(i), golpe.arma(), dano, resta));
             if (vida.get(alvo) > 0) tipoDe(i).aoAcertar(new AlvoNaMesa(this, i, alvo), dano);
             else tipoDe(alvo).aoCair(new QuedaNaMesa(this, alvo));
         } else if (distancia <= 1) {
-            diario.dizer(quem + " ataca " + nome.get(alvo) + " e nada acontece");
+            aconteceu(new Fato.AtacouEmVao(nome.get(i), tipo.get(i), nome.get(alvo)));
         }
     }
 }

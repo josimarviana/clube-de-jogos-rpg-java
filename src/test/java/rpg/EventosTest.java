@@ -70,7 +70,7 @@ class EventosTest {
         List<Evento> ouvido = new ArrayList<>();
         jogo.avisar = ouvido::add;
         jogo.adicionar("barro", "B1", 3, 3);
-        jogo.ferir(0, 99, "o teste derruba B1");
+        jogo.ferir(0, 99, resta -> new Fato.LevouPedra("B1", 99, resta));
         jogo.tipoDe(0).aoCair(new QuedaNaMesa(jogo, 0));
         int cheia = jogo.vidaCheia.get(1);
         assertEquals(List.of(new Evento.Vida("B1", 0, jogo.vidaCheia.get(0)),   // nunca abaixo de zero
