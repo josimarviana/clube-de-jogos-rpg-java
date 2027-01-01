@@ -21,6 +21,7 @@ avisos acabou sexta/mesa-1 "Ana e Carla"
 avisos acabou sexta/mesa-2 "Ana e Carla"
 avisos entregar
 avisos telao
+avisos entregar      # as recusadas continuam lá para outro programa
 cat placar.txt
 diff saida.txt - <<'FIM'
 as filas estão prontas
@@ -39,6 +40,8 @@ no telão: Ana e Carla (sexta/mesa-3/fim)
 no telão: Ana e Carla (sexta/mesa-1/fim)
 no telão: Ana e Carla (sexta/mesa-2/fim)
 avisos para o telão: 5
+avisos que saíram: 0
+recusados, para alguém olhar: 1
 FIM
 test "$(wc -l < placar.txt)" -eq 3
 echo "-- o que a tela de administração mostra --"
