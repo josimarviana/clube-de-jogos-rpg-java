@@ -143,7 +143,7 @@ class PainelTest {
             publicas = arquivos.filter(PainelTest::publica).map(a -> a.getFileName().toString()).sorted().toList();
         }
         assertEquals(List.of("Assinatura.java", "Batalha.java", "Caderno.java", "Evento.java", "Fato.java", "Ouvinte.java", "Partida.java", "Previsao.java",
-                "Quadro.java"), publicas);
+                "Quadro.java", "Situacao.java"), publicas);
     }
 
     @Test
