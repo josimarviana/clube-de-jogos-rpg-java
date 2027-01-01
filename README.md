@@ -32,6 +32,7 @@ Aqui você recebe um jogo **pronto e mal arrumado**: o protótipo do Bruno, um R
 | `campanha/sala-14/` | a última parede, com guardiões de fogo, de gelo e de pedra (aula 19) |
 | `campanha/danos.txt` | a tabela da página 15: o que cada golpe faz em cada matéria (aula 19) |
 | `campanha/arraial.txt` | as casas do arraial e o que acende cada uma; uma sala pode trazer o arraial daquela noite, como a `sala-14` (aula 20) |
+| `decisoes/` | por que o jogo é como é: uma decisão por arquivo, com o que se deixou de lado e o preço. Comece pelo [índice](decisoes/README.md); para escrever outra, copie o `modelo.md` (aula 23) |
 | `src/test/java/` | os testes de cada aula |
 | `src/test/resources/aprovados/` | os textos aprovados (aula 2) |
 
@@ -119,6 +120,7 @@ A batalha inteira fica gravada em `batalha.txt`.
 ./mvnw test -Dtest='DanosTest,TemperaTest,DecimaQuartaSalaTest'       # aula 19
 ./mvnw test -Dtest='ArraialTest,ControleTest,CamadasTest,PainelTest'  # aula 20
 ./mvnw test -Dtest='FatosTest,SituacaoTest,CronicasTest,CronicaTest'  # aula 22
+./mvnw test -Dtest=DecisoesTest                                      # aula 23
 ./mvnw -f gui/pom.xml test               # aula 20, a janela
 ```
 
@@ -136,7 +138,7 @@ git switch -c minha-aula-02 aula-01
 
 Só quer ver ou rodar o código de uma aula? `git switch --detach aula-09` leva você até ele, e `git switch main` traz de volta. Os comandos de cada aula do livro começam assim, porque os nomes mudam: até a aula 20, a batalha inteira era `rpg.Main`; desde a 21, é `tela.Corrida`.
 
-Nas aulas 3 a 22, cada passo da refatoração é um commit. Veja-os em ordem:
+Nas aulas 3 a 23, cada passo da refatoração é um commit. Veja-os em ordem:
 
 ```bash
 git log --oneline --reverse aula-02..aula-03
@@ -159,6 +161,7 @@ git log --oneline --reverse aula-18..aula-19
 git log --oneline --reverse aula-19..aula-20
 git log --oneline --reverse aula-20..aula-21
 git log --oneline --reverse aula-21..aula-22
+git log --oneline --reverse aula-22..aula-23
 ```
 
 Na aula 20, a janela do Bruno que o livro mostra está no passo 4.
