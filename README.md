@@ -14,6 +14,7 @@ Aqui você recebe um jogo **pronto e mal arrumado**: o protótipo do Bruno, um R
 | `src/main/java/tela/` | `Corrida` joga a batalha de uma vez; até a aula 20, era o `rpg.Main`. O painel joga uma rodada por vez no terminal. Do motor, só conhece a `Partida` (aula 13). Desfaz uma vez, refaz igual e grava as jogadas (aula 15). As `Barras` e o `Sino` não perguntam nada durante a batalha: escutam (aula 17). A `Cronica` conta como história as batalhas guardadas (aula 22). A `Jornada` joga as quinze salas em ordem (aula 26) |
 | `gui/` | a janela do jogo, em JavaFX, com `pom.xml` próprio: `Cena` mostra o arraial e a sala, `Comandos` transforma o clique em pedido, e `Programa` abre tudo (aula 20). `Jornada` é a campanha inteira (aula 26). Veja o [README dela](gui/README.md) |
 | `arena/` | a Arena pergunta se uma jogada vale: damas ao motor em C++ do livro 1, truco ao motor em Python do livro 3, e xadrez ao motor em Java, que mora com ela. Tem `pom.xml` próprio. Veja o [README dela](arena/README.md) (aula 24) |
+| `rabbit/` | a fila da aula 25 num servidor de mensagens, o RabbitMQ. Tem `pom.xml` próprio e pede o Docker. Nada no resto do projeto depende dela. Veja o [README dela](rabbit/README.md) (apêndice) |
 | `src/main/java/damas/` | o tabuleiro do livro 1, passado de C++ para Java. Ele não conhece o RPG, e o RPG não mexe nele (aula 12) |
 | `campanha/` | o mapa e os personagens da entrada da mina, a primeira página das *Crônicas do Córrego Rico* |
 | `campanha/tipos.txt` | os guardiões, uma linha para cada tipo (aula 7) |
@@ -142,6 +143,7 @@ A batalha inteira fica gravada em `batalha.txt`.
 ./mvnw test -Dtest='EnredoTest,CampanhaTest,CronicaEmArquivoTest,JornadaTest' # aula 26
 ./mvnw -f gui/pom.xml test               # aulas 20 e 26, a janela
 ./mvnw -f arena/pom.xml test             # aulas 24 a 26, os serviços e a fila (pede o g++ e o Python 3)
+./mvnw -f rabbit/pom.xml test            # apêndice, com o servidor de mensagens ligado (pede o Docker)
 ```
 
 Os testes da janela não abrem janela nenhuma. Sem ambiente gráfico, os dos botões são pulados, e os outros rodam.

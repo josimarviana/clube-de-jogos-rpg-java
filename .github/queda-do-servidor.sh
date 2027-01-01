@@ -1,9 +1,10 @@
 # A prova do apêndice: o que aparece no livro é a saída deste roteiro.
-set -eu
+set -euo pipefail
 compose="docker compose --progress quiet -f rabbit/compose.yaml"
 avisos() { echo "\$ avisos $*"; java -jar rabbit/target/avisos.jar "$@" | tee -a saida.txt; }
 rm -f placar.txt saida.txt
-avisos mural
+avisos preparar
+sleep 10      # fila nova: se o servidor cair nos primeiros segundos, ele a esquece (github.com/rabbitmq/ra, 714)
 avisos acabou sexta/mesa-1 "Ana e Carla"
 avisos acabou sexta/mesa-2 "Bruno e Davi"
 echo "-- o servidor é derrubado --"
@@ -18,10 +19,10 @@ $compose up -d --wait
 avisos entregar
 avisos acabou sexta/mesa-1 "Ana e Carla"
 avisos entregar
-avisos mural
+avisos telao
 cat placar.txt
 diff saida.txt - <<'FIM'
-avisos para o mural: 0
+as filas estão prontas
 avisos na fila: 1
 avisos na fila: 2
 o servidor de mensagens não respondeu
@@ -29,10 +30,13 @@ avisos na fila: 3
 avisos que saíram: 3
 avisos na fila: 1
 avisos que saíram: 1
-no mural: Ana e Carla (sexta/mesa-1/fim)
-no mural: Bruno e Davi (sexta/mesa-2/fim)
-no mural: Ana e Carla (sexta/mesa-3/fim)
-no mural: Ana e Carla (sexta/mesa-1/fim)
-avisos para o mural: 4
+no telão: Ana e Carla (sexta/mesa-1/fim)
+no telão: Bruno e Davi (sexta/mesa-2/fim)
+no telão: Ana e Carla (sexta/mesa-3/fim)
+no telão: Ana e Carla (sexta/mesa-1/fim)
+avisos para o telão: 4
 FIM
 test "$(wc -l < placar.txt)" -eq 3
+echo "-- o que a tela de administração mostra --"
+senha=$(cut -d= -f2 rabbit/.env)
+curl -s -u "clube:$senha" http://127.0.0.1:15672/api/queues | python3 -c 'import json,sys; [print(f["name"], f["type"], f["state"], sep="  ") for f in json.load(sys.stdin)]'

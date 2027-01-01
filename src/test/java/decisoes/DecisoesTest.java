@@ -62,7 +62,7 @@ class DecisoesTest {
 
     private static List<Path> codigo() throws IOException {
         List<Path> arquivos = new ArrayList<>();
-        for (String raiz : List.of("src", "gui/src", "gui/tests", "arena/src", "arena/tests"))
+        for (String raiz : List.of("src", "gui/src", "gui/tests", "arena/src", "arena/tests", "rabbit/src", "rabbit/tests"))
             try (Stream<Path> todos = Files.walk(Path.of(raiz))) { todos.filter(a -> a.toString().endsWith(".java")).forEach(arquivos::add); }
         return arquivos;
     }

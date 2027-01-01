@@ -7,10 +7,11 @@ import java.io.IOException;
 import java.io.PrintStream;
 import java.nio.file.Path;
 import java.time.Duration;
+import java.util.List;
 
 /**
  * Cada comando é um programa, e eles só se conhecem pelo servidor de mensagens.
- * Uso: acabou MESA QUEM | entregar | mural
+ * Uso: preparar | acabou MESA QUEM | entregar | telao
  */
 public final class Avisos {
     static final String ASSUNTO = "fim-de-partida";
@@ -22,15 +23,23 @@ public final class Avisos {
         String comando = args.length == 0 ? "" : args[0];
         try {
             switch (comando) {
+                case "preparar" -> preparar(tela, Servidor.daqui());
                 case "acabou" -> acabou(tela, Servidor.daqui(), args[1], args[2]);
                 case "entregar" -> entregar(tela, Servidor.daqui());
-                case "mural" -> mural(tela, Servidor.daqui());
-                default -> tela.println("uso: acabou MESA QUEM, ou entregar, ou mural");
+                case "telao" -> telao(tela, Servidor.daqui());
+                default -> tela.println("uso: preparar, ou acabou MESA QUEM, ou entregar, ou telao");
             }
         } catch (IllegalStateException e) {
             tela.println(e.getMessage());
             System.exit(1);
         }
+    }
+
+    /** Cria as filas antes da primeira partida: quem chega depois não ouve o que já passou. */
+    static void preparar(PrintStream tela, ConnectionFactory servidor) {
+        for (String ouvinte : List.of("placar", "telao")) new FilaNoRabbit(servidor, ASSUNTO, ouvinte).close();
+        new FilaNoRabbit(servidor, "recusadas", "placar").close();
+        tela.println("as filas estão prontas");
     }
 
     /** A mesa é a da aula 25. Ela não sabe onde a fila mora. */
@@ -50,13 +59,13 @@ public final class Avisos {
     }
 
     /** Outro ouvinte do mesmo assunto, com a fila dele. Mostrar duas vezes não estraga nada, e por isso ele não guarda números. */
-    static void mural(PrintStream tela, ConnectionFactory servidor) {
-        try (Fila fila = new FilaNoRabbit(servidor, ASSUNTO, "mural"); Fila recusadas = new FilaNaMemoria()) {
-            Destino parede = aviso -> {
-                tela.println("no mural: " + aviso.texto() + " (" + aviso.numero() + ")");
+    static void telao(PrintStream tela, ConnectionFactory servidor) {
+        try (Fila fila = new FilaNoRabbit(servidor, ASSUNTO, "telao"); Fila recusadas = new FilaNaMemoria()) {
+            Destino luz = aviso -> {
+                tela.println("no telão: " + aviso.texto() + " (" + aviso.numero() + ")");
                 return Destino.Recibo.FEITO;
             };
-            tela.println("avisos para o mural: " + new Entregador(fila, recusadas, parede, Pausa.DE_VERDADE).entregar());
+            tela.println("avisos para o telão: " + new Entregador(fila, recusadas, luz, Pausa.DE_VERDADE).entregar());
         }
     }
 }

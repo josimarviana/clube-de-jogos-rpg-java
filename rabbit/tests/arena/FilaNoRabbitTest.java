@@ -46,7 +46,7 @@ class FilaNoRabbitTest extends FilaTest {
     @AfterEach
     void arrumar() throws Exception {
         porFora(canal -> {
-            for (String quem : List.of("placar", "mural")) canal.queueDelete(assunto + "." + quem);
+            for (String quem : List.of("placar", "telao")) canal.queueDelete(assunto + "." + quem);
             canal.exchangeDelete(assunto);
         });
     }
@@ -75,11 +75,11 @@ class FilaNoRabbitTest extends FilaTest {
 
     @Test
     void cadaOuvinteTemASuaCopia() {
-        try (Fila placar = nova(); Fila mural = ouvinte("mural")) {
+        try (Fila placar = nova(); Fila telao = ouvinte("telao")) {
             placar.guardar(UM);
             placar.confirmar(UM);
             assertEquals(0, placar.tamanho());
-            assertEquals(Optional.of(UM), mural.proxima());
+            assertEquals(Optional.of(UM), telao.proxima());
         }
     }
 
@@ -88,10 +88,10 @@ class FilaNoRabbitTest extends FilaTest {
     void quemChegaDepoisNaoOuveOQuePassou() {
         try (Fila placar = nova()) {
             placar.guardar(UM);
-            try (Fila mural = ouvinte("mural")) {
+            try (Fila telao = ouvinte("telao")) {
                 placar.guardar(DOIS);
-                assertEquals(1, mural.tamanho());
-                assertEquals(Optional.of(DOIS), mural.proxima());
+                assertEquals(1, telao.tamanho());
+                assertEquals(Optional.of(DOIS), telao.proxima());
             }
         }
     }

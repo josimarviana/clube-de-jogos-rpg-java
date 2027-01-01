@@ -18,3 +18,4 @@ Depois de aceita ou recusada, a decisão não se reescreve. Mudou de ideia? Escr
 | [0010](0010-damas-e-truco-sao-servicos-e-o-xadrez-nao.md) | Damas e truco são serviços, e o xadrez não | aceita |
 | [0011](0011-o-fim-da-partida-passa-por-uma-fila.md) | O fim da partida passa por uma fila | aceita |
 | [0012](0012-onde-o-grupo-parou-sai-dos-fatos.md) | Onde o grupo parou sai dos fatos | aceita |
+| [0013](0013-um-servidor-de-mensagens-num-modulo-a-parte.md) | Um servidor de mensagens, num módulo à parte | aceita |
