@@ -17,3 +17,4 @@ Depois de aceita ou recusada, a decisão não se reescreve. Mudou de ideia? Escr
 | [0009](0009-quem-anda-procura-o-caminho.md) | Quem anda procura o caminho | recusada |
 | [0010](0010-damas-e-truco-sao-servicos-e-o-xadrez-nao.md) | Damas e truco são serviços, e o xadrez não | aceita |
 | [0011](0011-o-fim-da-partida-passa-por-uma-fila.md) | O fim da partida passa por uma fila | aceita |
+| [0012](0012-onde-o-grupo-parou-sai-dos-fatos.md) | Onde o grupo parou sai dos fatos | aceita |

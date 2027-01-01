@@ -133,7 +133,7 @@ class PainelTest {
                 while (m.find()) usadas.add(m.group(1));
             }
         }
-        assertEquals(List.of("Assinatura", "Batalha", "Evento", "Fato", "Ouvinte", "Partida", "Previsao", "Quadro", "Situacao"), List.copyOf(usadas));
+        assertEquals(List.of("Assinatura", "Batalha", "Enredo", "Evento", "Fato", "Ouvinte", "Partida", "Previsao", "Quadro", "Situacao"), List.copyOf(usadas));
     }
 
     @Test
@@ -142,7 +142,7 @@ class PainelTest {
         try (Stream<Path> arquivos = Files.list(Path.of("src/main/java/rpg"))) {
             publicas = arquivos.filter(PainelTest::publica).map(a -> a.getFileName().toString()).sorted().toList();
         }
-        assertEquals(List.of("Assinatura.java", "Batalha.java", "Caderno.java", "Enredo.java", "Evento.java", "Fato.java", "Ouvinte.java", "Partida.java", "Previsao.java",
+        assertEquals(List.of("Assinatura.java", "Batalha.java", "Caderno.java", "Enredo.java", "Evento.java", "Fato.java", "Memoria.java", "Ouvinte.java", "Partida.java", "Previsao.java",
                 "Quadro.java", "Situacao.java"), publicas);
     }
 

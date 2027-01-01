@@ -13,6 +13,7 @@ public final class Situacao {
     private String sala = "";
     private int rodada;
     private int ouro;
+    private int batalhas;
     private final Map<String, Integer> vidas = new LinkedHashMap<>();   // na ordem de chegada
     private final List<String> vencidas = new ArrayList<>();
 
@@ -35,7 +36,7 @@ public final class Situacao {
             case Fato.Ferimento f -> vidas.put(f.quem(), f.vida());
             case Fato.BebeuPocao f -> vidas.put(f.quem(), f.vida());
             case Fato.Cuidou f -> vidas.put(f.alvo(), f.vida());
-            case Fato.AcabouSala f -> { if (f.venceram() && !vencidas.contains(sala)) vencidas.add(sala); }
+            case Fato.AcabouSala f -> { batalhas++; if (f.venceram() && !vencidas.contains(sala)) vencidas.add(sala); }
             default -> { }   // os outros contam a história e não mudam estes números
         }
     }
@@ -45,6 +46,9 @@ public final class Situacao {
     public int rodada() { return rodada; }
 
     public int ouro() { return ouro; }
+
+    /** Quantas batalhas chegaram ao fim, com vitória ou sem. */
+    public int batalhas() { return batalhas; }
 
     public Map<String, Integer> vidas() { return new LinkedHashMap<>(vidas); }
 

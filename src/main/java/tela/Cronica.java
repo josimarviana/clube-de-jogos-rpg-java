@@ -11,7 +11,7 @@ import rpg.Situacao;
 
 /** Conta os mesmos fatos do diário de outro jeito: como história. Escolhe o que interessa e deixa o resto de fora. */
 public class Cronica {
-    static final Path ARQUIVO = Path.of("cronica.fatos");
+    static final Path ARQUIVO = Cronicas.ARQUIVO;
 
     public static void main(String[] args) throws IOException {
         if (!Files.exists(ARQUIVO)) {
@@ -58,7 +58,7 @@ public class Cronica {
         return f.quem() + " caiu sem que ninguém encostasse: " + f.com();
     }
 
-    private static String nome(String sala) { return sala.isEmpty() ? "a entrada da mina" : sala; }
+    static String nome(String sala) { return sala.isEmpty() ? "a entrada da mina" : sala; }
 
     static String ateAqui(Situacao agora) {
         List<String> salas = agora.vencidas().stream().map(Cronica::nome).toList();

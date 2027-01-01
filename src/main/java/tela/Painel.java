@@ -55,26 +55,29 @@ public class Painel {
         }
     }
 
-    void jogar(Scanner teclado) {
+    /** Devolve true se quem joga pediu para seguir adiante, e false se foi embora. */
+    boolean jogar(Scanner teclado) {
         try (Assinatura asBarras = partida.assinar(barras);
                 Assinatura oSino = partida.assinar(new Sino(saida, partida.quadro()))) {   // quem sai do jogo para de ouvir
-            conversar(teclado);
+            return conversar(teclado);
         }
     }
 
-    private void conversar(Scanner teclado) {
+    private boolean conversar(Scanner teclado) {
         partida.diario().forEach(saida::println);
         desenhar();
         saida.println(AJUDA);
         boolean avisou = false;
         while (teclado.hasNextLine()) {
             String pedido = teclado.nextLine().strip();
-            if (pedido.equals("sair")) return;
+            if (pedido.equals("sair")) return false;
+            if (pedido.equals("seguir") && partida.acabou()) return true;
             if (pedido.isEmpty() && partida.acabou()) continue;   // depois do fim, o Enter não joga nada
             atender(pedido);
             if (partida.acabou() && !avisou) saida.println(partida.venceram() ? "A sala é de vocês." : "O grupo caiu.");
             avisou = partida.acabou();   // quem desfaz depois do fim ouve o aviso de novo
         }
+        return false;
     }
 
     private void atender(String pedido) {
@@ -86,6 +89,7 @@ public class Painel {
                 controle.fazer(Pedido.DESFAZER);
                 desenhar();
             }
+            case "seguir" -> saida.println("a batalha ainda não acabou");
             case "sobras" -> { for (Evento e : partida.sobras()) saida.println(e); }
             case "gravar" -> gravar(Path.of("batalha.jogadas"));
             case "guardar" -> guardar(Cronica.ARQUIVO);

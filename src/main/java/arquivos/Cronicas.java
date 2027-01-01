@@ -16,6 +16,9 @@ import rpg.Fato;
  * O nome e os campos saem do próprio record, e por isso mudar o nome de um fato estraga os arquivos antigos.
  */
 public final class Cronicas {
+    /** O nome é um só para o terminal, a janela e a Arena. */
+    public static final Path ARQUIVO = Path.of("cronica.fatos");
+
     private static final Map<String, Class<?>> FATOS = new TreeMap<>();
     static { conhecer(Fato.class); }
 

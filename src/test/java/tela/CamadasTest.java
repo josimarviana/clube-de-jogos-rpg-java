@@ -80,7 +80,7 @@ class CamadasTest {
         TreeSet<String> escolhem = new TreeSet<>();
         for (String camada : List.of("janela", "tela", "controle"))
             for (Path arquivo : arquivos(camada)) if (codigo(arquivo).contains("Cadernos.")) escolhem.add(arquivo.getFileName().toString());
-        assertEquals(List.of("Corrida.java", "Painel.java", "Programa.java"), List.copyOf(escolhem));
+        assertEquals(List.of("Corrida.java", "Jornada.java", "Painel.java", "Programa.java"), List.copyOf(escolhem));
     }
 
     @Test
