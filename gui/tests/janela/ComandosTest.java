@@ -29,7 +29,7 @@ class ComandosTest {
             Platform.startup(() -> { });
         } catch (UnsupportedOperationException semMonitor) {
             ligou = false;
-        }
+        } catch (IllegalStateException jaEstavaLigada) { /* outra classe de teste ligou */ }
         if (Boolean.getBoolean("exige.tela")) assertTrue(ligou, "esta máquina devia ter um monitor");
         assumeTrue(ligou, "sem monitor");
     }

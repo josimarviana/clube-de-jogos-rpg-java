@@ -1,6 +1,9 @@
 package janela;
 
 import arquivos.Cadernos;
+import arquivos.CronicaEmArquivo;
+import arquivos.Cronicas;
+import controle.Campanha;
 import controle.Controle;
 import java.util.List;
 import java.util.Random;
@@ -18,8 +21,14 @@ public class Programa extends Application {
         String sala = args.isEmpty() ? "" : args.get(0);
         long semente = args.size() < 2 ? new Random().nextLong() : Long.parseLong(args.get(1));
         palco.setTitle("Crônicas do Córrego Rico");
-        palco.setScene(new Scene(montar(Partida.abrir(Cadernos.daqui(), sala, semente))));
+        palco.setScene(new Scene(sala.equals("campanha") ? campanha(args) : montar(Partida.abrir(Cadernos.daqui(), sala, semente))));
         palco.show();
+    }
+
+    /** A campanha inteira, com a crônica desta pasta. Com semente, é a mesma campanha do terminal. */
+    private static Parent campanha(List<String> args) {
+        return new Jornada(new Campanha(Cadernos.daqui(), new CronicaEmArquivo(Cronicas.ARQUIVO),
+                args.size() < 2 ? n -> new Random().nextLong() : n -> Long.parseLong(args.get(1)) + n));
     }
 
     /** O modelo não conhece ninguém daqui: são as visões que assinam. */
