@@ -5,7 +5,10 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
-/** A tabela da página 15: o que cada golpe faz em cada matéria. Lida inteira antes de a batalha começar. */
+/**
+ * A tabela da página 15: o que cada golpe faz em cada matéria. Lida inteira antes de a batalha começar.
+ * Por que uma tabela: decisoes/0005-os-danos-ficam-numa-tabela.md
+ */
 class Danos {
     private final Map<Elemento, Map<Materia, Efeito>> tabela;
 

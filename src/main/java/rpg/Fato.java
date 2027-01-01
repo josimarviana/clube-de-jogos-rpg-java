@@ -3,6 +3,7 @@ package rpg;
 /**
  * O que aconteceu na batalha, com as palavras do jogo e no passado. Um fato não muda e não se apaga.
  * O diário, a crônica e a situação são três leituras da mesma lista.
+ * Por que os fatos: decisoes/0008-o-diario-sai-dos-fatos.md
  */
 public sealed interface Fato {
 

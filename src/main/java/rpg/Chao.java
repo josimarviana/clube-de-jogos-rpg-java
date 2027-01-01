@@ -2,7 +2,10 @@ package rpg;
 
 import java.util.List;
 
-/** O que o jogo pergunta ao mapa. Quem responde guarda as casas do jeito que quiser. */
+/**
+ * O que o jogo pergunta ao mapa. Quem responde guarda as casas do jeito que quiser.
+ * Por que uma grade: decisoes/0002-o-mapa-e-uma-grade.md
+ */
 interface Chao {
 
     /** O que há na casa. Fora do mapa é parede. */
