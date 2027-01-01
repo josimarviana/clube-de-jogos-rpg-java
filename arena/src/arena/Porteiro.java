@@ -19,6 +19,8 @@ import java.util.concurrent.locks.ReentrantLock;
  * Só atende este computador (127.0.0.1): não há senha, e qualquer um que alcançasse a porta poderia usá-la.
  */
 public final class Porteiro implements AutoCloseable {
+    private static final int FILA = 50;      // quantos podem bater na porta ao mesmo tempo
+
     private final Process motor;
     private final BufferedReader doMotor;
     private final OutputStream paraOMotor;
@@ -27,7 +29,7 @@ public final class Porteiro implements AutoCloseable {
 
     /** Abre o programa e uma porta livre, que o sistema escolhe. */
     public Porteiro(List<String> comando) throws IOException {
-        entrada = new ServerSocket(0, 50, InetAddress.getLoopbackAddress());
+        entrada = new ServerSocket(0, FILA, InetAddress.getLoopbackAddress());
         try {
             motor = new ProcessBuilder(comando).redirectError(ProcessBuilder.Redirect.INHERIT).start();
         } catch (IOException e) {

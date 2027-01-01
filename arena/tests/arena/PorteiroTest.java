@@ -71,11 +71,16 @@ class PorteiroTest {
         try (Porteiro truco = Motores.abrir(Motores.truco()); var mesas = Executors.newVirtualThreadPerTaskExecutor()) {
             Arbitro arbitro = para(truco);
             List<Future<Parecer>> pareceres = new ArrayList<>();
-            for (int i = 0; i < 100; i++) {
-                String vaza = i % 2 == 0 ? "4♣ 7♠ 3♥ K♦" : "3♥ 3♠ K♦ A♥";
-                pareceres.add(mesas.submit(() -> arbitro.conferir(new Pergunta("truco", "mineiro", vaza))));
+            for (int i = 0; i < 40; i++) {      // menos que a FILA do porteiro: no Windows, quem passa dela é recusado
+                String vaza = i % 2 == 0 ? "4♣ 7♠ 3♥ K♦" : "3♥ 3♠ K♦ A♥", leva = i % 2 == 0 ? "0" : "cangou";
+                pareceres.add(mesas.submit(() -> {
+                    Parecer p = null;
+                    for (int vez = 0; vez < 5; vez++)
+                        if (!(p = arbitro.conferir(new Pergunta("truco", "mineiro", vaza))).equals(new Parecer.Vale(leva))) return p;
+                    return p;
+                }));
             }
-            for (int i = 0; i < 100; i++) assertEquals(new Parecer.Vale(i % 2 == 0 ? "0" : "cangou"), pareceres.get(i).get(), "mesa " + i);
+            for (int i = 0; i < 40; i++) assertEquals(new Parecer.Vale(i % 2 == 0 ? "0" : "cangou"), pareceres.get(i).get(), "mesa " + i);
         }
     }
 
