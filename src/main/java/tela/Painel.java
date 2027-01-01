@@ -1,6 +1,7 @@
 package tela;
 
 import arquivos.Cadernos;
+import arquivos.Cronicas;
 import controle.Controle;
 import controle.Pedido;
 import java.io.IOException;
@@ -12,17 +13,19 @@ import java.util.Random;
 import java.util.Scanner;
 import rpg.Assinatura;
 import rpg.Evento;
+import rpg.Fato;
 import rpg.Partida;
 import rpg.Previsao;
 import rpg.Quadro;
 
 /** Joga uma rodada por vez, no terminal. Do motor, só conhece a porta e o que sai por ela. */
 public class Painel {
-    static final String AJUDA = "Enter: mais uma rodada · vez: só a próxima · desfazer · gravar · sobras · um nome: a ficha · giz · voltar · sair";
+    static final String AJUDA = "Enter: mais uma rodada · vez: só a próxima · desfazer · gravar · guardar · sobras · um nome: a ficha · giz · voltar · sair";
     private final Partida partida;
     private final Controle controle;
     private final PrintStream saida;
     private final Barras barras;
+    private List<Fato> guardada = List.of();   // a mesma batalha entra na crônica uma vez só
 
     Painel(Partida partida, PrintStream saida) {
         this.partida = partida;
@@ -85,6 +88,7 @@ public class Painel {
             }
             case "sobras" -> { for (Evento e : partida.sobras()) saida.println(e); }
             case "gravar" -> gravar(Path.of("batalha.jogadas"));
+            case "guardar" -> guardar(Cronica.ARQUIVO);
             case "giz" -> { controle.fazer(Pedido.GIZ); saida.println("a porta está riscada"); }
             case "voltar" -> { controle.fazer(Pedido.VOLTAR); desenhar(); }
             default -> saida.println(ficha(pedido));
@@ -97,6 +101,19 @@ public class Painel {
             saida.println("as jogadas ficaram gravadas em " + arquivo);
         } catch (IOException e) {
             saida.println("não deu para gravar: " + e.getMessage());
+        }
+    }
+
+    /** O que se joga no painel é rascunho: dá para desfazer. Na crônica só entra a batalha que acabou. */
+    void guardar(Path arquivo) {
+        if (!partida.acabou()) { saida.println("a batalha ainda não acabou"); return; }
+        if (partida.fatos().equals(guardada)) { saida.println("esta batalha já está na crônica"); return; }
+        try {
+            Cronicas.acrescentar(arquivo, partida.fatos());
+            guardada = partida.fatos();
+            saida.println("a batalha entrou na crônica");
+        } catch (IOException e) {
+            saida.println("não deu para guardar: " + e.getMessage());
         }
     }
 

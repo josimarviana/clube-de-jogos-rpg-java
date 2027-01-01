@@ -133,7 +133,7 @@ class PainelTest {
                 while (m.find()) usadas.add(m.group(1));
             }
         }
-        assertEquals(List.of("Assinatura", "Batalha", "Evento", "Ouvinte", "Partida", "Previsao", "Quadro"), List.copyOf(usadas));
+        assertEquals(List.of("Assinatura", "Batalha", "Evento", "Fato", "Ouvinte", "Partida", "Previsao", "Quadro", "Situacao"), List.copyOf(usadas));
     }
 
     @Test
