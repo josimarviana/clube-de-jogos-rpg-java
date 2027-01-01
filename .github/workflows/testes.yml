@@ -38,6 +38,14 @@ jobs:
           grep -q 'Ana        \[###.......\] 8/30' escuta.txt
           grep -q '(sino) Ana está mal: 8 de 30' escuta.txt
           echo sobras | java -cp target/classes tela.Painel "" 7 | grep -qx 'Fala\[texto=Ainda dá tempo.\]'
+      - name: A batalha guardada vira história, e a segunda entra depois da primeira
+        run: |
+          classes=$PWD/target/classes; aqui=$(mktemp -d); cd "$aqui"
+          { yes '' | head -30; echo guardar; } | java -cp "$classes" tela.Painel sala-3 5 | tail -1 | grep -qx 'a batalha entrou na crônica'
+          { yes '' | head -30; echo guardar; } | java -cp "$classes" tela.Painel sala-14 6 > /dev/null
+          java -cp "$classes" tela.Cronica | tee historia.txt
+          grep -qx 'Ana caiu sem que ninguém encostasse: pedra do teto, na rodada 10.' historia.txt
+          tail -1 historia.txt | grep -q '^Até aqui: vencidas sala-3; ouro no cofre: '
       - name: A batalha gravada se revê sem a semente
         run: |
           { yes '' | head -40; echo gravar; echo sair; } | java -cp target/classes tela.Painel sala-11 9 > jogada.txt
